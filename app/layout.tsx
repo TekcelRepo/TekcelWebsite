@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Barlow, Roboto } from "next/font/google";
 import { Footer } from "@/marketing/components/Footer";
+import { Analytics } from "@/marketing/components/Analytics";
 import { BackToTop } from "@/marketing/components/BackToTop";
 import { Header } from "@/marketing/components/Header";
 import { Reveal } from "@/marketing/components/Reveal";
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <BackToTop />
         <Reveal />
         <SmoothAnchors />
+        <Analytics />
       </body>
     </html>
   );

@@ -1,7 +1,7 @@
 "use server";
 
 import { email as companyEmail } from "../site";
-import { type Field, type FormId, forms, MAX_RESUME_BYTES, RESUME_TYPES } from "./definitions";
+import { type Field, type FormId, forms, MAX_RESUME_BYTES, MIN_FILL_MS, RESUME_TYPES, TIME_FIELD, TRAP_FIELD } from "./definitions";
 
 export type FormState = { ok: boolean; message: string } | null;
 
@@ -20,8 +20,15 @@ function problemWith(field: Field, value: FormDataEntryValue | null): string | n
   return null;
 }
 
+/** Bots fill in the hidden field, send at once or post without opening the page. */
+function looksLikeSpam(data: FormData) {
+  return Boolean(data.get(TRAP_FIELD)) || !(Number(data.get(TIME_FIELD)) >= MIN_FILL_MS);
+}
+
 export async function submitForm(id: FormId, _previous: FormState, data: FormData): Promise<FormState> {
   if (!Object.hasOwn(forms, id)) return { ok: false, message: "Unknown form." };
+  // A real person may be caught by mistake, so the message says what to do.
+  if (looksLikeSpam(data)) return { ok: false, message: `Your message was not sent. Please wait a few seconds and try again, or email us at ${companyEmail}.` };
   for (const field of forms[id] as Field[]) {
     const message = problemWith(field, data.get(field.name));
     if (message) return { ok: false, message };

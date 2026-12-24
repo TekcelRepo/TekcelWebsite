@@ -50,5 +50,9 @@ export const forms = {
 } satisfies Record<string, Field[]>;
 
 export type FormId = keyof typeof forms;
+/** Spam protection: a field people cannot see, and the time from opening the page to sending. */
+export const TRAP_FIELD = "confirm_subject";
+export const TIME_FIELD = "elapsed_ms";
+export const MIN_FILL_MS = 3000;
 export const MAX_RESUME_BYTES = 3_072_000;
 export const RESUME_TYPES = [".pdf", ".doc", ".docx"];

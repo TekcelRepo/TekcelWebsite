@@ -1,9 +1,9 @@
 "use client";
 
-import { startTransition, useActionState } from "react";
+import { startTransition, useActionState, useEffect, useRef } from "react";
 import { SubmitButton } from "../components/LineButton";
 import { type FormState, submitForm } from "./actions";
-import { type Field, type FormId, forms, RESUME_TYPES } from "./definitions";
+import { type Field, type FormId, forms, RESUME_TYPES, TIME_FIELD, TRAP_FIELD } from "./definitions";
 
 const INPUT = "w-full rounded border border-[#707070] bg-transparent p-3.5 text-base leading-tight placeholder:text-[#555]";
 
@@ -50,12 +50,18 @@ function Control({ field, id }: { field: Field; id: string }) {
 
 export function InquiryForm({ id, title, children }: { id: FormId; title: string; children?: React.ReactNode }) {
   const [state, dispatch, pending] = useActionState<FormState, FormData>(submitForm.bind(null, id), null);
+  const openedAt = useRef(0);
+  useEffect(() => {
+    openedAt.current = performance.now();
+  }, []);
+
   return (
     <form
       // Submitting by hand keeps what the visitor typed if something goes wrong.
       onSubmit={(e) => {
         e.preventDefault();
         const data = new FormData(e.currentTarget);
+        data.set(TIME_FIELD, String(Math.round(performance.now() - openedAt.current)));
         startTransition(() => dispatch(data));
       }}
     >
@@ -64,6 +70,9 @@ export function InquiryForm({ id, title, children }: { id: FormId; title: string
         {(forms[id] as Field[]).map((f) => (
           <div key={f.name} className={f.wide ? "sm:col-span-2" : ""}><Control field={f} id={`${id}-${f.name}`} /></div>
         ))}
+      </div>
+      <div aria-hidden className="absolute left-[-9999px]">
+        <input name={TRAP_FIELD} tabIndex={-1} autoComplete="off" />
       </div>
       {children && <div className="pt-4 text-sm font-bold">{children}</div>}
       <p role="status" className={`text-[15px] font-bold ${state ? "pt-4" : ""} ${state?.ok ? "text-green-800" : "text-brand-dark"}`}>{state?.message}</p>

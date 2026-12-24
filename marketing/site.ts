@@ -1,5 +1,6 @@
 // Shared by every page: navigation, contacts, footer.
 export const SITE_URL = "https://tekcelinc.com";
+export const GTM_ID = "GTM-PC3L8FZW";
 
 export type NavItem = { label: string; href?: string; children?: { label: string; href: string }[] };
 
