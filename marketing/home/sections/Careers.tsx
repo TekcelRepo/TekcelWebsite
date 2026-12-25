@@ -8,7 +8,7 @@ export function Careers() {
       <div className="mx-auto grid w-[86%] max-w-[1320px] items-center gap-9 lg:grid-cols-2">
         <div data-reveal="left">
           <h2 className="pb-4 text-[34px] sm:text-[54px]">
-            {careers.title} <span className="text-brand">{careers.accent}</span>
+            {careers.title} <span className="glow-text">{careers.accent}</span>
           </h2>
           <p className="max-w-[447px] pb-7 text-lg text-muted">{careers.text}</p>
           <CallUs />

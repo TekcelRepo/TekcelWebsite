@@ -3,8 +3,15 @@
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef } from "react";
 
-const START: Record<string, string> = { left: "translateX(-48px)", right: "translateX(48px)", grow: "translateY(36px)", fade: "none", up: "translateY(48px) scale(.97)" };
-const STAGGER = 90;
+// Blocks open like a shutter: [clip-path, transform] at the start.
+const START: Record<string, [string, string]> = {
+  left: ["inset(0 100% 0 0)", "translateX(-24px)"],
+  right: ["inset(0 0 0 100%)", "translateX(24px)"],
+  grow: ["inset(0 0 100% 0)", "translateY(24px)"],
+  fade: ["inset(0)", "none"],
+  up: ["inset(100% 0 0 0)", "translateY(40px)"],
+};
+const STAGGER = 110;
 
 /**
  * Plays the entry animation of elements marked with data-reveal="left | right | grow | fade" when they scroll into view.
@@ -30,7 +37,8 @@ export function Reveal() {
           const inGroup = el.parentElement?.hasAttribute("data-stagger");
           const { reveal = inGroup ? "up" : "fade", revealDelay, revealDuration = 900 } = el.dataset;
           const delay = +(revealDelay ?? (inGroup ? ([...el.parentElement!.children].indexOf(el) % 4) * STAGGER : 0));
-          target.animate([{ opacity: 0, transform: START[reveal], filter: "blur(8px)" }, {}], { duration: +revealDuration, delay: innerWidth < 1024 ? 0 : delay, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
+          const [clipPath, transform] = START[reveal];
+          target.animate([{ opacity: 0, clipPath, transform }, { opacity: 1, offset: 0.4 }, { clipPath: "inset(-20px)" }], { duration: +revealDuration, delay: innerWidth < 1024 ? 0 : delay, easing: "cubic-bezier(.2,.8,.2,1)", fill: "backwards" });
           target.classList.remove("reveal-wait");
         }
       },

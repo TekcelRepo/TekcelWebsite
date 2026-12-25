@@ -16,10 +16,10 @@ export const metadata = pageMetadata({ ...meta, path: "/careers/" });
 function NoRole() {
   return (
     <section className="bg-page py-10">
-      <div className="mx-auto grid w-[92%] max-w-[1400px] items-end gap-6 rounded-[40px] bg-deep px-[5%] lg:grid-cols-[1fr_1.6fr]">
+      <div className="mx-auto grid w-[92%] max-w-[1400px] items-end gap-6 rounded-xl bg-deep px-[5%] lg:grid-cols-[1fr_1.6fr]">
         <Image data-reveal="right" src="/images/careers/no-role.png" alt="" width={645} height={660} sizes="(min-width: 1024px) 340px, 70vw" className="mx-auto w-[85%] max-w-[340px] pt-6 lg:pt-5" />
         <div data-reveal="left" className="self-center py-14">
-          <h2 className="pb-2.5 text-[34px] sm:text-[45px]">{noRole.title} <span className="block text-brand">{noRole.accent}</span></h2>
+          <h2 className="pb-2.5 text-[34px] sm:text-[45px]">{noRole.title} <span className="block glow-text">{noRole.accent}</span></h2>
           <p className="pb-6">{noRole.text}</p>
           <div className="flex gap-4">
             <FaEnvelope aria-hidden className="mt-1 size-6 shrink-0 text-brand" />

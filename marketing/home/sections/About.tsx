@@ -12,7 +12,7 @@ export function About() {
             {about.eyebrow}
           </p>
           <h2 className="pb-6 text-[34px] sm:text-[54px]">
-            {about.title} <span className="text-brand">{about.accent}</span>
+            {about.title} <span className="glow-text">{about.accent}</span>
           </h2>
           {about.paragraphs.map((p) => (
             <p key={p} className="pb-4 text-muted">{p}</p>
@@ -20,7 +20,7 @@ export function About() {
           <p className="pb-5 italic"><strong>Global Talent Network</strong> for Sourcing</p>
           <LineButton href={about.button.href} on="white">{about.button.label}</LineButton>
         </div>
-        <div data-reveal="right" className="picture-frame bg-none! bg-white border border-line">
+        <div data-reveal="right" className="picture-frame bg-none! bg-white!">
           <Image src="/images/home/about.png" alt="" width={650} height={488} sizes="(min-width: 1024px) 31vw, 80vw" className="mx-auto w-full max-w-[520px]" />
         </div>
       </div>

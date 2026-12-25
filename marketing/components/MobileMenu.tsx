@@ -51,7 +51,7 @@ export function MobileMenu() {
         onClick={(e) => {
           if ((e.target as Element).closest("a")) setOpen(false);
         }}
-        className="absolute inset-x-[7.5%] top-full z-50 mt-2 max-h-[calc(100dvh-110px)] overflow-y-auto overscroll-contain rounded-3xl border border-line bg-card p-4 text-fg shadow-xl sm:left-auto sm:w-96"
+        className="absolute inset-x-[7.5%] top-full z-50 mt-2 max-h-[calc(100dvh-110px)] overflow-y-auto overscroll-contain rounded-lg border border-line bg-card p-4 text-fg shadow-xl sm:left-auto sm:w-96"
       >
         <ul>
           {nav.map((item) => (

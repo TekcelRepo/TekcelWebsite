@@ -17,7 +17,7 @@ function Goals() {
     <section className="bg-page py-16 lg:py-28">
       <div data-stagger className="mx-auto grid w-[88%] max-w-[1320px] gap-6 lg:grid-cols-2">
         {goals.map((g, i) => (
-          <div key={g.title} className={`rounded-[36px] p-8 sm:p-12 ${i % 2 ? "bg-solid text-white" : "bg-deep"}`}>
+          <div key={g.title} className={`rounded-xl p-8 sm:p-12 ${i % 2 ? "bg-[linear-gradient(120deg,#c92815,#b3114f_60%,#5a22c0)] text-white" : "bg-deep"}`}>
             <span className="mb-8 flex size-24 items-center justify-center rounded-full bg-white">
               <Image src={g.icon} alt="" width={118} height={118} className="icon-grow w-14" />
             </span>
@@ -35,7 +35,7 @@ function Unique() {
     <section className="bg-alt py-16 lg:py-28">
       <div data-stagger className="mx-auto grid w-[88%] max-w-[1320px] gap-6 md:grid-cols-2 lg:grid-cols-3">
         <h2 className="self-center pb-4 text-[34px] sm:text-[50px]">
-          {unique.title} <span className="text-brand">{unique.accent}</span>
+          {unique.title} <span className="glow-text">{unique.accent}</span>
         </h2>
         {unique.cards.map((c) => (
           <article key={c.title} className="card p-8">
@@ -54,7 +54,7 @@ function Join() {
       <div className="mx-auto grid w-[80%] max-w-[1440px] items-center gap-10 lg:grid-cols-2 lg:gap-20">
         <div data-reveal="left">
           <h2 className="pb-2.5 text-[34px] sm:text-[45px]">
-            {join.title} <span className="block text-brand">{join.accent}</span>
+            {join.title} <span className="block glow-text">{join.accent}</span>
           </h2>
           <p className="max-w-[560px] pb-5">{join.text}</p>
           <LineButton href={join.button.href} on="black">{join.button.label}</LineButton>

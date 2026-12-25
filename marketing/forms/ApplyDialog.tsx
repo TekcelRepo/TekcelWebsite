@@ -12,7 +12,7 @@ export function ApplyDialog() {
       <button type="button" onClick={() => dialog.current?.showModal()} className="btn cursor-pointer">
         Apply Now
       </button>
-      <dialog ref={dialog} aria-label="Apply for this job" className="m-auto max-h-[92dvh] w-[92%] max-w-[640px] rounded-[32px] bg-card p-6 text-fg backdrop:bg-fg/50 sm:p-9">
+      <dialog ref={dialog} aria-label="Apply for this job" className="m-auto max-h-[92dvh] w-[92%] max-w-[640px] rounded-xl bg-card p-6 text-fg backdrop:bg-fg/50 sm:p-9">
         <button type="button" aria-label="Close" onClick={() => dialog.current?.close()} className="float-right cursor-pointer p-1 text-2xl"><FiX /></button>
         <InquiryForm id="application" title="Please fill in the information below" />
       </dialog>

@@ -18,7 +18,7 @@ function Expertise() {
         <SectionHeading title={expertise.title} accent={expertise.accent} width="max-w-[640px]" />
         <div data-stagger className="space-y-6 pt-10">
           {expertise.cards.map((c, i) => (
-            <article key={c.id} id={c.id} className={`grid scroll-mt-28 gap-8 rounded-[36px] p-8 sm:p-12 lg:grid-cols-[3fr_2fr] lg:gap-14 ${i % 2 ? "bg-solid text-white" : "bg-deep"}`}>
+            <article key={c.id} id={c.id} className={`grid scroll-mt-28 gap-8 rounded-xl p-8 sm:p-12 lg:grid-cols-[3fr_2fr] lg:gap-14 ${i % 2 ? "bg-[linear-gradient(120deg,#c92815,#b3114f_60%,#5a22c0)] text-white" : "bg-deep"}`}>
               <div>
                 <h3 className="pb-6 text-[34px] leading-[1.1] sm:text-5xl xl:text-[60px]">{c.title}</h3>
                 <p className="max-w-[500px]">{c.text}</p>

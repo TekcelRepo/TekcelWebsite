@@ -19,8 +19,8 @@ function Contact({ icon, title, children }: { icon: React.ReactNode; title: stri
 
 export function Footer() {
   return (
-    <footer className="relative isolate overflow-hidden rounded-t-[40px] bg-deep text-deep-fg">
-      <Image src="/images/brand/footer-bg.jpg" alt="" fill sizes="100vw" className="to-light -z-10 object-cover opacity-30" />
+    <footer className="relative isolate overflow-hidden rounded-t-xl bg-deep text-deep-fg">
+      <Image src="/images/brand/footer-bg.jpg" alt="" fill sizes="100vw" className="-z-10 object-cover opacity-30" />
       <div className="mx-auto w-[80%] max-w-[1440px] pt-20">
         <div className="grid gap-9 sm:grid-cols-2 xl:grid-cols-4 xl:gap-8 xl:px-5">
           {offices.map((o) => (
@@ -51,9 +51,9 @@ export function Footer() {
             </div>
           ))}
         </nav>
-        <div className="mt-24 rounded-t-[28px] bg-card">
+        <div className="mt-24 rounded-t-xl bg-card">
           <div className="flex flex-col items-center gap-7 px-[6.5%] py-14 text-center xl:flex-row xl:justify-between">
-            <Image src="/images/brand/logo-footer-ink.png" alt="Tekcel" width={161} height={60} unoptimized />
+            <Image src="/images/brand/logo-footer.png" alt="Tekcel" width={161} height={60} unoptimized />
             <p data-reveal="grow" className="max-w-[530px]">{footer.tagline}</p>
             <div className="flex gap-4 xl:pr-10">
               <a href={social.linkedin} aria-label="Tekcel on LinkedIn" className="flex size-11 items-center justify-center rounded-full border border-line transition-colors hover:text-accent"><FaLinkedinIn /></a>

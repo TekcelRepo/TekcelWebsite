@@ -13,7 +13,7 @@ export function MediaText({ image, title, accent, paragraphs, imageRight, narrow
         </div>
         <div data-reveal={imageRight ? "left" : "right"}>
           <h2 className="pb-6 text-[34px] sm:text-[50px]">
-            {title} <span className="text-brand">{accent}</span>
+            {title} <span className="glow-text">{accent}</span>
           </h2>
           <div className="space-y-4 text-muted">
             {paragraphs.map((p) => <p key={p}>{p}</p>)}

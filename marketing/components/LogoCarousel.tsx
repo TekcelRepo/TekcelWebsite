@@ -60,7 +60,7 @@ export function LogoCarousel({ logos }: { logos: Logo[] }) {
         {COPIES.flatMap((copy) =>
           logos.map((l) => (
             <li key={`${copy}-${l.name}`} aria-hidden={copy !== 1} className="w-full shrink-0 snap-start px-2.5 sm:w-1/2 lg:w-1/4">
-              <button type="button" tabIndex={copy === 1 ? 0 : -1} onClick={() => open(l)} className="mx-auto block w-full max-w-[260px] cursor-pointer rounded-3xl border border-line bg-white px-6 py-7 transition-shadow hover:shadow-lg">
+              <button type="button" tabIndex={copy === 1 ? 0 : -1} onClick={() => open(l)} className="mx-auto block w-full max-w-[260px] cursor-pointer rounded-lg border border-line bg-white px-6 py-7 transition-shadow hover:shadow-lg">
                 <Image src={l.src} alt={copy === 1 ? l.name : ""} width={320} height={104} sizes="260px" className="w-full" />
               </button>
             </li>

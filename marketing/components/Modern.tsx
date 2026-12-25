@@ -20,7 +20,7 @@ export function Eyebrow({ children }: { children: React.ReactNode }) {
 
 export function Photo({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
   return (
-    <div className={`relative aspect-[576/380] overflow-hidden rounded-[36px] ${className}`}>
+    <div className={`relative aspect-[576/380] overflow-hidden rounded-xl ${className}`}>
       <Image src={src} alt={alt} fill sizes="(min-width: 1024px) 45vw, 90vw" className="object-cover" />
     </div>
   );
@@ -30,7 +30,7 @@ type HeroProps = { eyebrow?: string; title: string; sub?: string; text: string; 
 
 export function SplitHero({ eyebrow, title, sub, text, buttons, on = "blackInverted", trust, image, alt, className = "bg-alt" }: HeroProps) {
   return (
-    <section className={`bg-[radial-gradient(50%_80%_at_90%_10%,#ffe4de,transparent),radial-gradient(60%_90%_at_0_100%,#dbe6fb,transparent)] py-16 lg:py-[110px] ${className}`}>
+    <section className={`bg-[radial-gradient(50%_90%_at_100%_40%,rgb(211_20_95/.45),transparent),radial-gradient(40%_80%_at_60%_0,rgb(90_40_220/.4),transparent)] py-16 lg:py-[110px] ${className}`}>
       <div className={`${WIDE} grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16`}>
         <div>
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
@@ -48,7 +48,7 @@ export function SplitHero({ eyebrow, title, sub, text, buttons, on = "blackInver
             ))}
           </ul>
         </div>
-        <div className="drift relative aspect-[5/4] overflow-hidden rounded-[40px] shadow-[0_40px_70px_-36px_rgb(31_48_96/.55)]">
+        <div className="relative aspect-[5/4] overflow-hidden rounded-xl shadow-[0_40px_80px_-30px_rgb(211_20_95/.5)]">
           <Image src={image} alt={alt} fill preload sizes="(min-width: 1024px) 45vw, 86vw" className="object-cover" />
         </div>
       </div>
@@ -58,10 +58,10 @@ export function SplitHero({ eyebrow, title, sub, text, buttons, on = "blackInver
 
 export function ModernHeading({ eyebrow, title, text }: { eyebrow?: string; title: string; text?: string }) {
   return (
-    <div data-reveal="grow" className="mx-auto pb-12 text-center">
+    <div data-reveal="grow" className="pb-12">
       {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
       <h2 className="pb-3 text-[32px] leading-[1.15] font-extrabold sm:text-[44px]">{title}</h2>
-      {text && <p className="mx-auto max-w-[760px] text-lg text-muted">{text}</p>}
+      {text && <p className="max-w-[760px] text-lg text-muted">{text}</p>}
     </div>
   );
 }
@@ -102,7 +102,7 @@ export function CheckList({ items }: { items: string[] }) {
 
 export function Note({ children }: { children: React.ReactNode }) {
   return (
-    <div className="mt-8 flex items-center gap-4 rounded-3xl border border-line bg-tint px-6 py-5 text-[15px] text-fg">
+    <div className="mt-8 flex items-center gap-4 rounded-lg border border-line bg-tint px-6 py-5 text-[15px] text-fg">
       <span aria-hidden className="flex size-10 shrink-0 items-center justify-center rounded-[10px] bg-tint text-xl text-brand"><FiInfo /></span>
       <p>{children}</p>
     </div>
@@ -112,7 +112,7 @@ export function Note({ children }: { children: React.ReactNode }) {
 export function RedBand({ title, text, buttons, children }: { title: string; text: string; buttons?: Button[]; children?: React.ReactNode }) {
   return (
     <section className="bg-page py-10 lg:py-16">
-      <div data-reveal="grow" className="mx-auto w-[94%] max-w-[1500px] rounded-[40px] bg-solid px-[5%] py-16 text-center text-white lg:py-24">
+      <div data-reveal="grow" className="mx-auto w-[94%] max-w-[1500px] rounded-xl bg-[linear-gradient(110deg,#c92815,#b3114f_55%,#5a22c0)] px-[5%] py-16 text-center text-white lg:py-24">
         <h2 className="pb-3 text-[32px] font-extrabold sm:text-[44px]">{title}</h2>
         <p className="text-lg">{text}</p>
         {buttons && (

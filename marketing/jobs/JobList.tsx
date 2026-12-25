@@ -5,7 +5,7 @@ import { useState } from "react";
 import type { Job } from "./jobs";
 
 const EMPTY = { keywords: "", location: "", remote: false };
-const INPUT = "w-full rounded-2xl border border-line bg-card px-4 py-3 text-base leading-[1.3] text-muted placeholder:text-muted";
+const INPUT = "w-full rounded-md border border-line bg-card px-4 py-3 text-base leading-[1.3] text-muted placeholder:text-muted";
 const has = (text: string, part: string) => text.toLowerCase().includes(part.trim().toLowerCase());
 
 export function JobList({ jobs }: { jobs: Job[] }) {
@@ -15,7 +15,7 @@ export function JobList({ jobs }: { jobs: Job[] }) {
   return (
     <>
       <form
-        className="rounded-[28px] border border-line bg-deep p-6"
+        className="rounded-xl border border-line bg-deep p-6"
         onSubmit={(e) => {
           e.preventDefault();
           const d = new FormData(e.currentTarget);

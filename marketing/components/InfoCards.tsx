@@ -5,9 +5,9 @@ export type InfoCard = { icon: IconType; title: string; text: React.ReactNode };
 
 export function InfoHeading({ title, text, tone = "text-fg" }: { title: string; text: string; tone?: string }) {
   return (
-    <div className={`pb-10 text-center ${tone}`}>
+    <div className={`pb-10 ${tone}`}>
       <h2 className="pb-2.5 text-[32px] sm:text-[44px]">{title}</h2>
-      <p className="mx-auto max-w-[760px] text-lg text-muted">{text}</p>
+      <p className="max-w-[760px] text-lg text-muted">{text}</p>
     </div>
   );
 }
@@ -30,7 +30,7 @@ export function SideCards({ items }: { items: InfoCard[] }) {
   return (
     <ul className="space-y-5">
       {items.map((c) => (
-        <li key={c.title} className="flex gap-4 rounded-3xl bg-deep p-7 text-base leading-[1.65] text-deep-muted">
+        <li key={c.title} className="flex gap-4 rounded-lg bg-deep p-7 text-base leading-[1.65] text-deep-muted">
           <c.icon aria-hidden className="mt-1 size-7 shrink-0 text-brand" />
           <div>
             <h3 className="pb-2.5 text-lg text-deep-fg">{c.title}</h3>

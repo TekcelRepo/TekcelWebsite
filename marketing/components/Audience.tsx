@@ -8,12 +8,12 @@ type Item = { icon: IconType; title: string; text: string; button: { label: stri
 export function Audience({ title, text, items }: { title: string; text: string; items: Item[] }) {
   return (
     <section className="bg-page py-10 lg:py-16">
-      <div className="mx-auto w-[94%] max-w-[1500px] rounded-[40px] bg-solid px-[5%] py-14 lg:py-20">
+      <div className="mx-auto w-[94%] max-w-[1500px] rounded-xl bg-[linear-gradient(110deg,#c92815,#b3114f_55%,#5a22c0)] px-[5%] py-14 lg:py-20">
         <InfoHeading title={title} text={text} tone="text-white [&_p]:text-white" />
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-[38px]">
           {items.map((it) => (
             <div key={it.title} className="flex flex-col">
-              <div className="flex gap-4 rounded-3xl bg-card px-7 py-9 text-base leading-[1.65] text-muted sm:px-9">
+              <div className="flex gap-4 rounded-lg bg-card px-7 py-9 text-base leading-[1.65] text-muted sm:px-9">
                 <it.icon aria-hidden className="mt-1 size-8 shrink-0 text-brand" />
                 <div>
                   <h3 className="pb-2.5 text-lg text-fg">{it.title}</h3>

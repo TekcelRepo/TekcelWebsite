@@ -16,7 +16,7 @@ export function Healthcare() {
             width={640}
             height={427}
             sizes="(min-width: 1024px) 35vw, 89vw"
-            className="h-[320px] w-full rounded-[36px] object-cover sm:h-[500px]"
+            className="h-[320px] w-full rounded-xl object-cover sm:h-[500px]"
           />
           <div>
             <p className="pb-2.5 text-[13px] font-bold tracking-[.08em] text-accent">{healthcare.eyebrow}</p>

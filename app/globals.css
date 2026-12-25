@@ -1,23 +1,24 @@
 @import "tailwindcss";
 
-/* Light design: white and cool blue-grey surfaces, navy text, the red of the logo as the only strong colour. */
+/* Dark design: night blue surfaces; red, magenta and violet come from the video on the home page. */
 @theme inline {
-  --font-sans: var(--font-figtree), Helvetica, Arial, sans-serif;
-  --font-heading: var(--font-figtree), Helvetica, Arial, sans-serif;
-  --color-brand: #ed3823;
-  --color-solid: #d92d18; /* buttons with white text */
-  --color-solid-hover: #b92412;
-  --color-accent: #c92a16; /* small red text and links */
-  --color-tint: #ffeeea;
-  --color-page: #ffffff;
-  --color-alt: #f3f6fc;
-  --color-deep: #e6edfa;
-  --color-deep-fg: #171c33;
-  --color-deep-muted: #48516b;
-  --color-card: #ffffff;
-  --color-line: #dce3f0;
-  --color-fg: #171c33;
-  --color-muted: #48516b;
+  --font-sans: var(--font-archivo), Helvetica, Arial, sans-serif;
+  --font-heading: var(--font-archivo), Helvetica, Arial, sans-serif;
+  --color-brand: #ff4d38;
+  --color-solid: #d92d18; /* white text on it */
+  --color-solid-hover: #b8124f;
+  --color-accent: #ff8573; /* small red text and links */
+  --color-tint: #2b1a2c;
+  --color-page: #090b15;
+  --color-alt: #0e1120;
+  --color-deep: #13172b;
+  --color-deep-fg: #f3f4fb;
+  --color-deep-muted: #b0b7d2;
+  --color-card: #151a30;
+  --color-line: #2b3254;
+  --color-fg: #f3f4fb;
+  --color-muted: #b0b7d2;
+  --glow: linear-gradient(100deg, #ed3823, #d3145f 55%, #7a2cf0);
 }
 
 @layer base {
@@ -31,6 +32,7 @@
     line-height: 1.65;
     color: var(--color-fg);
     background: var(--color-page);
+    color-scheme: dark;
   }
 
   h1,
@@ -40,8 +42,19 @@
     font-family: var(--font-heading);
     font-weight: 700;
     line-height: 1.15;
-    letter-spacing: -0.02em;
+    overflow-wrap: break-word;
+    letter-spacing: -0.015em;
     text-wrap: balance;
+  }
+
+  /* The wide cut of the font needs room. */
+  @media (min-width: 1200px) {
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-stretch: 118%;
+    }
   }
 
   :focus-visible {
@@ -51,66 +64,81 @@
 }
 
 @layer components {
-  /* Solid first button, outlined neighbours. */
+  /* Gradient first button, outlined neighbours. */
   .btn {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    padding: 13px 26px;
-    border-radius: 999px;
-    border: 1.5px solid var(--color-solid);
+    padding: 15px 26px;
+    border-radius: 6px;
     background: var(--color-solid);
     color: #fff;
-    font-weight: 600;
+    font-weight: 650;
     line-height: 1.3;
     text-align: center;
-    transition: background-color 0.25s, border-color 0.25s, color 0.25s, box-shadow 0.25s, translate 0.25s;
   }
-  .btn:hover {
-    background: var(--color-solid-hover);
-    border-color: var(--color-solid-hover);
-    translate: 0 -2px;
-    box-shadow: 0 12px 24px -10px rgb(217 45 24 / 0.55);
+  /* The gradient slides under the text on hover. */
+  .btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(100deg, #d92d18, #c21258 50%, #6d27d9);
+    background-size: 220% 100%;
+    transition: background-position 0.5s;
+  }
+  .btn:hover::before {
+    background-position: 100% 0;
   }
   .btn + .btn {
-    background: var(--color-card);
-    border-color: var(--color-line);
-    color: var(--color-fg);
+    background: none;
+    box-shadow: inset 0 0 0 1.5px #59628c;
   }
-  .btn + .btn:hover {
-    border-color: var(--color-fg);
-    box-shadow: 0 12px 24px -14px rgb(23 28 51 / 0.45);
+  .btn + .btn::before {
+    opacity: 0;
+    transition: opacity 0.35s;
+  }
+  .btn + .btn:hover::before {
+    opacity: 1;
   }
   .btn-on-red,
   .btn-on-red + .btn-on-red {
     background: #fff;
-    border-color: #fff;
-    color: var(--color-accent);
+    box-shadow: none;
+    color: #a3123c;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .btn-on-red::before {
+    display: none;
   }
   .btn-on-red:hover {
-    background: var(--color-fg);
-    border-color: var(--color-fg);
+    background: var(--color-page);
     color: #fff;
   }
 
+  /* A light follows the mouse over the card; see Spotlight.tsx. */
   .card {
+    position: relative;
     border: 1px solid var(--color-line);
-    border-radius: 24px;
-    background: var(--color-card);
-    transition: border-color 0.35s, box-shadow 0.35s, translate 0.35s;
+    border-radius: 10px;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -60%), rgb(237 56 100 / var(--spot, 0)), transparent 70%), var(--color-card);
+    transition: border-color 0.3s, --spot 0.4s;
   }
   .card:hover {
-    border-color: transparent;
-    translate: 0 -6px;
-    box-shadow: 0 28px 50px -24px rgb(31 48 96 / 0.35);
+    --spot: 0.28;
+    border-color: #d3436f;
   }
 
-  /* Frame behind an illustration. */
+  /* The illustrations are drawn for a light background. */
   .picture-frame {
-    border-radius: 36px;
-    background: linear-gradient(145deg, var(--color-deep), #fff4f1);
+    border-radius: 10px;
+    background: linear-gradient(145deg, #f4f5fb, #dfe3f4);
     padding: clamp(20px, 4vw, 48px);
+    box-shadow: 14px 14px 0 -1px var(--color-page), 14px 14px 0 0 #d3436f;
   }
 
   .icon-tile {
@@ -118,15 +146,22 @@
     flex-shrink: 0;
     align-items: center;
     justify-content: center;
-    border-radius: 18px;
+    border-radius: 8px;
     background: var(--color-tint);
     color: var(--color-brand);
   }
 
-  /* Turns a dark picture light and keeps its hues. */
-  .to-light {
-    filter: invert(1) hue-rotate(180deg);
+  .glow-text {
+    background: linear-gradient(100deg, #ff5a45, #ff4b8b);
+    background-clip: text;
+    color: transparent;
   }
+}
+
+@property --spot {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
 }
 
 /* Set by Reveal.tsx on blocks that have not been scrolled into view yet. */
@@ -145,16 +180,27 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .drift {
-    animation: drift 9s ease-in-out infinite alternate;
+  /* The headline of the home page rises line by line. */
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
   }
-  .drift-late {
-    animation-delay: -4.5s;
+  /* Reading progress under the header. */
+  @supports (animation-timeline: scroll()) {
+    .progress {
+      transform-origin: 0 0;
+      animation: progress linear;
+      animation-timeline: scroll(root);
+    }
   }
 }
-@keyframes drift {
-  to {
-    translate: 0 -14px;
+@keyframes rise {
+  from {
+    translate: 0 105%;
+  }
+}
+@keyframes progress {
+  from {
+    transform: scaleX(0);
   }
 }
 

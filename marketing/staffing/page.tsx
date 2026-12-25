@@ -16,7 +16,7 @@ export const metadata = pageMetadata({ ...meta, path: "/staff-augmentation/" });
 function JobSeeker() {
   return (
     <section className="bg-page py-10">
-      <div className="mx-auto grid w-[88%] max-w-[1320px] items-center gap-6 rounded-[40px] bg-deep px-[5%] py-12 md:grid-cols-2">
+      <div className="mx-auto grid w-[88%] max-w-[1320px] items-center gap-6 rounded-xl bg-deep px-[5%] py-12 md:grid-cols-2">
         <div data-reveal="left">
           <h2 className="pb-2.5 text-[36px] sm:text-[45px]">{seeker.title}</h2>
           <p className="pb-6">{seeker.text}</p>
@@ -59,9 +59,9 @@ function Process() {
   return (
     <section className="bg-alt py-14 lg:py-20">
       <div className="mx-auto w-[80%] max-w-[1160px]">
-        <div className="text-center">
+        <div>
           <SectionHeading title={process.title} accent={process.accent} width="max-w-[900px]" />
-          <p className="pb-2.5 font-heading text-lg font-bold">{process.note}</p>
+          <p className="pt-5 pb-2.5 font-heading text-lg font-bold">{process.note}</p>
           <p>{process.text}</p>
         </div>
         <ol className="relative mt-10 space-y-10 before:absolute before:top-3 before:bottom-0 before:left-[13px] before:w-0.5 before:bg-line lg:space-y-6 lg:before:left-1/2 lg:before:-translate-x-1/2">
@@ -105,12 +105,12 @@ function Hire() {
     <section className="bg-deep py-16 lg:py-28">
       <div className="mx-auto grid w-[88%] max-w-[1320px] items-center gap-10 lg:grid-cols-2">
         <div data-reveal="left">
-          <h2 className="pb-2.5 text-[34px] sm:text-[45px]">{hire.title} <span className="text-brand">{hire.accent}</span></h2>
+          <h2 className="pb-2.5 text-[34px] sm:text-[45px]">{hire.title} <span className="glow-text">{hire.accent}</span></h2>
           <p className="pb-4">{hire.text}</p>
           <p className="pb-5 text-2xl font-semibold text-accent">{hire.question}</p>
           <CallUs />
         </div>
-        <div data-reveal="grow" className="rounded-[32px] bg-card p-6 text-fg sm:p-10">
+        <div data-reveal="grow" className="rounded-xl bg-card p-6 text-fg sm:p-10">
           <InquiryForm id="staffing" title={hire.formTitle}>
             Job seeker? Visit our <Link href="/careers/" className="underline">Careers page</Link>.
           </InquiryForm>
