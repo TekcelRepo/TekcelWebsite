@@ -7,9 +7,9 @@ export function Hero() {
   return (
     <section className="relative isolate overflow-hidden bg-[#0f1115] text-white">
       <div className="absolute inset-0 -z-10">
-        <Image src="/images/home/hero-poster.jpg" alt="" fill preload sizes="100vw" className="object-cover object-top" />
+        <Image src="/images/home/hero-light.jpg" alt="" fill preload sizes="100vw" className="object-cover object-top" />
         <HeroVideo />
-        <div className="absolute inset-0 bg-black/30 lg:bg-transparent lg:bg-linear-to-r lg:from-black/60 lg:to-transparent" />
+        <div className="absolute inset-0 bg-black/20 lg:bg-transparent lg:bg-linear-to-r lg:from-black/30 lg:to-transparent" />
       </div>
       <div className="mx-auto grid w-[90%] max-w-[1600px] items-center gap-16 py-20 lg:grid-cols-[1.05fr_1fr]">
         <div>

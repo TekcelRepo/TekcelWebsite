@@ -2,7 +2,7 @@ import { ApplyDialog } from "../forms/ApplyDialog";
 import { pageMetadata } from "../seo";
 import { type JobDescription, JobPage } from "./JobPage";
 
-export const metadata = pageMetadata({ title: "UI / UX Designer - Tekcel", path: "/ui-ux-designer/" });
+export const metadata = pageMetadata({ title: "UI / UX Designer - Tekcel", description: "UI/UX Designer opening at Tekcel Consulting. See the role and apply online.", path: "/ui-ux-designer/" });
 
 // The old site has only "Lorem ipsum" filler here; the real text must come from the company.
 const job: JobDescription = {

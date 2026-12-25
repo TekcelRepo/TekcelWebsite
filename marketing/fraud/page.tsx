@@ -12,7 +12,7 @@ const LINKS = "[&_a]:text-[#d42c18] [&_a]:hover:underline";
 
 export const metadata = pageMetadata({
   title: "Recruitment Fraud Alert - Tekcel",
-  description: "Fraudulent job offers and fake recruiter profiles are on the rise across the staffing industry. Learn how we really communicate, spot the warning signs, and report anything suspicious.",
+  description: "Fake job offers in Tekcel's name? Learn how our recruiters really communicate, how to spot the warning signs, and how to report anything suspicious.",
   path: "/recruitment-fraud-alert/",
 });
 

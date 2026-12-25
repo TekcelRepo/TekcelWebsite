@@ -6,7 +6,7 @@ import { pageMetadata } from "../seo";
 const lead = "Tekcel Consulting partners with organizations across a range of industries, applying the same technology expertise and workforce solutions that power our Healthcare and Technology divisions to the sectors where our clients do business.";
 const buttons = [{ label: "Talk to Our Team", href: "/contact-us/" }, { label: "Request Talent", href: "/request-talent/" }];
 
-export const metadata = pageMetadata({ title: "Other Industries Served - Tekcel", description: lead, path: "/other-industries-served/" });
+export const metadata = pageMetadata({ title: "Other Industries Served - Tekcel", description: "Tekcel Consulting brings technology expertise and workforce solutions to organizations across a range of industries beyond healthcare and technology.", path: "/other-industries-served/" });
 
 const industries = [
   { icon: FiDollarSign, title: "Financial Services & Insurance", text: "Technology and staffing support for the systems, security, and compliance financial organizations depend on." },

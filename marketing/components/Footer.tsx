@@ -61,7 +61,7 @@ export function Footer() {
             </div>
           </div>
           <p className="rounded-[28px] border border-white/30 bg-ink px-5 py-2.5 text-center">
-            {footer.copyright} | Designed &amp; Developed by{" "}
+            Designed &amp; Developed by{" "}
             <a href="https://cgxperts.com/" className="hover:underline">CGxperts</a>
           </p>
         </div>

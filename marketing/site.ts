@@ -65,7 +65,6 @@ export const social = {
 
 export const footer = {
   tagline: "Helping you achieve more with less effort through smart, scalable, and future-ready technology solutions.",
-  copyright: "Copyright © 2026 Tekcel | All Rights Reserved",
   columns: [
     {
       title: "Company",

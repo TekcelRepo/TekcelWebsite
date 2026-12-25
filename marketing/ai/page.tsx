@@ -4,7 +4,7 @@ import { pageMetadata } from "../seo";
 
 const lead = "We help organizations harness artificial intelligence and data analytics to work smarter — from data strategy and infrastructure to machine learning models and business intelligence dashboards that drive real decisions.";
 
-export const metadata = pageMetadata({ title: "AI & Data Analytics - Tekcel", description: lead, path: "/ai-data-analytics/" });
+export const metadata = pageMetadata({ title: "AI & Data Analytics - Tekcel", description: "AI and data analytics consulting from Tekcel: data strategy, machine learning, business intelligence dashboards and cloud data warehousing.", path: "/ai-data-analytics/" });
 
 const services = [
   { icon: FiDatabase, title: "Data Strategy & Governance", text: "We assess your current data landscape and build a clear roadmap for clean, reliable, well-governed data." },

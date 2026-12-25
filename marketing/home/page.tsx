@@ -1,5 +1,5 @@
 import { Clients } from "../components/Clients";
-import { OrganizationJsonLd, pageMetadata } from "../seo";
+import { pageMetadata } from "../seo";
 import { meta } from "./content";
 import { About } from "./sections/About";
 import { Careers } from "./sections/Careers";
@@ -15,7 +15,6 @@ export const metadata = pageMetadata({ ...meta, path: "/" });
 export default function HomePage() {
   return (
     <>
-      <OrganizationJsonLd />
       <Hero />
       <About />
       <Divisions />
