@@ -7,16 +7,16 @@ type Item = { icon: IconType; title: string; text: string; button: { label: stri
 /** Red section with two white cards and a button under each. */
 export function Audience({ title, text, items }: { title: string; text: string; items: Item[] }) {
   return (
-    <section className="bg-brand py-14 lg:py-[90px]">
-      <div className="mx-auto w-[88.9%] max-w-[1600px]">
-        <InfoHeading title={title} text={text} tone="[&_p]:text-white" />
+    <section className="bg-page py-10 lg:py-16">
+      <div className="mx-auto w-[94%] max-w-[1500px] rounded-[40px] bg-solid px-[5%] py-14 lg:py-20">
+        <InfoHeading title={title} text={text} tone="text-white [&_p]:text-white" />
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-[38px]">
           {items.map((it) => (
             <div key={it.title} className="flex flex-col">
-              <div className="flex gap-4 rounded-[18px] bg-white px-7 py-9 text-[15px] leading-[1.65] text-[#4a505c] sm:px-9">
+              <div className="flex gap-4 rounded-3xl bg-card px-7 py-9 text-base leading-[1.65] text-muted sm:px-9">
                 <it.icon aria-hidden className="mt-1 size-8 shrink-0 text-brand" />
                 <div>
-                  <h3 className="pb-2.5 text-lg text-ink">{it.title}</h3>
+                  <h3 className="pb-2.5 text-lg text-fg">{it.title}</h3>
                   <p>{it.text}</p>
                 </div>
               </div>

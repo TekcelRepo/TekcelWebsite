@@ -13,17 +13,17 @@ export const metadata = pageMetadata({ ...meta, path: "/tekcel-professional/" })
 
 function Expertise() {
   return (
-    <section className="bg-white py-14 lg:py-20">
-      <div className="mx-auto w-[80%] max-w-[1440px]">
+    <section className="bg-page py-14 lg:py-20">
+      <div className="mx-auto w-[88%] max-w-[1320px]">
         <SectionHeading title={expertise.title} accent={expertise.accent} width="max-w-[640px]" />
-        <div className="space-y-5 pt-6">
+        <div data-stagger className="space-y-6 pt-10">
           {expertise.cards.map((c, i) => (
-            <article key={c.id} id={c.id} className={`grid scroll-mt-6 overflow-x-clip gap-8 rounded-[10px] px-7 py-10 text-white sm:p-10 lg:grid-cols-[3fr_2fr] lg:gap-14 ${i % 2 ? "bg-brand" : "bg-slate"}`}>
-              <div data-reveal="left">
-                <h3 className="pb-6 text-[34px] leading-[1.1] sm:text-5xl sm:leading-[1.1] xl:pb-9 xl:text-[72px] xl:leading-[1.1]">{c.title}</h3>
+            <article key={c.id} id={c.id} className={`grid scroll-mt-28 gap-8 rounded-[36px] p-8 sm:p-12 lg:grid-cols-[3fr_2fr] lg:gap-14 ${i % 2 ? "bg-solid text-white" : "bg-deep"}`}>
+              <div>
+                <h3 className="pb-6 text-[34px] leading-[1.1] sm:text-5xl xl:text-[60px]">{c.title}</h3>
                 <p className="max-w-[500px]">{c.text}</p>
               </div>
-              <div data-reveal="right">
+              <div>
                 <p className="pb-3 font-bold">{c.listTitle}</p>
                 <ul className="list-disc space-y-2.5 pb-5 pl-4">
                   {c.list.map((l) => <li key={l}>{l}</li>)}
@@ -43,17 +43,17 @@ export default function ProfessionalPage() {
   return (
     <>
       <PageHero logo="professional" {...hero} />
-      <MediaText {...intro} className="bg-[#f5f5f5]" />
+      <MediaText {...intro} className="bg-alt" />
       <Services {...services} />
       <Expertise />
-      <section className="bg-slate py-14 text-white lg:py-20">
-        <div className="mx-auto w-[80%] max-w-[1440px]">
+      <section className="bg-alt py-16 lg:py-28">
+        <div className="mx-auto w-[88%] max-w-[1320px]">
           <SectionHeading light title={why.title} accent={why.accent} width="max-w-[900px]" />
           <div className="pt-8"><ArrowSteps items={why.items} /></div>
         </div>
       </section>
       <Industries text={industries} />
-      <CtaBand {...cta} shape="arch" />
+      <CtaBand {...cta} />
     </>
   );
 }

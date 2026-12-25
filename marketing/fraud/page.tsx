@@ -8,7 +8,7 @@ import { email, phones } from "../site";
 const FULL = "mx-auto w-[88.9%] max-w-[1600px]";
 const mail = <a href={`mailto:${email}`}>{email}</a>;
 const phone = <a href={phones[0].href} className="whitespace-nowrap">{phones[0].label}</a>;
-const LINKS = "[&_a]:text-[#d42c18] [&_a]:hover:underline";
+const LINKS = "[&_a]:text-accent [&_a]:hover:underline";
 
 export const metadata = pageMetadata({
   title: "Recruitment Fraud Alert - Tekcel",
@@ -48,29 +48,29 @@ const steps = [
 export default function FraudPage() {
   return (
     <>
-      <section className="bg-ink py-16 text-white lg:pt-[110px] lg:pb-[90px]">
+      <section className="bg-deep py-16 text-deep-fg lg:pt-[110px] lg:pb-[90px]">
         <div className={FULL}>
           <h1 className="pb-2.5 text-[32px]">Recruitment Fraud Alert</h1>
-          <p className="max-w-[820px] pb-8 text-[17px] leading-[1.6] text-mist">Fraudulent job offers and fake recruiter profiles are on the rise across the staffing industry. Tekcel Consulting Inc. is committed to protecting candidates and clients. Learn how we really communicate, spot the warning signs, and report anything suspicious.</p>
+          <p className="max-w-[820px] pb-8 text-[17px] leading-[1.6] text-deep-muted">Fraudulent job offers and fake recruiter profiles are on the rise across the staffing industry. Tekcel Consulting Inc. is committed to protecting candidates and clients. Learn how we really communicate, spot the warning signs, and report anything suspicious.</p>
           <div className="flex flex-wrap gap-4">
             <LineButton href="/contact-us/" on="black">Contact Our Team</LineButton>
             <LineButton href="/healthcare-jobs/" on="black">Explore Real Openings</LineButton>
           </div>
         </div>
       </section>
-      <section className="bg-[#f5f5f5] py-14 lg:py-[90px]">
+      <section className="bg-alt py-14 lg:py-[90px]">
         <div className={FULL}>
           <InfoHeading title="How Tekcel Really Communicates" text="Every genuine message from our recruitment team comes through these official channels. If a message does not match, treat it with caution." />
           <InfoCards items={channels} />
         </div>
       </section>
-      <section className="bg-white py-14 lg:py-[90px]">
+      <section className="bg-page py-14 lg:py-[90px]">
         <div className={FULL}>
           <InfoHeading title="Common Red Flags" text="Recruitment fraud usually follows the same patterns. If you see any of these, stop and verify before sharing anything." />
-          <InfoCards items={flags} className="bg-[#f6f5f3]" />
+          <InfoCards items={flags} className="bg-alt" />
         </div>
       </section>
-      <section className="bg-ink py-14 text-white lg:py-[90px]">
+      <section className="bg-deep py-14 text-deep-fg lg:py-[90px]">
         <div className={`${FULL} grid gap-12 lg:grid-cols-2 lg:gap-[70px]`}>
           <div>
             <h2 className="pb-6 text-[26px]">Tekcel Will Never Ask You To…</h2>
@@ -86,10 +86,10 @@ export default function FraudPage() {
           />
         </div>
       </section>
-      <section className="bg-[#f5f5f5] py-14 lg:py-[90px]">
+      <section className="bg-alt py-14 lg:py-[90px]">
         <div className={FULL}>
           <InfoHeading title="How to Verify and Report" text="Three simple steps protect you and help us stop fraudsters." />
-          <InfoCards items={steps} className={`bg-white shadow-lg ${LINKS}`} />
+          <InfoCards items={steps} className={`bg-card shadow-lg ${LINKS}`} />
         </div>
       </section>
       <Audience

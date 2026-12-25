@@ -35,13 +35,13 @@ export default function AiPage() {
         image="/images/photos/ai-data-analytics-hero.jpg"
         alt="Data analyst reviewing AI-driven analytics dashboards"
       />
-      <section className="bg-[#f6f5f3] py-16 lg:py-[100px]">
+      <section className="bg-alt py-16 lg:py-[100px]">
         <div className={WIDE}>
           <ModernHeading eyebrow="What We Do" title="AI & Analytics Services Built Around Your Data" text="Wherever you are on your data journey, we help you turn information into a real business advantage." />
           <CardGrid items={services} cols={3} />
         </div>
       </section>
-      <section className="bg-white py-16 lg:py-[100px]">
+      <section className="bg-page py-16 lg:py-[100px]">
         <div className={WIDE}>
           <ModernHeading eyebrow="How We Work" title="A Clear Path From Data to Decisions" text="A simple, predictable process that keeps you informed from discovery to delivery." />
           <CardGrid items={steps} cols={4} />

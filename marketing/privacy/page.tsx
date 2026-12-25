@@ -8,7 +8,7 @@ export const metadata = pageMetadata({ title: "Privacy Policy - Tekcel", descrip
 function rich(text: string) {
   return text.split(/(\*\*.+?\*\*|https:\/\/tekcelinc\.com\/)/).map((part, i) => {
     if (part.startsWith("**")) return <strong key={i}>{part.slice(2, -2)}</strong>;
-    if (part === `${SITE_URL}/`) return <Link key={i} href="/" className="text-[#d42c18] hover:underline">{part}</Link>;
+    if (part === `${SITE_URL}/`) return <Link key={i} href="/" className="text-accent hover:underline">{part}</Link>;
     return part;
   });
 }
@@ -22,7 +22,7 @@ function render(b: Block, i: number) {
 
 export default function PrivacyPage() {
   return (
-    <section className="bg-white py-16 lg:py-[90px]">
+    <section className="bg-page py-16 lg:py-[90px]">
       <div className="mx-auto w-[80%] max-w-[1440px] space-y-4">
         <h1 className="text-[36px] font-extrabold sm:text-[42px]">Privacy Policy</h1>
         {blocks.map(render)}

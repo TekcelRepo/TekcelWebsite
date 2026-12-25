@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { nav } from "../site";
 import { NavLink } from "./NavLink";
 
-const ITEM = "block border-b border-black/5 py-2.5 font-bold tracking-[1.5px]";
+const ITEM = "block border-b border-line py-3 font-semibold";
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -38,7 +38,7 @@ export function MobileMenu() {
         aria-controls="mobile-menu"
         aria-label={open ? "Close menu" : "Open menu"}
         onClick={() => setOpen(!open)}
-        className="-mr-2 flex size-12 items-center justify-center text-white"
+        className="-mr-2 flex size-12 items-center justify-center text-fg"
       >
         <svg aria-hidden viewBox="0 0 24 24" className="size-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round">
           <path d={open ? "M5 5l14 14M19 5L5 19" : "M3 6h18M3 12h18M3 18h18"} />
@@ -51,23 +51,23 @@ export function MobileMenu() {
         onClick={(e) => {
           if ((e.target as Element).closest("a")) setOpen(false);
         }}
-        className="absolute inset-x-[7.5%] top-full z-50 mt-2 max-h-[calc(100dvh-110px)] overflow-y-auto overscroll-contain bg-paper p-4 text-ink shadow-xl sm:left-auto sm:w-96"
+        className="absolute inset-x-[7.5%] top-full z-50 mt-2 max-h-[calc(100dvh-110px)] overflow-y-auto overscroll-contain rounded-3xl border border-line bg-card p-4 text-fg shadow-xl sm:left-auto sm:w-96"
       >
         <ul>
           {nav.map((item) => (
             <li key={item.label}>
               {item.href ? (
-                <NavLink href={item.href} className={`${ITEM} px-4 ${item.children ? "bg-black/[.03]" : ""}`} activeClassName="text-brand">
+                <NavLink href={item.href} className={`${ITEM} px-4 ${item.children ? "bg-alt" : ""}`} activeClassName="text-accent">
                   {item.label}
                 </NavLink>
               ) : (
-                <span className={`${ITEM} bg-black/[.03] px-4`}>{item.label}</span>
+                <span className={`${ITEM} bg-alt px-4`}>{item.label}</span>
               )}
               {item.children && (
                 <ul className="pl-6">
                   {item.children.map((c) => (
                     <li key={c.label}>
-                      <NavLink href={c.href} className={`${ITEM} px-4`} activeClassName="text-brand">
+                      <NavLink href={c.href} className={`${ITEM} px-4`} activeClassName="text-accent">
                         {c.label}
                       </NavLink>
                     </li>

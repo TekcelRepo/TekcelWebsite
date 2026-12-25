@@ -5,7 +5,7 @@ import { SubmitButton } from "../components/LineButton";
 import { type FormState, submitForm } from "./actions";
 import { type Field, type FormId, forms, RESUME_TYPES, TIME_FIELD, TRAP_FIELD } from "./definitions";
 
-const INPUT = "w-full rounded border border-[#707070] bg-transparent p-3.5 text-base leading-tight placeholder:text-[#555]";
+const INPUT = "w-full rounded-2xl border border-[#8b95ad] bg-card px-4 py-3.5 text-base leading-tight transition-colors placeholder:text-muted hover:border-fg";
 
 function Control({ field, id }: { field: Field; id: string }) {
   const label = field.label + (field.required ? " *" : "");
@@ -75,7 +75,7 @@ export function InquiryForm({ id, title, children }: { id: FormId; title: string
         <input name={TRAP_FIELD} tabIndex={-1} autoComplete="off" />
       </div>
       {children && <div className="pt-4 text-sm font-bold">{children}</div>}
-      <p role="status" className={`text-[15px] font-bold ${state ? "pt-4" : ""} ${state?.ok ? "text-green-800" : "text-brand-dark"}`}>{state?.message}</p>
+      <p role="status" className={`text-[15px] font-bold ${state ? "pt-4" : ""} ${state?.ok ? "text-green-800" : "text-accent"}`}>{state?.message}</p>
       <div className="pt-6 text-center"><SubmitButton pending={pending} /></div>
     </form>
   );

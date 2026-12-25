@@ -11,7 +11,7 @@ export function JobPage({ job, children }: { job: JobDescription; children: Reac
   return (
     <>
       <PageHero background="/images/banners/squares.jpg" title={job.title} />
-      <section className="bg-white py-14 lg:py-20">
+      <section className="bg-page py-14 lg:py-20">
         <div className="mx-auto w-[80%] max-w-[1440px]">
           <h2 className="pb-3 text-[34px] sm:text-[45px]">Job Description:</h2>
           <p className="text-2xl font-bold sm:text-3xl">{job.title}</p>

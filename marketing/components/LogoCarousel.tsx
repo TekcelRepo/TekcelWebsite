@@ -59,8 +59,8 @@ export function LogoCarousel({ logos }: { logos: Logo[] }) {
       <ul ref={track} data-reveal="fade" className="flex snap-x snap-mandatory overflow-x-auto pt-7 [scrollbar-width:none]">
         {COPIES.flatMap((copy) =>
           logos.map((l) => (
-            <li key={`${copy}-${l.name}`} aria-hidden={copy !== 1} className="w-full shrink-0 snap-start px-[25px] sm:w-1/2 lg:w-1/4">
-              <button type="button" tabIndex={copy === 1 ? 0 : -1} onClick={() => open(l)} className="mx-auto block w-full max-w-[260px] cursor-pointer">
+            <li key={`${copy}-${l.name}`} aria-hidden={copy !== 1} className="w-full shrink-0 snap-start px-2.5 sm:w-1/2 lg:w-1/4">
+              <button type="button" tabIndex={copy === 1 ? 0 : -1} onClick={() => open(l)} className="mx-auto block w-full max-w-[260px] cursor-pointer rounded-3xl border border-line bg-white px-6 py-7 transition-shadow hover:shadow-lg">
                 <Image src={l.src} alt={copy === 1 ? l.name : ""} width={320} height={104} sizes="260px" className="w-full" />
               </button>
             </li>
@@ -73,7 +73,7 @@ export function LogoCarousel({ logos }: { logos: Logo[] }) {
         onClick={() => popup.current?.close()}
         className="m-0 h-dvh max-h-none w-screen max-w-none bg-transparent backdrop:bg-[#0b0b0b]/80 open:flex open:items-center open:justify-center"
       >
-        <div className="relative bg-white shadow-[0_0_8px_rgba(0,0,0,.6)]">
+        <div className="relative bg-card shadow-[0_0_8px_rgba(0,0,0,.6)]">
           <button type="button" aria-label="Close" className="absolute right-0 bottom-full flex size-11 cursor-pointer items-center justify-center text-[36px] leading-none text-white">×</button>
           <Image src={opened.src} alt={opened.name} width={320} height={104} unoptimized className="w-[320px] max-w-[80vw]" />
         </div>

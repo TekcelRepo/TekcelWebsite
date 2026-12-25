@@ -3,17 +3,19 @@ import Image from "next/image";
 export type Picture = { src: string; width: number; height: number; alt?: string };
 type Props = { image: Picture; title: string; accent: string; paragraphs: string[]; imageRight?: boolean; narrowImage?: boolean; className?: string };
 
-/** Picture on one side, heading and paragraphs on the other. */
-export function MediaText({ image, title, accent, paragraphs, imageRight, narrowImage, className = "bg-white" }: Props) {
+/** Framed picture on one side, heading and paragraphs on the other. */
+export function MediaText({ image, title, accent, paragraphs, imageRight, narrowImage, className = "bg-page" }: Props) {
   return (
-    <section className={`py-14 lg:py-20 ${className}`}>
-      <div className={`mx-auto grid w-[80%] max-w-[1440px] items-center gap-10 lg:gap-16 ${narrowImage ? "lg:grid-cols-[2fr_3fr]" : "lg:grid-cols-2"}`}>
-        <Image data-reveal={imageRight ? "right" : "left"} src={image.src} alt={image.alt ?? ""} width={image.width} height={image.height} sizes={`(min-width: 1024px) ${image.width}px, 80vw`} className={`mx-auto ${imageRight ? "lg:order-last" : ""}`} />
-        <div data-reveal={imageRight ? "left" : "right"} className="text-center lg:text-left">
-          <h2 className="pb-5 text-[34px] sm:text-[45px]">
+    <section className={`py-16 lg:py-28 ${className}`}>
+      <div className={`mx-auto grid w-[86%] max-w-[1320px] items-center gap-10 lg:gap-20 ${narrowImage ? "lg:grid-cols-[2fr_3fr]" : "lg:grid-cols-2"}`}>
+        <div data-reveal={imageRight ? "right" : "left"} className={`picture-frame ${imageRight ? "lg:order-last" : ""}`}>
+          <Image src={image.src} alt={image.alt ?? ""} width={image.width} height={image.height} sizes={`(min-width: 1024px) ${image.width}px, 80vw`} className="mx-auto" />
+        </div>
+        <div data-reveal={imageRight ? "left" : "right"}>
+          <h2 className="pb-6 text-[34px] sm:text-[50px]">
             {title} <span className="text-brand">{accent}</span>
           </h2>
-          <div className="space-y-4">
+          <div className="space-y-4 text-muted">
             {paragraphs.map((p) => <p key={p}>{p}</p>)}
           </div>
         </div>

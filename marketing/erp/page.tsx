@@ -1,7 +1,6 @@
 import Image from "next/image";
 import { ArrowSteps } from "../components/ArrowSteps";
 import { CtaBand } from "../components/CtaBand";
-import { Divider } from "../components/Divider";
 import { Industries } from "../components/Industries";
 import { MediaText } from "../components/MediaText";
 import { PageHero } from "../components/PageHero";
@@ -17,21 +16,20 @@ function Subheading({ title, accent }: { title: string; accent: string }) {
 
 function Consulting() {
   return (
-    <section className="bg-white bg-[url(/images/brand/pattern-squares.png)] bg-no-repeat pt-14 lg:pt-20">
-      <div className="mx-auto w-[80%] max-w-[1440px]">
+    <section className="bg-page py-16 lg:py-28">
+      <div className="mx-auto w-[88%] max-w-[1320px]">
         <SectionHeading title={consulting.title} accent={consulting.accent} text={consulting.text} width="max-w-[760px]" />
         <Subheading title={consulting.subtitle} accent={consulting.subaccent} />
-        <ul className="flex flex-wrap justify-center gap-9">
+        <ul data-stagger className="flex flex-wrap justify-center gap-6">
           {consulting.items.map((c) => (
-            <li key={c.title} className="group relative w-full overflow-hidden rounded-[20px] border border-brand bg-white px-5 pt-10 pb-6 text-center before:absolute before:inset-0 before:bg-brand before:transition-[clip-path] before:duration-300 before:ease-in before:[clip-path:circle(50px_at_0_0)] hover:before:[clip-path:circle(150%_at_0_0)] md:w-[calc(50%-18px)] lg:w-[calc(33.333%-24px)]">
-              <Image src={c.icon} alt="" width={116} height={116} className="icon-grow relative mx-auto mb-8 w-[70px]" />
-              <h4 className="relative pb-2.5 text-xl transition-colors duration-300 group-hover:text-white">{c.title}</h4>
-              <p className="relative transition-colors duration-300 group-hover:text-white">{c.text}</p>
+            <li key={c.title} className="card w-full p-8 md:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)]">
+              <Image src={c.icon} alt="" width={116} height={116} className="icon-grow mb-6 w-[76px]" />
+              <h4 className="pb-2.5 text-xl">{c.title}</h4>
+              <p className="text-muted">{c.text}</p>
             </li>
           ))}
         </ul>
       </div>
-      <div aria-hidden className="mx-auto mt-4 h-[100px] w-[114px] bg-[#efefef] [clip-path:polygon(50%_0,100%_100%,0_100%)]" />
     </section>
   );
 }
@@ -40,23 +38,22 @@ function Consulting() {
 function Comparison() {
   const [aspect, ...columns] = comparison.columns;
   return (
-    <section className="relative bg-[#efefef] py-14 lg:py-20">
-      <Divider shape="chevron" className="top-0 h-[350px]" />
-      <div className="relative mx-auto w-[80%] max-w-[1440px]">
+    <section className="bg-alt py-16 lg:py-20">
+      <div className="relative mx-auto w-[88%] max-w-[1320px]">
         <SectionHeading title={comparison.title} accent={comparison.accent} tail={comparison.tail} width="max-w-[640px]" />
-        <table data-reveal="grow" className="mt-6 block w-full border-collapse text-center md:table md:table-fixed">
+        <table data-reveal="grow" className="mt-6 block w-full border-collapse text-center md:table md:table-fixed md:overflow-hidden md:rounded-3xl md:bg-card">
           <thead className="sr-only md:not-sr-only md:table-header-group">
-            <tr className="bg-brand font-heading text-xl text-white">
-              {[aspect, ...columns].map((c, i) => <th key={c} scope="col" className={`border border-black px-6 py-2.5 ${i ? "" : "w-[28%]"}`}>{c}</th>)}
+            <tr className="bg-solid text-xl text-white">
+              {[aspect, ...columns].map((c, i) => <th key={c} scope="col" className={`px-6 py-4 text-left ${i ? "" : "w-[28%]"}`}>{c}</th>)}
             </tr>
           </thead>
           <tbody className="block md:table-row-group">
             {comparison.rows.map(([name, ...cells]) => (
-              <tr key={name} className="mb-5 block border border-black transition-colors hover:bg-[#f5f5f5] md:table-row">
-                <th scope="row" className="block bg-brand px-4 py-2 font-bold text-white md:table-cell md:border md:border-black md:bg-transparent md:px-6 md:text-ink">{name}</th>
+              <tr key={name} className="mb-5 block overflow-hidden rounded-2xl border border-line bg-card md:table-row md:rounded-none md:border-0 md:border-b md:hover:bg-tint">
+                <th scope="row" className="block bg-solid px-4 py-2 font-bold text-white md:table-cell md:bg-transparent md:px-6 md:text-left md:text-fg">{name}</th>
                 {cells.map((c, i) => (
-                  <td key={c} className="block px-4 py-2.5 md:table-cell md:border md:border-black md:px-6 md:py-1.5">
-                    <span aria-hidden className="block text-sm font-bold text-brand-dark md:hidden">{columns[i]}</span>
+                  <td key={c} className="block px-4 py-2.5 md:table-cell text-left text-muted md:px-6 md:py-4">
+                    <span aria-hidden className="block text-sm font-bold text-accent md:hidden">{columns[i]}</span>
                     {c}
                   </td>
                 ))}
@@ -73,9 +70,9 @@ export default function ErpPage() {
   return (
     <>
       <PageHero {...hero} />
-      <MediaText {...why} className="bg-white bg-[url(/images/brand/pattern-red.png)] bg-[position:100%_100%] bg-no-repeat" />
-      <section className="bg-[#f0eeee] py-14 lg:py-20">
-        <div className="mx-auto w-[80%] max-w-[1440px]">
+      <MediaText {...why} className="bg-page" />
+      <section className="bg-alt py-14 lg:py-20">
+        <div className="mx-auto w-[88%] max-w-[1320px]">
           <SectionHeading title={solutions.title} accent={solutions.accent} text={solutions.text} width="max-w-[760px]" />
           <Subheading title={solutions.subtitle} accent={solutions.subaccent} />
           <ArrowSteps items={solutions.items} />
@@ -84,7 +81,7 @@ export default function ErpPage() {
       <Consulting />
       <Comparison />
       <Industries text={industries} />
-      <CtaBand {...cta} shape="arch" />
+      <CtaBand {...cta} />
     </>
   );
 }

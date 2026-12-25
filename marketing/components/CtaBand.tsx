@@ -1,18 +1,16 @@
-import { Divider, type DividerShape } from "./Divider";
 import { LineButton } from "./LineButton";
 
-type Props = { title: string; accent?: string; text: string; button: { label: string; href: string }; shape?: DividerShape; fill?: string; background?: string };
+type Props = { title: string; accent?: string; text: string; button: { label: string; href: string } };
 
-/** Grey call to action above the footer. */
-export function CtaBand({ title, accent, text, button, shape, fill = "#fff", background = "bg-[#efefef]" }: Props) {
+/** Call to action above the footer. */
+export function CtaBand({ title, accent, text, button }: Props) {
   return (
-    <section className={`relative bg-[url(/images/brand/pattern-net.png)] bg-[position:100%_100%] bg-no-repeat pb-16 text-center ${background} ${shape ? "pt-28" : "pt-14"}`}>
-      {shape && <Divider shape={shape} flip fill={fill} className="top-0 h-[60px] sm:h-[100px]" />}
-      <div data-reveal="grow" className="relative mx-auto w-[80%] max-w-[1000px]">
-        <h2 className="pb-2.5 text-[34px] sm:text-[45px]">
+    <section className="bg-page py-16 lg:py-24">
+      <div data-reveal="grow" className="picture-frame mx-auto w-[90%] max-w-[1240px] py-14! text-center lg:py-24!">
+        <h2 className="mx-auto max-w-[820px] pb-4 text-[34px] sm:text-[52px]">
           {title} {accent && <span className="text-brand">{accent}</span>}
         </h2>
-        <p className="pb-6">{text}</p>
+        <p className="mx-auto max-w-[760px] pb-8 text-lg text-muted">{text}</p>
         <LineButton href={button.href} on="white">{button.label}</LineButton>
       </div>
     </section>

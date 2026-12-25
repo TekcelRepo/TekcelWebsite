@@ -30,7 +30,7 @@ export default function IndustriesPage() {
         image="/images/photos/other-industries-hero.jpg"
         alt="Diverse team of business professionals collaborating"
       />
-      <section className="bg-[#f6f5f3] py-16 lg:py-[100px]">
+      <section className="bg-alt py-16 lg:py-[100px]">
         <div className={WIDE}>
           <ModernHeading eyebrow="Industries" title="Where We Bring Our Expertise" text="From finance to the public sector, our technology consulting and staffing teams adapt to the compliance, timelines, and priorities of your industry." />
           <CardGrid items={industries} cols={3} />

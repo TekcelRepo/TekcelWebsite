@@ -8,7 +8,7 @@ import { type Job, jobs } from "./jobs";
 /** "Search Live Openings" block. */
 export function JobSearch({ category, text }: { category: Job["category"]; text: string }) {
   return (
-    <section className="bg-white py-14 lg:py-[90px]">
+    <section className="bg-page py-14 lg:py-[90px]">
       <div className="mx-auto grid w-[88.9%] max-w-[1600px] gap-10 lg:grid-cols-[2.2fr_1fr] lg:gap-[70px]">
         <div>
           <h2 className="pb-3 text-[34px] font-extrabold sm:text-[44px]">Search Live Openings</h2>

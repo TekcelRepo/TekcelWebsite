@@ -2,41 +2,29 @@ import Image from "next/image";
 
 export type Pill = { icon?: string; title: string; list?: string[]; text?: string };
 
-/** Numbered red and black rounded bars ("01 Cyber Strategy…"). */
+/** Numbered service cards ("01 Cyber Strategy…"). */
 export function NumberedPills({ items }: { items: Pill[] }) {
   return (
-    <ol className="mx-auto max-w-[936px] space-y-9 pt-8 lg:space-y-11">
-      {items.map((it, i) => {
-        const tone = i % 2 ? "bg-ink" : "bg-brand";
-        return (
-          <li
-            key={it.title}
-            className={`flex overflow-hidden rounded-[48px] text-white lg:rounded-[60px] ${tone} ${it.icon ? "flex-col px-8 pt-8 md:flex-row md:p-0" : "mx-auto max-w-[720px]"}`}
-          >
+    <ol data-stagger className="flex flex-wrap justify-center gap-6 pt-12">
+      {items.map((it, i) => (
+        <li key={it.title} className="card flex w-full flex-col p-7 sm:p-9 md:w-[calc(50%-12px)] xl:w-[calc(33.333%-16px)]">
+          <div className="flex items-center justify-between pb-7">
             {it.icon && (
-              <div data-reveal="left" className="flex shrink-0 items-center justify-center md:w-[165px]">
-                <Image src={it.icon} alt="" width={118} height={118} sizes="100px" className="icon-grow w-[90px] md:w-[66px]" />
-              </div>
+              <span className="flex size-[72px] items-center justify-center rounded-[20px] bg-solid">
+                <Image src={it.icon} alt="" width={118} height={118} sizes="80px" className="icon-grow w-11" />
+              </span>
             )}
-            <div
-              aria-hidden
-              data-reveal="left"
-              className={`flex shrink-0 items-center justify-center font-heading text-[42px] font-bold lg:text-[50px] ${it.icon ? `pt-2 md:bg-white md:pt-0 md:w-[99px] ${i % 2 ? "md:text-ink" : "md:text-brand"}` : `w-[92px] bg-white sm:w-[158px] ${i % 2 ? "text-ink" : "text-brand"}`}`}
-            >
-              {String(i + 1).padStart(2, "0")}
-            </div>
-            <div data-reveal="left" data-reveal-duration="1500" className={it.icon ? "pt-3 pb-10 md:px-[75px] md:py-8" : "px-6 py-7 sm:px-[75px]"}>
-              <h3 className="pb-2.5 text-[22px] sm:text-[25px]">{it.title}</h3>
-              {it.text && <p className="sm:text-lg sm:leading-7">{it.text}</p>}
-              {it.list && (
-                <ul className="list-disc pl-[18px] text-[17px] leading-[26px] sm:text-lg sm:leading-[26px]">
-                  {it.list.map((l) => <li key={l}>{l}</li>)}
-                </ul>
-              )}
-            </div>
-          </li>
-        );
-      })}
+            <span aria-hidden className="text-[54px] leading-none font-extrabold tracking-tight text-[#c9d5ec]">{String(i + 1).padStart(2, "0")}</span>
+          </div>
+          <h3 className="pb-3 text-2xl">{it.title}</h3>
+          {it.text && <p className="text-muted">{it.text}</p>}
+          {it.list && (
+            <ul className="space-y-2 text-muted">
+              {it.list.map((l) => <li key={l} className="flex gap-3 before:mt-[11px] before:size-1.5 before:shrink-0 before:rounded-full before:bg-brand">{l}</li>)}
+            </ul>
+          )}
+        </li>
+      ))}
     </ol>
   );
 }

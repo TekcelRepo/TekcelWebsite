@@ -41,20 +41,20 @@ export default function HealthcareJobsPage() {
         trust={["Contract, travel, local & permanent openings across the United States", "No fees for candidates — ever"]}
         image="/images/photos/healthcare-staffing-hero.jpg"
         alt="Team of healthcare professionals in a hospital corridor"
-        className="bg-ink"
+        
       />
       <JobSearch category="healthcare" text="Search current healthcare openings by keyword, specialty or location — apply in one click." />
-      <section id="specialties" className="bg-ink py-14 lg:py-[90px]">
+      <section id="specialties" className="bg-deep py-14 lg:py-[90px]">
         <div className={FULL}>
-          <InfoHeading title="Browse by Specialty" text="We place professionals across four core specialties. Select yours to see the roles and facilities we staff." tone="text-white" />
+          <InfoHeading title="Browse by Specialty" text="We place professionals across four core specialties. Select yours to see the roles and facilities we staff."  />
           <InfoCards items={specialties} />
           <div className="pt-8 text-center"><LineButton href="/healthcare-staffing/" on="black">See All Specialties We Staff</LineButton></div>
         </div>
       </section>
-      <section className="bg-paper py-14 lg:py-[90px]">
+      <section className="bg-alt py-14 lg:py-[90px]">
         <div className={FULL}>
           <InfoHeading title="Choose Your Engagement Type" text="Whether you want the freedom of travel, the stability of a local contract or a permanent home, we have a path for you." />
-          <InfoCards items={engagements} className="bg-[#f6f5f3]" />
+          <InfoCards items={engagements} className="bg-alt" />
         </div>
       </section>
       <Audience
