@@ -1,5 +1,5 @@
 import { FiBarChart2, FiCloud, FiCpu, FiDatabase, FiPieChart, FiTrendingUp } from "react-icons/fi";
-import { CardGrid, ModernHeading, RedBand, SplitHero, WIDE } from "../components/Modern";
+import { CardGrid, ModernHeading, RedBand, SplitHero } from "../components/Modern";
 import { pageMetadata } from "../seo";
 
 const lead = "We help organizations harness artificial intelligence and data analytics to work smarter — from data strategy and infrastructure to machine learning models and business intelligence dashboards that drive real decisions.";
@@ -35,17 +35,13 @@ export default function AiPage() {
         image="/images/photos/ai-data-analytics-hero.jpg"
         alt="Data analyst reviewing AI-driven analytics dashboards"
       />
-      <section className="bg-[#f6f5f3] py-16 lg:py-[100px]">
-        <div className={WIDE}>
-          <ModernHeading eyebrow="What We Do" title="AI & Analytics Services Built Around Your Data" text="Wherever you are on your data journey, we help you turn information into a real business advantage." />
-          <CardGrid items={services} cols={3} />
-        </div>
+      <section className="px-(--edge) py-16 lg:py-28">
+        <ModernHeading eyebrow="What We Do" title="AI & Analytics Services Built Around Your Data" text="Wherever you are on your data journey, we help you turn information into a real business advantage." />
+        <CardGrid items={services} cols={3} />
       </section>
-      <section className="bg-white py-16 lg:py-[100px]">
-        <div className={WIDE}>
-          <ModernHeading eyebrow="How We Work" title="A Clear Path From Data to Decisions" text="A simple, predictable process that keeps you informed from discovery to delivery." />
-          <CardGrid items={steps} cols={4} />
-        </div>
+      <section className="bg-fog px-(--edge) py-16 lg:py-28">
+        <ModernHeading eyebrow="How We Work" title="A Clear Path From Data to Decisions" text="A simple, predictable process that keeps you informed from discovery to delivery." />
+        <CardGrid items={steps} cols={4} />
       </section>
       <RedBand title="Ready to Put Your Data to Work?" text="Tell us about your data and analytics goals and we’ll help you build a plan to get there." buttons={[{ label: "Talk to Our Team", href: "/contact-us/" }]} />
     </>

@@ -13,20 +13,22 @@ export const metadata = pageMetadata({ ...meta, path: "/tekcel-digital/" });
 
 function AiSolutions() {
   return (
-    <section id="ai_solutions" className="bg-white py-14 lg:py-20">
-      <div className="mx-auto w-[80%] max-w-[1440px]">
-        <SectionHeading title={ai.title} accent={ai.accent} text={ai.text} width="max-w-[930px]" />
-        <div className="grid items-center gap-x-10 gap-y-10 pt-10 sm:grid-cols-2 lg:grid-cols-3">
-          <Image src="/images/digital/ai.png" alt="" width={573} height={353} sizes="(min-width: 1024px) 28vw, 80vw" className="mx-auto sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-span-2 lg:row-start-1" />
+    <section id="ai_solutions" className="bg-petal px-(--edge) py-16 lg:py-28">
+      <SectionHeading title={ai.title} accent={ai.accent} text={ai.text} />
+      <div className="grid gap-x-16 gap-y-12 pt-12 lg:grid-cols-2 lg:items-center lg:pt-16">
+        <Image data-reveal="fade" src="/images/digital/ai.png" alt="" width={573} height={353} sizes="(min-width: 1024px) 42vw, 90vw" className="w-full max-w-[640px]" />
+        <div className="border-t-2 border-ink">
           {ai.items.map((it) => (
-            <article key={it.title} className="mx-auto max-w-[300px] text-center">
-              <Image src={it.icon} alt="" width={86} height={86} className="mx-auto mb-3 w-16" />
-              <h3 className="pb-2.5 text-xl">{it.title}</h3>
-              <p>{it.text}</p>
+            <article key={it.title} data-reveal="rise" className="flex gap-6 border-b border-ink/30 py-6">
+              <Image src={it.icon} alt="" width={86} height={86} className="size-14 shrink-0" />
+              <div>
+                <h3 className="t3 pb-1.5">{it.title}</h3>
+                <p>{it.text}</p>
+              </div>
             </article>
           ))}
+          <div className="pt-9"><LineButton href={ai.button.href} on="white">{ai.button.label}</LineButton></div>
         </div>
-        <div data-reveal="grow" className="pt-12 text-center"><LineButton href={ai.button.href} on="white">{ai.button.label}</LineButton></div>
       </div>
     </section>
   );
@@ -36,12 +38,12 @@ export default function DigitalPage() {
   return (
     <>
       <PageHero logo="digital" {...hero} />
-      <MediaText {...intro} className="bg-[#f5f5f5]" />
-      <MediaText {...recruiters} imageRight />
+      <MediaText {...intro} />
+      <MediaText {...recruiters} imageRight tone="bg-fog" />
       <Services {...services} />
       <AiSolutions />
       <Industries text={industries} />
-      <CtaBand {...cta} shape="notch" />
+      <CtaBand {...cta} />
     </>
   );
 }

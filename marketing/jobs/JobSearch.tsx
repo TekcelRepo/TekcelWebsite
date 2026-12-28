@@ -8,11 +8,11 @@ import { type Job, jobs } from "./jobs";
 /** "Search Live Openings" block. */
 export function JobSearch({ category, text }: { category: Job["category"]; text: string }) {
   return (
-    <section className="bg-white py-14 lg:py-[90px]">
-      <div className="mx-auto grid w-[88.9%] max-w-[1600px] gap-10 lg:grid-cols-[2.2fr_1fr] lg:gap-[70px]">
+    <section className="bg-fog px-(--edge) py-16 lg:py-28">
+      <div className="grid gap-12 lg:grid-cols-[2fr_1fr] lg:gap-16">
         <div>
-          <h2 className="pb-3 text-[34px] font-extrabold sm:text-[44px]">Search Live Openings</h2>
-          <p className="pb-8 text-lg">{text}</p>
+          <h2 className="t2 pb-4">Search Live Openings</h2>
+          <p className="pb-10 text-lg">{text}</p>
           <JobList jobs={jobs.filter((j) => j.category === category)} />
         </div>
         <SideCards

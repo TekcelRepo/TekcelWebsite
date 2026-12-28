@@ -15,22 +15,22 @@ const INDUSTRIES = [
 
 export function Industries({ title = "Industries", accent = "We Serve", text }: { title?: string; accent?: string; text: string }) {
   return (
-    <section className="bg-paper bg-[url(/images/brand/pattern-red.png)] bg-[position:100%_100%] bg-no-repeat py-14 lg:pb-20">
-      <div className="mx-auto w-[80%] max-w-[1440px]">
-        <SectionHeading title={title} accent={accent} text={text} width="max-w-[930px]" />
-        <ul data-reveal="fade" className="grid gap-x-9 gap-y-10 pt-14 sm:grid-cols-2 lg:grid-cols-4 lg:gap-y-16">
-          {INDUSTRIES.map((it, i) => (
-            <li
-              key={it.title}
-              className={`relative flex flex-col items-center justify-center px-6 py-5 text-center before:absolute before:-top-1.5 before:-right-1.5 before:h-6 before:w-13 before:border-t before:border-r before:border-brand before:transition-all hover:before:size-full after:absolute after:-bottom-1.5 after:-left-1.5 after:h-6 after:w-13 after:border-b after:border-l after:border-ink after:transition-all hover:after:size-full ${i % 2 ? "bg-[#f5f5f5]" : "bg-[#f8ebea]"}`}
-            >
-              <h3 className="pb-2 text-lg leading-[1.2]">{it.title}</h3>
-              <Image src={`/images/industries/${it.icon}.png`} alt="" width={48} height={48} unoptimized className="icon-grow" />
-            </li>
-          ))}
-        </ul>
-        <div data-reveal="grow" className="pt-14 text-center"><LineButton href="/contact-us/" on="white">Find Talent for Your Industry</LineButton></div>
-      </div>
+    <section className="bg-fog px-(--edge) py-16 lg:py-28">
+      <SectionHeading title={title} accent={accent} text={text} />
+      <ul className="mt-12 grid border-t-2 border-ink sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+        {INDUSTRIES.map((it, i) => (
+          <li
+            key={it.title}
+            data-reveal="fade"
+            data-reveal-delay={(i % 4) * 90}
+            className="flex items-center justify-between gap-4 border-b border-ink/25 py-6 transition-colors duration-300 hover:bg-petal sm:px-5 lg:min-h-[190px] lg:flex-col-reverse lg:items-start lg:py-7 sm:odd:border-r lg:border-r lg:nth-[4n]:border-r-0 "
+          >
+            <h3 className="t3">{it.title}</h3>
+            <Image src={`/images/industries/${it.icon}.png`} alt="" width={48} height={48} unoptimized />
+          </li>
+        ))}
+      </ul>
+      <div className="pt-12"><LineButton href="/contact-us/" on="white">Find Talent for Your Industry</LineButton></div>
     </section>
   );
 }

@@ -11,24 +11,26 @@ export function JobPage({ job, children }: { job: JobDescription; children: Reac
   return (
     <>
       <PageHero background="/images/banners/squares.jpg" title={job.title} />
-      <section className="bg-white py-14 lg:py-20">
-        <div className="mx-auto w-[80%] max-w-[1440px]">
-          <h2 className="pb-3 text-[34px] sm:text-[45px]">Job Description:</h2>
-          <p className="text-2xl font-bold sm:text-3xl">{job.title}</p>
-          <dl className="pb-4">
+      <section className="grid gap-x-20 gap-y-12 px-(--edge) py-16 lg:grid-cols-[4fr_8fr] lg:py-24">
+        <div className="self-start lg:sticky lg:top-32">
+          <h2 className="t2 pb-6">Job Description:</h2>
+          <p className="t3 pb-6">{job.title}</p>
+          <dl className="border-t-2 border-ink">
             {job.facts.map(([name, value]) => (
-              <div key={name}><dt className="inline font-bold">{name}</dt><dd className="inline">: {value}</dd></div>
+              <div key={name} className="border-b border-ink/25 py-3"><dt className="inline font-bold">{name}</dt><dd className="inline">: {value}</dd></div>
             ))}
           </dl>
+        </div>
+        <div>
           {job.sections.map((s) => (
-            <div key={s.title} className="pb-4">
-              <h3 className="pb-2.5 text-[22px]">{s.title}</h3>
-              {s.text && <p>{s.text}</p>}
-              {s.list && <ul className="list-disc space-y-1 pl-4">{s.list.map((l) => <li key={l}>{l}</li>)}</ul>}
-              {s.lines && <div className="space-y-4">{s.lines.map((l) => <p key={l}>{l}</p>)}</div>}
+            <div key={s.title} className="pb-10">
+              <h3 className="t3 pb-4">{s.title}</h3>
+              {s.text && <p className="text-lg">{s.text}</p>}
+              {s.list && <ul className="border-t border-ink/40">{s.list.map((l) => <li key={l} className="border-b border-ink/25 py-3.5">{l}</li>)}</ul>}
+              {s.lines && <div className="border-t border-ink/40">{s.lines.map((l) => <p key={l} className="border-b border-ink/25 py-3.5">{l}</p>)}</div>}
             </div>
           ))}
-          <div className="pt-6">{children}</div>
+          {children}
         </div>
       </section>
     </>

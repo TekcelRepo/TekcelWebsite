@@ -1,6 +1,6 @@
 import { FiBookOpen, FiBox, FiBriefcase, FiDollarSign, FiShoppingBag } from "react-icons/fi";
 import { LuLandmark } from "react-icons/lu";
-import { CardGrid, ModernHeading, RedBand, SplitHero, WIDE } from "../components/Modern";
+import { CardGrid, ModernHeading, RedBand, SplitHero } from "../components/Modern";
 import { pageMetadata } from "../seo";
 
 const lead = "Tekcel Consulting partners with organizations across a range of industries, applying the same technology expertise and workforce solutions that power our Healthcare and Technology divisions to the sectors where our clients do business.";
@@ -30,11 +30,9 @@ export default function IndustriesPage() {
         image="/images/photos/other-industries-hero.jpg"
         alt="Diverse team of business professionals collaborating"
       />
-      <section className="bg-[#f6f5f3] py-16 lg:py-[100px]">
-        <div className={WIDE}>
-          <ModernHeading eyebrow="Industries" title="Where We Bring Our Expertise" text="From finance to the public sector, our technology consulting and staffing teams adapt to the compliance, timelines, and priorities of your industry." />
-          <CardGrid items={industries} cols={3} />
-        </div>
+      <section className="px-(--edge) py-16 lg:py-28">
+        <ModernHeading eyebrow="Industries" title="Where We Bring Our Expertise" text="From finance to the public sector, our technology consulting and staffing teams adapt to the compliance, timelines, and priorities of your industry." />
+        <CardGrid items={industries} cols={3} />
       </section>
       <RedBand title="Don’t See Your Industry Listed?" text="Every organization’s technology and staffing needs are different. Tell us about yours and we’ll build a plan around it." buttons={buttons} />
     </>

@@ -14,19 +14,17 @@ function rich(text: string) {
 }
 
 function render(b: Block, i: number) {
-  if ("h2" in b) return <h2 key={i} className="pt-3 text-[26px] font-extrabold">{b.h2}</h2>;
-  if ("h3" in b) return <h3 key={i} className="pt-1 text-[22px] font-extrabold">{b.h3}</h3>;
+  if ("h2" in b) return <h2 key={i} className="t3 pt-8">{b.h2}</h2>;
+  if ("h3" in b) return <h3 key={i} className="pt-3 text-xl">{b.h3}</h3>;
   if ("ul" in b) return <ul key={i} className="list-disc pl-4">{b.ul.map((l) => <li key={l}>{rich(l)}</li>)}</ul>;
   return <p key={i}>{rich(b.p)}</p>;
 }
 
 export default function PrivacyPage() {
   return (
-    <section className="bg-white py-16 lg:py-[90px]">
-      <div className="mx-auto w-[80%] max-w-[1440px] space-y-4">
-        <h1 className="text-[36px] font-extrabold sm:text-[42px]">Privacy Policy</h1>
-        {blocks.map(render)}
-      </div>
+    <section className="grid gap-x-20 gap-y-10 px-(--edge) py-14 lg:grid-cols-[5fr_7fr] lg:py-24">
+      <h1 className="t1 self-start lg:sticky lg:top-32">Privacy Policy</h1>
+      <div className="max-w-[72ch] space-y-4">{blocks.map(render)}</div>
     </section>
   );
 }

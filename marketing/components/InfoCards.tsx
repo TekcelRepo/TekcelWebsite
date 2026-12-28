@@ -1,24 +1,15 @@
-// Cards with large solid icons (healthcare jobs, fraud alert) and the dark side cards.
+// Columns with a solid icon (healthcare jobs, fraud alert) and the notes beside a list.
 import type { IconType } from "react-icons";
 
 export type InfoCard = { icon: IconType; title: string; text: React.ReactNode };
 
-export function InfoHeading({ title, text, tone = "text-ink" }: { title: string; text: string; tone?: string }) {
+export function InfoCards({ items }: { items: InfoCard[] }) {
   return (
-    <div className={`pb-7 text-center ${tone}`}>
-      <h2 className="pb-2.5 text-[26px]">{title}</h2>
-      <p className="text-[17px]">{text}</p>
-    </div>
-  );
-}
-
-export function InfoCards({ items, className = "bg-white shadow-lg" }: { items: InfoCard[]; className?: string }) {
-  return (
-    <ul className={`grid gap-6 sm:grid-cols-2 lg:gap-x-[38px] ${items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
-      {items.map((c) => (
-        <li key={c.title} className={`rounded-[18px] px-[26px] py-8 text-[15px] leading-[1.65] text-[#4a505c] ${className}`}>
-          <c.icon aria-hidden className="mx-auto mb-8 size-[86px] text-brand" />
-          <h3 className="pb-2.5 text-lg text-ink">{c.title}</h3>
+    <ul className={`grid gap-x-12 border-t-2 border-ink sm:grid-cols-2 ${items.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+      {items.map((c, i) => (
+        <li key={c.title} data-reveal="rise" data-reveal-delay={(i % 4) * 90} className="border-b border-ink/25 py-8 lg:py-10">
+          <c.icon aria-hidden className="mb-7 size-12 text-signal" />
+          <h3 className="t3 pb-3">{c.title}</h3>
           <p>{c.text}</p>
         </li>
       ))}
@@ -28,14 +19,11 @@ export function InfoCards({ items, className = "bg-white shadow-lg" }: { items: 
 
 export function SideCards({ items }: { items: InfoCard[] }) {
   return (
-    <ul className="space-y-5">
+    <ul className="grid content-start gap-5">
       {items.map((c) => (
-        <li key={c.title} className="flex gap-4 rounded-2xl bg-[#252a33] p-[26px] text-[15px] leading-[1.65] text-mist">
-          <c.icon aria-hidden className="mt-1 size-7 shrink-0 text-brand" />
-          <div>
-            <h3 className="pb-2.5 text-lg text-white">{c.title}</h3>
-            <p className="[&_a]:text-[#ff6a57] [&_a]:hover:underline">{c.text}</p>
-          </div>
+        <li key={c.title} className="bg-white p-7">
+          <h3 className="t3 flex items-center gap-3 pb-3"><c.icon aria-hidden className="size-6 shrink-0 text-signal" />{c.title}</h3>
+          <p className="[&_a]:font-bold [&_a]:text-[#b81d0c] [&_a]:hover:underline">{c.text}</p>
         </li>
       ))}
     </ul>

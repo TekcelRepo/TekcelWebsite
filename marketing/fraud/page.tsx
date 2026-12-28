@@ -1,14 +1,14 @@
 import { FaCheck, FaCircleCheck, FaCircleInfo, FaCode, FaCreditCard, FaDollarSign, FaEnvelope, FaFlag, FaGift, FaGlobe, FaMagnifyingGlass, FaPhone, FaRocket, FaStethoscope, FaTriangleExclamation } from "react-icons/fa6";
 import { Audience } from "../components/Audience";
-import { InfoCards, InfoHeading, SideCards } from "../components/InfoCards";
+import { InfoCards, SideCards } from "../components/InfoCards";
 import { LineButton } from "../components/LineButton";
+import { SectionHeading } from "../components/SectionHeading";
 import { pageMetadata } from "../seo";
 import { email, phones } from "../site";
 
-const FULL = "mx-auto w-[88.9%] max-w-[1600px]";
-const mail = <a href={`mailto:${email}`}>{email}</a>;
-const phone = <a href={phones[0].href} className="whitespace-nowrap">{phones[0].label}</a>;
-const LINKS = "[&_a]:text-[#d42c18] [&_a]:hover:underline";
+const LINK = "font-bold text-[#b81d0c] hover:underline";
+const mail = <a href={`mailto:${email}`} className={LINK}>{email}</a>;
+const phone = <a href={phones[0].href} className={`${LINK} whitespace-nowrap`}>{phones[0].label}</a>;
 
 export const metadata = pageMetadata({
   title: "Recruitment Fraud Alert - Tekcel",
@@ -42,55 +42,49 @@ const never = [
 const steps = [
   { icon: FaMagnifyingGlass, title: "1. Verify the Sender", text: "Check the email domain character by character, and compare the phone number with the official lines listed above." },
   { icon: FaPhone, title: "2. Contact Us Directly", text: <>Email {mail} or call {phone} and we will confirm whether the contact is genuine.</> },
-  { icon: FaFlag, title: "3. Report It", text: <>If you have been targeted, report the incident to the FTC at <a href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a> or the FBI at <a href="https://www.ic3.gov">ic3.gov</a>.</> },
+  { icon: FaFlag, title: "3. Report It", text: <>If you have been targeted, report the incident to the FTC at <a className={LINK} href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a> or the FBI at <a className={LINK} href="https://www.ic3.gov">ic3.gov</a>.</> },
 ];
 
 export default function FraudPage() {
   return (
     <>
-      <section className="bg-ink py-16 text-white lg:pt-[110px] lg:pb-[90px]">
-        <div className={FULL}>
-          <h1 className="pb-2.5 text-[32px]">Recruitment Fraud Alert</h1>
-          <p className="max-w-[820px] pb-8 text-[17px] leading-[1.6] text-mist">Fraudulent job offers and fake recruiter profiles are on the rise across the staffing industry. Tekcel Consulting Inc. is committed to protecting candidates and clients. Learn how we really communicate, spot the warning signs, and report anything suspicious.</p>
-          <div className="flex flex-wrap gap-4">
-            <LineButton href="/contact-us/" on="black">Contact Our Team</LineButton>
-            <LineButton href="/healthcare-jobs/" on="black">Explore Real Openings</LineButton>
+      <section className="bg-petal px-(--edge) py-16 lg:py-24">
+        <h1 className="t1 max-w-[12ch]">Recruitment Fraud Alert</h1>
+        <div className="grid gap-8 pt-10 lg:grid-cols-12 lg:pt-14">
+          <p className="max-w-[70ch] text-lg lg:col-span-7">Fraudulent job offers and fake recruiter profiles are on the rise across the staffing industry. Tekcel Consulting Inc. is committed to protecting candidates and clients. Learn how we really communicate, spot the warning signs, and report anything suspicious.</p>
+          <div className="flex flex-wrap content-start gap-3.5 lg:col-span-5 lg:justify-end">
+            <LineButton href="/contact-us/" on="white">Contact Our Team</LineButton>
+            <LineButton href="/healthcare-jobs/" on="white">Explore Real Openings</LineButton>
           </div>
         </div>
       </section>
-      <section className="bg-[#f5f5f5] py-14 lg:py-[90px]">
-        <div className={FULL}>
-          <InfoHeading title="How Tekcel Really Communicates" text="Every genuine message from our recruitment team comes through these official channels. If a message does not match, treat it with caution." />
-          <InfoCards items={channels} />
-        </div>
+      <section className="px-(--edge) py-16 lg:py-28">
+        <SectionHeading title="How Tekcel Really Communicates" text="Every genuine message from our recruitment team comes through these official channels. If a message does not match, treat it with caution." className="pb-12 lg:pb-16" />
+        <InfoCards items={channels} />
       </section>
-      <section className="bg-white py-14 lg:py-[90px]">
-        <div className={FULL}>
-          <InfoHeading title="Common Red Flags" text="Recruitment fraud usually follows the same patterns. If you see any of these, stop and verify before sharing anything." />
-          <InfoCards items={flags} className="bg-[#f6f5f3]" />
-        </div>
+      <section className="bg-fog px-(--edge) py-16 lg:py-28">
+        <SectionHeading title="Common Red Flags" text="Recruitment fraud usually follows the same patterns. If you see any of these, stop and verify before sharing anything." className="pb-12 lg:pb-16" />
+        <InfoCards items={flags} />
       </section>
-      <section className="bg-ink py-14 text-white lg:py-[90px]">
-        <div className={`${FULL} grid gap-12 lg:grid-cols-2 lg:gap-[70px]`}>
-          <div>
-            <h2 className="pb-6 text-[26px]">Tekcel Will Never Ask You To…</h2>
-            <ul className="space-y-6">
-              {never.map((n) => <li key={n} className="flex gap-4"><FaCircleCheck aria-hidden className="mt-0.5 size-7 shrink-0 text-brand" />{n}</li>)}
-            </ul>
-          </div>
+      <section className="grid gap-14 px-(--edge) py-16 lg:py-28 lg:grid-cols-[7fr_5fr] lg:gap-20">
+        <div>
+          <h2 className="t2 pb-10">Tekcel Will Never Ask You To…</h2>
+          <ul className="border-t-2 border-ink">
+            {never.map((n) => <li key={n} className="flex gap-4 border-b border-ink/25 py-5 text-lg"><FaCircleCheck aria-hidden className="mt-1 size-6 shrink-0 text-signal" />{n}</li>)}
+          </ul>
+        </div>
+        <div className="self-start bg-sky p-5">
           <SideCards
-            items={[
-              { icon: FaCircleInfo, title: "In doubt? Verify first.", text: <>Forward any suspicious message or offer to {mail} or call {phone}. We will confirm whether it came from us.</> },
-              { icon: FaCheck, title: "Where Real Openings Live", text: "All legitimate Tekcel opportunities are posted on this website and communicated by our verified channels above." },
-            ]}
-          />
+          items={[
+            { icon: FaCircleInfo, title: "In doubt? Verify first.", text: <>Forward any suspicious message or offer to {mail} or call {phone}. We will confirm whether it came from us.</> },
+            { icon: FaCheck, title: "Where Real Openings Live", text: "All legitimate Tekcel opportunities are posted on this website and communicated by our verified channels above." },
+          ]}
+        />
         </div>
       </section>
-      <section className="bg-[#f5f5f5] py-14 lg:py-[90px]">
-        <div className={FULL}>
-          <InfoHeading title="How to Verify and Report" text="Three simple steps protect you and help us stop fraudsters." />
-          <InfoCards items={steps} className={`bg-white shadow-lg ${LINKS}`} />
-        </div>
+      <section className="bg-fog px-(--edge) py-16 lg:py-28">
+        <SectionHeading title="How to Verify and Report" text="Three simple steps protect you and help us stop fraudsters." className="pb-12 lg:pb-16" />
+        <InfoCards items={steps} />
       </section>
       <Audience
         title="Looking for a Real Opportunity?"

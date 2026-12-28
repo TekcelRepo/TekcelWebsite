@@ -56,7 +56,7 @@ export function LogoCarousel({ logos }: { logos: Logo[] }) {
 
   return (
     <>
-      <ul ref={track} data-reveal="fade" className="flex snap-x snap-mandatory overflow-x-auto pt-7 [scrollbar-width:none]">
+      <ul ref={track} className="flex snap-x snap-mandatory overflow-x-auto pt-7 [scrollbar-width:none]">
         {COPIES.flatMap((copy) =>
           logos.map((l) => (
             <li key={`${copy}-${l.name}`} aria-hidden={copy !== 1} className="w-full shrink-0 snap-start px-[25px] sm:w-1/2 lg:w-1/4">

@@ -11,11 +11,9 @@ const LOGOS = [
 
 export function Clients() {
   return (
-    <section className="bg-white py-16">
-      <div className="mx-auto w-[80%] max-w-[1440px]">
-        <SectionHeading title="Our" accent="Clients" text="We’re proud to partner with a diverse range of clients, from startups to established brands." />
-        <LogoCarousel logos={LOGOS} />
-      </div>
+    <section className="px-(--edge) py-16 lg:py-24">
+      <SectionHeading title="Our" accent="Clients" text="We’re proud to partner with a diverse range of clients, from startups to established brands." />
+      <div className="mt-8 border-y border-ink/25 pb-7"><LogoCarousel logos={LOGOS} /></div>
     </section>
   );
 }

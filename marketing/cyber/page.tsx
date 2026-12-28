@@ -12,10 +12,10 @@ export default function CyberPage() {
   return (
     <>
       <PageHero logo="cyber" {...hero} />
-      <MediaText {...intro} narrowImage className="bg-white bg-[url(/images/brand/pattern-squares.png)] bg-no-repeat" />
+      <MediaText {...intro} />
       <Services {...services} />
       <Industries text={industries} />
-      <CtaBand {...cta} shape="wave" />
+      <CtaBand {...cta} />
     </>
   );
 }

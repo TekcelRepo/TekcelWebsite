@@ -6,21 +6,21 @@ import { MobileMenu } from "./MobileMenu";
 import { NavItem } from "./NavItem";
 import { NavLink } from "./NavLink";
 
-const TOP = "flex items-center gap-1.5 whitespace-nowrap py-2 text-[15px] font-bold tracking-[1px] transition-colors hover:text-brand min-[1400px]:text-base min-[1400px]:tracking-[2px]";
+const TOP = "flex cursor-pointer items-center gap-1.5 whitespace-nowrap py-2 text-base font-medium transition-colors hover:text-signal min-[1400px]:text-[17px]";
 
 export function Header() {
   return (
-    <header className="relative z-40 bg-header text-paper">
-      <div className="mx-auto flex h-[86px] w-[85%] max-w-[1600px] items-center justify-between xl:h-[106px] xl:w-[88.75%]">
+    <header className="sticky top-0 z-40 border-b-2 border-ink bg-white">
+      <div className="flex h-[72px] items-center justify-between px-(--edge) xl:h-[88px]">
         <Link href="/" className="shrink-0">
-          <Image src="/images/brand/logo.png" alt="Tekcel" width={161} height={56} loading="eager" unoptimized />
+          <Image src="/images/brand/logo-ink.png" alt="Tekcel" width={161} height={56} loading="eager" unoptimized className="w-[132px] xl:w-[161px]" />
         </Link>
         <nav aria-label="Main" className="hidden xl:block">
           <ul className="flex gap-5 min-[1400px]:gap-7">
             {nav.map((item) => (
               <NavItem key={item.label}>
                 {item.href ? (
-                  <NavLink href={item.href} className={TOP} activeClassName="text-brand underline decoration-2 underline-offset-8">
+                  <NavLink href={item.href} className={TOP} activeClassName="text-signal underline decoration-[3px] underline-offset-8">
                     {item.label}
                     {item.children && <FaChevronDown aria-hidden className="size-2.5" />}
                   </NavLink>
@@ -32,10 +32,10 @@ export function Header() {
                 )}
                 {/* focus-visible, not focus-within: a mouse click must not keep the menu open. The ::before bridges the gap for the mouse. */}
                 {item.children && (
-                  <ul className="invisible absolute -left-3.5 top-full mt-[17px] w-[275px] border-t-[3px] border-ink bg-paper py-5 text-ink opacity-0 shadow-lg transition-opacity before:absolute before:inset-x-0 before:-top-5 before:h-5 group-has-focus-visible:visible group-has-focus-visible:opacity-100 group-hover:z-10 group-hover:visible group-hover:opacity-100 group-last:left-auto group-last:right-0 group-data-[state=closed]:hidden group-data-[state=open]:visible group-data-[state=open]:opacity-100">
+                  <ul className="invisible absolute -left-3.5 top-full mt-[22px] w-[330px] bg-petal px-3.5 py-4 opacity-0 transition-opacity before:absolute before:inset-x-0 before:-top-6 before:h-6 group-has-focus-visible:visible group-has-focus-visible:opacity-100 group-hover:z-10 group-hover:visible group-hover:opacity-100 group-last:left-auto group-last:right-0 group-data-[state=closed]:hidden group-data-[state=open]:visible group-data-[state=open]:opacity-100">
                     {item.children.map((c) => (
-                      <li key={c.label}>
-                        <NavLink href={c.href} className="mx-3.5 block px-5 py-1.5 font-bold tracking-[1.5px] transition-colors hover:bg-brand hover:text-white" activeClassName="text-brand-dark underline decoration-2 underline-offset-8">
+                      <li key={c.label} className="last:*:border-b-0">
+                        <NavLink href={c.href} className="block border-b border-ink/20 py-3 font-heading text-[21px] leading-tight font-bold transition-[color,padding] hover:pl-2 hover:text-signal" activeClassName="text-brand-dark">
                           {c.label}
                         </NavLink>
                       </li>

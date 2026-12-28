@@ -3,12 +3,16 @@
 import { usePathname } from "next/navigation";
 import { useLayoutEffect, useRef } from "react";
 
-const START: Record<string, string> = { left: "translateX(-20%)", right: "translateX(20%)", grow: "scale(.9)", fade: "none" };
+const EFFECTS: Record<string, Keyframe[]> = {
+  rise: [{ opacity: 0, transform: "translateY(56px)" }, {}],
+  wipe: [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0 0)" }],
+  fade: [{ opacity: 0 }, {}],
+};
 
 /**
- * Plays the entry animation of elements marked with data-reveal="left | right | grow | fade" when they scroll into view.
- * Optional data-reveal-delay and data-reveal-duration are in milliseconds;
- * the delay is for items in a row, so it is skipped on narrow screens where they are stacked.
+ * Plays the entry animation of elements marked with data-reveal="rise | wipe | fade" when they scroll into view.
+ * Optional data-reveal-delay is in milliseconds;
+ * it is for items in a row, so it is ignored on narrow screens where they are stacked.
  * Without JavaScript or with reduced motion everything is simply visible.
  */
 export function Reveal() {
@@ -24,8 +28,8 @@ export function Reveal() {
           if (!isIntersecting) continue;
           observer.unobserve(target);
           played.current.add(target);
-          const { reveal = "fade", revealDelay = 0, revealDuration = 1000 } = (target as HTMLElement).dataset;
-          target.animate([{ opacity: 0, transform: START[reveal] }, {}], { duration: +revealDuration, delay: innerWidth < 1024 ? 0 : +revealDelay, easing: "ease-in-out", fill: "backwards" });
+          const { reveal = "fade", revealDelay = 0 } = (target as HTMLElement).dataset;
+          target.animate(EFFECTS[reveal], { duration: 900, delay: innerWidth < 1024 ? 0 : +revealDelay, easing: "cubic-bezier(.2, .7, .1, 1)", fill: "backwards" });
           target.classList.remove("reveal-wait");
         }
       },

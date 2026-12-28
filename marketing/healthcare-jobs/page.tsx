@@ -1,14 +1,14 @@
 import Link from "next/link";
 import { FaBriefcase, FaCommentDots, FaFlask, FaLocationPin, FaPrescriptionBottle, FaStar, FaStethoscope } from "react-icons/fa6";
 import { Audience } from "../components/Audience";
-import { InfoCards, InfoHeading } from "../components/InfoCards";
+import { InfoCards } from "../components/InfoCards";
 import { LineButton } from "../components/LineButton";
 import { SplitHero } from "../components/Modern";
+import { SectionHeading } from "../components/SectionHeading";
 import { JobSearch } from "../jobs/JobSearch";
 import { pageMetadata } from "../seo";
 import { careersEmail } from "../site";
 
-const FULL = "mx-auto w-[88.9%] max-w-[1600px]";
 const resume = { label: "Send Your Resume", href: `mailto:${careersEmail}` };
 
 export const metadata = pageMetadata({
@@ -37,25 +37,20 @@ export default function HealthcareJobsPage() {
         title="Healthcare Jobs"
         text="Explore contract, travel, local and permanent healthcare roles with hospitals, clinics, laboratories and care facilities across the United States. Browse by specialty below — or send us your resume and our recruiters will match you to openings that fit."
         buttons={[resume, { label: "Browse by Specialty", href: "#specialties" }]}
-        on="black"
         trust={["Contract, travel, local & permanent openings across the United States", "No fees for candidates — ever"]}
         image="/images/photos/healthcare-staffing-hero.jpg"
         alt="Team of healthcare professionals in a hospital corridor"
-        className="bg-ink"
+        tone="bg-sky"
       />
       <JobSearch category="healthcare" text="Search current healthcare openings by keyword, specialty or location — apply in one click." />
-      <section id="specialties" className="bg-ink py-14 lg:py-[90px]">
-        <div className={FULL}>
-          <InfoHeading title="Browse by Specialty" text="We place professionals across four core specialties. Select yours to see the roles and facilities we staff." tone="text-white" />
-          <InfoCards items={specialties} />
-          <div className="pt-8 text-center"><LineButton href="/healthcare-staffing/" on="black">See All Specialties We Staff</LineButton></div>
-        </div>
+      <section id="specialties" className="px-(--edge) py-16 lg:py-28">
+        <SectionHeading title="Browse by Specialty" text="We place professionals across four core specialties. Select yours to see the roles and facilities we staff." className="pb-12 lg:pb-16" />
+        <InfoCards items={specialties} />
+        <div className="pt-10"><LineButton href="/healthcare-staffing/" on="white">See All Specialties We Staff</LineButton></div>
       </section>
-      <section className="bg-paper py-14 lg:py-[90px]">
-        <div className={FULL}>
-          <InfoHeading title="Choose Your Engagement Type" text="Whether you want the freedom of travel, the stability of a local contract or a permanent home, we have a path for you." />
-          <InfoCards items={engagements} className="bg-[#f6f5f3]" />
-        </div>
+      <section className="bg-fog px-(--edge) py-16 lg:py-28">
+        <SectionHeading title="Choose Your Engagement Type" text="Whether you want the freedom of travel, the stability of a local contract or a permanent home, we have a path for you." className="pb-12 lg:pb-16" />
+        <InfoCards items={engagements} />
       </section>
       <Audience
         title="Ready for Your Next Assignment?"
@@ -68,7 +63,7 @@ export default function HealthcareJobsPage() {
             text: "Need staff instead? Request healthcare talent, or post a job opening directly.",
             button: { label: "Request Healthcare Talent", href: "/request-talent/" },
             // The old employer portal is not migrated; openings are sent through the request form.
-            extra: <p className="pt-4 font-bold text-white"><Link href="/request-talent/" className="hover:underline">Post a Job Opening →</Link></p>,
+            extra: <p className="pt-5 font-bold"><Link href="/request-talent/" className="hover:underline">Post a Job Opening →</Link></p>,
           },
         ]}
       />

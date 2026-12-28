@@ -15,10 +15,10 @@ export const metadata = pageMetadata({
 });
 
 const choices = [
-  { title: "Looking for Talent?", label: "Request Talent", href: "/request-talent/", on: "black", className: "bg-ink text-white" },
-  { title: "Looking for a Job?", label: "See Openings", href: "/healthcare-jobs/", on: "red", className: "bg-brand" },
-  { title: "General Inquiries", label: "Use Form Below", href: "#contact-form", on: "white", className: "bg-white" },
-] as const;
+  { title: "Looking for Talent?", label: "Request Talent", href: "/request-talent/", className: "bg-petal" },
+  { title: "Looking for a Job?", label: "See Openings", href: "/healthcare-jobs/", className: "bg-sky" },
+  { title: "General Inquiries", label: "Use Form Below", href: "#contact-form", className: "bg-fog" },
+];
 
 export default function ContactPage() {
   return (
@@ -28,34 +28,30 @@ export default function ContactPage() {
         title="Let’s Connect and Create Something Great"
         text="Whether you have a question, a project, or an idea—we’re here to help. Reach out and let’s make it happen together."
       />
-      <section className="bg-[#f5f5f5] py-14 lg:py-[68px]">
-        <ul className="mx-auto grid w-[80%] max-w-[1440px] md:grid-cols-3">
-          {choices.map((c) => (
-            <li key={c.title} className={`rounded-[14px] px-3 py-[30px] text-center ${c.className}`}>
-              <h2 className="pb-2.5 text-lg">{c.title}</h2>
-              <LineButton href={c.href} on={c.on}>{c.label}</LineButton>
-            </li>
-          ))}
-        </ul>
+      <ul className="grid lg:grid-cols-3">
+        {choices.map((c) => (
+          <li key={c.title} className={`flex flex-col items-start justify-between gap-8 px-(--edge) py-10 lg:min-h-[260px] lg:px-10 lg:py-12 lg:first:pl-(--edge) ${c.className}`}>
+            <h2 className="t3">{c.title}</h2>
+            <LineButton href={c.href} on="white">{c.label}</LineButton>
+          </li>
+        ))}
+      </ul>
+      <section className="px-(--edge) pt-16 lg:pt-28">
+        <h2 className="t1">Your Search <span className="text-signal">Ends Here!</span></h2>
+        <div className="gap-14 pt-10 lg:columns-2 lg:pt-14">
+          <p className="break-inside-avoid pb-5">Here at TEKCEL, Our People are passionate about our corporate purpose and values. We are committed to building mutually rewarding, long term relationship and are committed to our clients’ lasting success. Just tell us what your hiring needs are and we will take it from there.</p>
+          <p className="break-inside-avoid">We say what we mean, we do what we say! To give you a better insight into our industry experience and specific areas of expertise in Human Resources Recruitment Services, please contact us using any form of communication as shown below. Our team will be in touch with you within 24 hours</p>
+        </div>
       </section>
-      <section className="bg-[#ececec] py-14 lg:py-20">
-        <div className="mx-auto w-[80%] max-w-[1440px]">
-          <SectionHeading title="Your Search" accent="Ends Here!" width="max-w-full" />
-          <div className="space-y-4 pb-10 text-center">
-            <p>Here at TEKCEL, Our People are passionate about our corporate purpose and values. We are committed to building mutually rewarding, long term relationship and are committed to our clients’ lasting success. Just tell us what your hiring needs are and we will take it from there.</p>
-            <p>We say what we mean, we do what we say! To give you a better insight into our industry experience and specific areas of expertise in Human Resources Recruitment Services, please contact us using any form of communication as shown below. Our team will be in touch with you within 24 hours</p>
+      <section className="pt-16 lg:pt-28">
+        <SectionHeading title="Get In" accent="Touch" className="px-(--edge) pb-10" />
+        <div id="contact-form" className="grid lg:grid-cols-2">
+          <div className="bg-fog px-(--edge) py-12 lg:py-16 lg:pr-16">
+            <InquiryForm id="contact" title="Please fill in the below form!">
+              Note: Job seeker? Visit our <Link href="/careers/" className="underline">Careers page</Link>
+            </InquiryForm>
           </div>
-          <SectionHeading title="Get In" accent="Touch" />
-          <div id="contact-form" className="relative grid scroll-mt-6 lg:grid-cols-2 lg:items-center lg:py-16 lg:before:absolute lg:before:inset-y-0 lg:before:right-0 lg:before:left-[32%] lg:before:rounded-[20px] lg:before:bg-ink">
-            <div className="relative rounded-t-[20px] border border-ink bg-paper p-6 sm:p-[30px] lg:rounded-l-[20px] lg:rounded-r-none">
-              <InquiryForm id="contact" title="Please fill in the below form!">
-                Note: Job seeker? Visit our <Link href="/careers/" className="underline">Careers page</Link>
-              </InquiryForm>
-            </div>
-            <div data-reveal="right" className="relative rounded-b-[20px] bg-ink p-4 lg:bg-transparent lg:px-8 lg:py-0">
-              <iframe src={MAP} title="Tekcel office on the map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen className="h-[380px] w-full rounded-xl border-0 lg:h-[450px]" />
-            </div>
-          </div>
+          <iframe src={MAP} title="Tekcel office on the map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen className="h-[420px] w-full border-0 bg-sky lg:h-full" />
         </div>
       </section>
     </>

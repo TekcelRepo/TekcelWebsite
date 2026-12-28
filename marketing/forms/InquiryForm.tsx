@@ -5,7 +5,7 @@ import { SubmitButton } from "../components/LineButton";
 import { type FormState, submitForm } from "./actions";
 import { type Field, type FormId, forms, RESUME_TYPES, TIME_FIELD, TRAP_FIELD } from "./definitions";
 
-const INPUT = "w-full rounded border border-[#707070] bg-transparent p-3.5 text-base leading-tight placeholder:text-[#555]";
+const INPUT = "w-full rounded-none border-0 border-b-2 border-ink/70 bg-transparent px-0 py-3.5 text-lg leading-tight placeholder:text-soft";
 
 function Control({ field, id }: { field: Field; id: string }) {
   const label = field.label + (field.required ? " *" : "");
@@ -26,7 +26,7 @@ function Control({ field, id }: { field: Field; id: string }) {
     return (
       <>
         <label htmlFor={id} className="block pb-1 text-sm font-bold">{label}</label>
-        <input id={id} type="file" name={field.name} required={field.required} accept={RESUME_TYPES.join(",")} className={`${INPUT} border-dashed`} />
+        <input id={id} type="file" name={field.name} required={field.required} accept={RESUME_TYPES.join(",")} className={`${INPUT} text-base`} />
       </>
     );
   }
@@ -65,8 +65,8 @@ export function InquiryForm({ id, title, children }: { id: FormId; title: string
         startTransition(() => dispatch(data));
       }}
     >
-      <h3 className="pb-4 text-[26px]">{title}</h3>
-      <div className="grid gap-4 sm:grid-cols-2">
+      <h3 className="t3 pb-5">{title}</h3>
+      <div className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
         {(forms[id] as Field[]).map((f) => (
           <div key={f.name} className={f.wide ? "sm:col-span-2" : ""}><Control field={f} id={`${id}-${f.name}`} /></div>
         ))}
@@ -76,7 +76,7 @@ export function InquiryForm({ id, title, children }: { id: FormId; title: string
       </div>
       {children && <div className="pt-4 text-sm font-bold">{children}</div>}
       <p role="status" className={`text-[15px] font-bold ${state ? "pt-4" : ""} ${state?.ok ? "text-green-800" : "text-brand-dark"}`}>{state?.message}</p>
-      <div className="pt-6 text-center"><SubmitButton pending={pending} /></div>
+      <div className="pt-8"><SubmitButton pending={pending} /></div>
     </form>
   );
 }

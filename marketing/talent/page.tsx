@@ -1,4 +1,4 @@
-import { CheckList, Eyebrow, Note, SplitHero, WIDE } from "../components/Modern";
+import { CheckList, Eyebrow, Note, SplitHero } from "../components/Modern";
 import { InquiryForm } from "../forms/InquiryForm";
 import { pageMetadata } from "../seo";
 import { email } from "../site";
@@ -17,14 +17,14 @@ export default function TalentPage() {
         trust={["Response within 24 hours", "Pre-screened, qualified candidates", "Healthcare & technology staffing"]}
         image="/images/photos/request-talent-hero.jpg"
         alt="HR manager shaking hands with a job candidate in a bright modern office"
-        className="bg-ink"
+        tone="bg-sky"
       />
-      <section className="bg-[#f6f5f3] py-16 lg:py-[100px]">
-        <div className={`${WIDE} grid items-start gap-12 lg:grid-cols-2 lg:gap-[70px]`}>
+      <section className="px-(--edge) py-16 lg:py-28">
+        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
           <div>
             <Eyebrow>Employer Inquiry</Eyebrow>
-            <h2 className="pb-3 text-[32px] leading-[1.15] font-extrabold sm:text-[44px]">Tell Us What You’re Looking For</h2>
-            <p className="text-lg text-[#4a505c]">Share a few details about the role and our recruiters will start matching you to qualified candidates right away.</p>
+            <h2 className="t2 pb-6">Tell Us What You’re Looking For</h2>
+            <p className="text-lg">Share a few details about the role and our recruiters will start matching you to qualified candidates right away.</p>
             <CheckList
               items={[
                 "Dedicated recruiter assigned to your request",
@@ -33,9 +33,9 @@ export default function TalentPage() {
                 "No cost or obligation to submit an inquiry",
               ]}
             />
-            <Note>Prefer to talk it through first? Email us at <a href={`mailto:${email}`} className="font-bold text-[#d42c18] hover:underline">{email}</a>.</Note>
+            <Note>Prefer to talk it through first? Email us at <a href={`mailto:${email}`} className="font-bold text-[#b81d0c] hover:underline">{email}</a>.</Note>
           </div>
-          <div className="rounded-[20px] border border-[#e7e9ee] bg-white p-5 sm:p-8">
+          <div className="bg-fog p-6 sm:p-10">
             <InquiryForm id="talent" title="Employer Inquiry Form" />
           </div>
         </div>
