@@ -15,12 +15,12 @@ export const metadata = pageMetadata({ ...meta, path: "/staff-augmentation/" });
 
 function JobSeeker() {
   return (
-    <section className="bg-[linear-gradient(#efefef_40%,var(--color-blush)_40%)]">
-      <div className="mx-auto grid w-[80%] max-w-[1440px] items-center gap-6 rounded-[27px] bg-white px-6 py-8 text-center shadow-[0_2px_12px_rgba(0,0,0,.1)] md:grid-cols-2">
+    <section className="bg-[linear-gradient(#efefef_40%,var(--color-slate)_40%)]">
+      <div className="mx-auto grid w-[80%] max-w-[1440px] items-center gap-6 rounded-[27px] bg-header px-6 py-8 text-center text-white md:grid-cols-2">
         <div data-reveal="left">
           <h2 className="pb-2.5 text-[36px] sm:text-[45px]">{seeker.title}</h2>
           <p className="pb-6">{seeker.text}</p>
-          <LineButton href={seeker.button.href} on="white">{seeker.button.label}</LineButton>
+          <LineButton href={seeker.button.href} on="black">{seeker.button.label}</LineButton>
         </div>
         <Image data-reveal="right" src="/images/staffing/job-seeker.png" alt="" width={440} height={252} className="mx-auto" />
       </div>
@@ -30,9 +30,9 @@ function JobSeeker() {
 
 function StaffServices() {
   return (
-    <section className="rounded-b-[55px] bg-blush pt-20 pb-14">
+    <section className="rounded-b-[55px] bg-slate pt-20 pb-14 text-white">
       <div className="mx-auto w-[80%] max-w-[1440px]">
-        <SectionHeading title={services.title} accent={services.accent} width="max-w-[900px]" />
+        <SectionHeading light title={services.title} accent={services.accent} width="max-w-[900px]" />
         <div className="space-y-12 pt-6">
           {services.items.map((s, i) => (
             <div key={s.title} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
@@ -49,7 +49,7 @@ function StaffServices() {
             </div>
           ))}
         </div>
-        <div className="pt-10 text-center"><LineButton href={services.button.href} on="white">{services.button.label}</LineButton></div>
+        <div className="pt-10 text-center"><LineButton href={services.button.href} on="black">{services.button.label}</LineButton></div>
       </div>
     </section>
   );

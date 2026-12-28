@@ -4,7 +4,7 @@ import { careers } from "../content";
 
 export function Careers() {
   return (
-    <section className="bg-blush py-14">
+    <section className="bg-slate py-14 text-white">
       <div className="mx-auto grid w-[80%] max-w-[1440px] items-center gap-9 lg:grid-cols-2">
         <div data-reveal="left">
           <h2 className="pb-2.5 text-[34px] sm:text-[45px]">

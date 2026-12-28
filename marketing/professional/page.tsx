@@ -46,9 +46,9 @@ export default function ProfessionalPage() {
       <MediaText {...intro} className="bg-[#f5f5f5]" />
       <Services {...services} />
       <Expertise />
-      <section className="bg-[#efefef] py-14 lg:py-20">
+      <section className="bg-slate py-14 text-white lg:py-20">
         <div className="mx-auto w-[80%] max-w-[1440px]">
-          <SectionHeading title={why.title} accent={why.accent} width="max-w-[900px]" />
+          <SectionHeading light title={why.title} accent={why.accent} width="max-w-[900px]" />
           <div className="pt-8"><ArrowSteps items={why.items} /></div>
         </div>
       </section>
