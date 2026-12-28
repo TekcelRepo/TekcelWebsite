@@ -1,13 +1,13 @@
-type Props = { title: string; accent?: string; tail?: string; text?: string; light?: boolean; width?: string };
+type Props = { title: string; accent?: string; tail?: string; text?: string; width?: string };
 
-/** Section heading on the left, its text on the right. */
-export function SectionHeading({ title, accent, tail, text, width = "max-w-[680px]" }: Props) {
+/** Centered "Our Expertise" heading: black text, accent words in red. */
+export function SectionHeading({ title, accent, tail, text, width = "max-w-[564px]" }: Props) {
   return (
-    <div data-reveal="grow" className={text ? "grid items-end gap-x-16 gap-y-4 text-left lg:grid-cols-[1.25fr_1fr]" : `text-left ${width}`}>
-      <h2 className="text-[34px] sm:text-[52px] sm:leading-[1.05]">
-        {title} {accent && <span className="glow-text">{accent}</span>} {tail}
+    <div data-reveal="grow" className={`mx-auto text-center ${width}`}>
+      <h2 className="pb-2.5 text-[34px] sm:text-[45px]">
+        {title} {accent && <span className="text-brand">{accent}</span>} {tail}
       </h2>
-      {text && <p className="border-l-2 border-brand pl-5 text-lg text-muted">{text}</p>}
+      {text && <p>{text}</p>}
     </div>
   );
 }

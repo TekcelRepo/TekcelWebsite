@@ -1,11 +1,11 @@
 import { FaPhone } from "react-icons/fa6";
 import { phones } from "../site";
 
-/** "Call us at:" with both phone numbers, on a dark background. */
+/** "Call us at:" with both phone numbers. */
 export function CallUs() {
   return (
     <div className="flex gap-[18px] text-left">
-      <span aria-hidden className="icon-grow mt-1 flex size-[42px] shrink-0 items-center justify-center rounded-full bg-solid text-lg text-white"><FaPhone /></span>
+      <span aria-hidden className="icon-grow mt-1 flex size-[42px] shrink-0 items-center justify-center rounded-full border border-current text-xl"><FaPhone /></span>
       <div>
         <h3 className="pb-2.5 text-lg">Call us at:</h3>
         <p className="flex flex-wrap gap-x-2">

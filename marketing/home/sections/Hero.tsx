@@ -5,52 +5,50 @@ import { HeroVideo } from "./HeroVideo";
 
 export function Hero() {
   return (
-    <section className="relative isolate overflow-hidden bg-page">
-      <div aria-hidden className="absolute inset-0 -z-10">
+    <section className="relative isolate overflow-hidden bg-[#0f1115] text-white">
+      <div className="absolute inset-0 -z-10">
         <Image src="/images/home/hero-light.jpg" alt="" fill preload sizes="100vw" className="object-cover object-top" />
         <HeroVideo />
-        <div className="absolute inset-0 bg-[linear-gradient(90deg,rgb(9_11_21/.8),rgb(9_11_21/.1)_70%),linear-gradient(transparent_70%,var(--color-page))]" />
+        <div className="absolute inset-0 bg-black/20 lg:bg-transparent lg:bg-linear-to-r lg:from-black/30 lg:to-transparent" />
       </div>
-      <div className="mx-auto grid w-[88%] max-w-[1560px] items-center gap-14 py-16 lg:min-h-[calc(100svh-86px)] lg:grid-cols-[1.35fr_1fr] lg:py-20">
+      <div className="mx-auto grid w-[90%] max-w-[1600px] items-center gap-16 py-20 lg:grid-cols-[1.05fr_1fr]">
         <div>
-          <p className="flex items-center gap-3 pb-6 text-sm font-bold text-accent">
-            <span aria-hidden className="h-px w-12 bg-brand" />
+          <p className="flex items-center gap-2.5 pb-7 text-[13px] font-bold uppercase tracking-[2px] text-brand">
+            <span aria-hidden className="h-0.5 w-7 bg-brand" />
             {hero.eyebrow}
           </p>
-          <h1 className="pb-7 text-[38px] leading-[1.02] font-extrabold sm:text-[64px] min-[1400px]:text-[82px]">
-            {hero.title.map((line, i) => (
-              <span key={line} className="block overflow-hidden pb-1">
-                <span className={`rise block ${i ? "glow-text" : ""}`} style={{ animationDelay: `${i * 140}ms` }}>{line}</span>
-              </span>
+          <h1 className="pb-4 text-[36px] leading-[1.1] font-extrabold sm:text-[46px] xl:text-[56px]">
+            {hero.title.map((line) => (
+              <span key={line} className="block">{line}</span>
             ))}
           </h1>
-          <p className="max-w-[640px] pb-9 text-lg text-[#ccd2e6]">{hero.text}</p>
+          <p className="max-w-[520px] pb-7 text-lg leading-[1.7] text-mist">{hero.text}</p>
           <div className="flex flex-wrap gap-3.5">
             {hero.buttons.map((b) => (
               <LineButton key={b.href} href={b.href} on="black">{b.label}</LineButton>
             ))}
           </div>
         </div>
-        <div>
-          <div className="grid grid-cols-2 gap-4">
+        <div className="mx-auto w-full max-w-[700px]">
+          <div className="relative pb-[16%]">
             <Image
               src="/images/home/hero-business.jpg"
               alt="Tekcel technology consulting team collaborating in a modern office"
               width={1024}
               height={768}
-              sizes="(min-width: 1024px) 40vw, 60vw"
-              className="aspect-[3/4.4] w-full rounded-xl object-cover object-[35%_50%]"
+              sizes="(min-width: 1024px) 45vw, 90vw"
+              className="aspect-[603/396] w-full rounded-[20px] object-cover"
             />
             <Image
               src="/images/home/hero-healthcare.jpg"
               alt="Tekcel healthcare staffing team of professionals in scrubs"
               width={1024}
               height={768}
-              sizes="(min-width: 1024px) 40vw, 60vw"
-              className="mt-14 aspect-[3/4.4] w-full rounded-xl object-cover object-[38%_50%]"
+              sizes="(min-width: 1024px) 26vw, 52vw"
+              className="absolute bottom-0 left-[-5%] aspect-[350/240] w-[58%] rounded-[16px] border-[5px] border-[#0f1115] object-cover"
             />
           </div>
-          <p className="pt-4 text-sm text-[#ccd2e6] italic">{hero.caption}</p>
+          <p className="pt-4 text-right text-[12.5px] italic text-mist">{hero.caption}</p>
         </div>
       </div>
     </section>

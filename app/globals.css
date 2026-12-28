@@ -1,38 +1,26 @@
 @import "tailwindcss";
 
-/* Dark design: night blue surfaces; red, magenta and violet come from the video on the home page. */
 @theme inline {
-  --font-sans: var(--font-archivo), Helvetica, Arial, sans-serif;
-  --font-heading: var(--font-archivo), Helvetica, Arial, sans-serif;
-  --color-brand: #ff4d38;
-  --color-solid: #d92d18; /* white text on it */
-  --color-solid-hover: #b8124f;
-  --color-accent: #ff8573; /* small red text and links */
-  --color-tint: #2b1a2c;
-  --color-page: #090b15;
-  --color-alt: #0e1120;
-  --color-deep: #13172b;
-  --color-deep-fg: #f3f4fb;
-  --color-deep-muted: #b0b7d2;
-  --color-card: #151a30;
-  --color-line: #2b3254;
-  --color-fg: #f3f4fb;
-  --color-muted: #b0b7d2;
-  --glow: linear-gradient(100deg, #ed3823, #d3145f 55%, #7a2cf0);
+  --font-sans: var(--font-roboto), Helvetica, Arial, sans-serif;
+  --font-heading: var(--font-barlow), Helvetica, Arial, sans-serif;
+  --color-brand: #ed3823;
+  --color-brand-dark: #c71701;
+  --color-ink: #161616;
+  --color-header: #1e2127;
+  --color-slate: #31323c;
+  --color-mist: #c9ced8;
+  --color-paper: #fafafa;
+  --color-blush: #f9f0ef;
 }
 
+/* In the base layer so that utility classes can override it. */
 @layer base {
-  html {
-    scroll-padding-top: 110px; /* the header stays at the top */
-  }
-
   body {
     font-family: var(--font-sans);
-    font-size: 17px;
-    line-height: 1.65;
-    color: var(--color-fg);
-    background: var(--color-page);
-    color-scheme: dark;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--color-ink);
+    background: #fff;
   }
 
   h1,
@@ -41,20 +29,7 @@
   h4 {
     font-family: var(--font-heading);
     font-weight: 700;
-    line-height: 1.15;
-    overflow-wrap: break-word;
-    letter-spacing: -0.015em;
-    text-wrap: balance;
-  }
-
-  /* The wide cut of the font needs room. */
-  @media (min-width: 1200px) {
-    h1,
-    h2,
-    h3,
-    h4 {
-      font-stretch: 118%;
-    }
+    line-height: 1.2;
   }
 
   :focus-visible {
@@ -63,105 +38,41 @@
   }
 }
 
-@layer components {
-  /* Gradient first button, outlined neighbours. */
-  .btn {
-    position: relative;
-    isolation: isolate;
-    overflow: hidden;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 15px 26px;
-    border-radius: 6px;
-    background: var(--color-solid);
-    color: #fff;
-    font-weight: 650;
-    line-height: 1.3;
-    text-align: center;
-  }
-  /* The gradient slides under the text on hover. */
-  .btn::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    background: linear-gradient(100deg, #d92d18, #c21258 50%, #6d27d9);
-    background-size: 220% 100%;
-    transition: background-position 0.5s;
-  }
-  .btn:hover::before {
-    background-position: 100% 0;
-  }
-  .btn + .btn {
-    background: none;
-    box-shadow: inset 0 0 0 1.5px #59628c;
-  }
-  .btn + .btn::before {
-    opacity: 0;
-    transition: opacity 0.35s;
-  }
-  .btn + .btn:hover::before {
-    opacity: 1;
-  }
-  .btn-on-red,
-  .btn-on-red + .btn-on-red {
-    background: #fff;
-    box-shadow: none;
-    color: #a3123c;
-    transition: background-color 0.3s, color 0.3s;
-  }
-  .btn-on-red::before {
-    display: none;
-  }
-  .btn-on-red:hover {
-    background: var(--color-page);
-    color: #fff;
-  }
-
-  /* A light follows the mouse over the card; see Spotlight.tsx. */
-  .card {
-    position: relative;
-    border: 1px solid var(--color-line);
-    border-radius: 10px;
-    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, -60%), rgb(237 56 100 / var(--spot, 0)), transparent 70%), var(--color-card);
-    transition: border-color 0.3s, --spot 0.4s;
-  }
-  .card:hover {
-    --spot: 0.28;
-    border-color: #d3436f;
-  }
-
-  /* The illustrations are drawn for a light background. */
-  .picture-frame {
-    border-radius: 10px;
-    background: linear-gradient(145deg, #f4f5fb, #dfe3f4);
-    padding: clamp(20px, 4vw, 48px);
-    box-shadow: 14px 14px 0 -1px var(--color-page), 14px 14px 0 0 #d3436f;
-  }
-
-  .icon-tile {
-    display: flex;
-    flex-shrink: 0;
-    align-items: center;
-    justify-content: center;
-    border-radius: 8px;
-    background: var(--color-tint);
-    color: var(--color-brand);
-  }
-
-  .glow-text {
-    background: linear-gradient(100deg, #ff5a45, #ff4b8b);
-    background-clip: text;
-    color: transparent;
-  }
+/* The two-tone outline button of the original site. */
+.line-button {
+  position: relative;
+  display: inline-block;
+  padding: 10px 30px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-align: center;
+  text-transform: uppercase;
 }
-
-@property --spot {
-  syntax: "<number>";
-  inherits: true;
-  initial-value: 0;
+.line-button::before,
+.line-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 3px solid;
+  pointer-events: none;
+  transition: all 0.3s ease;
+}
+.line-button::before {
+  border-color: var(--line-a);
+  clip-path: polygon(0 0, 70% 0, 20% 100%, 0 100%);
+}
+.line-button::after {
+  border-color: var(--line-b);
+  clip-path: polygon(80% 0, 100% 0, 100% 100%, 30% 100%);
+}
+.line-button:hover::before {
+  border-color: var(--line-b);
+  opacity: 0.3;
+  clip-path: polygon(0 0, 20% 0, 70% 100%, 0 100%);
+}
+.line-button:hover::after {
+  border-color: var(--line-a);
+  clip-path: polygon(30% 0, 100% 0, 100% 100%, 80% 100%);
 }
 
 /* Set by Reveal.tsx on blocks that have not been scrolled into view yet. */
@@ -171,43 +82,24 @@
   }
 }
 
+/* Icons grow a little under the mouse. */
 .icon-grow {
-  transition: scale 0.5s;
+  transition: scale 0.9s;
 }
-.icon-grow:hover,
-.card:hover .icon-grow {
-  scale: 1.08;
+.icon-grow:hover {
+  scale: 1.1;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  /* The headline of the home page rises line by line. */
-  .rise {
-    animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
-  }
-  /* Reading progress under the header. */
-  @supports (animation-timeline: scroll()) {
-    .progress {
-      transform-origin: 0 0;
-      animation: progress linear;
-      animation-timeline: scroll(root);
-    }
-  }
-}
-@keyframes rise {
-  from {
-    translate: 0 105%;
-  }
-}
-@keyframes progress {
-  from {
-    transform: scaleX(0);
+@media (max-width: 479px) {
+  .line-button {
+    padding-inline: 16px;
+    letter-spacing: 1px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  ::before,
-  ::after {
-    transition-duration: 0.01ms !important;
+  .line-button::before,
+  .line-button::after {
+    transition: none;
   }
 }

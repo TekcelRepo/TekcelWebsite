@@ -37,24 +37,22 @@ export default function HealthcareJobsPage() {
         title="Healthcare Jobs"
         text="Explore contract, travel, local and permanent healthcare roles with hospitals, clinics, laboratories and care facilities across the United States. Browse by specialty below — or send us your resume and our recruiters will match you to openings that fit."
         buttons={[resume, { label: "Browse by Specialty", href: "#specialties" }]}
-        on="black"
         trust={["Contract, travel, local & permanent openings across the United States", "No fees for candidates — ever"]}
         image="/images/photos/healthcare-staffing-hero.jpg"
         alt="Team of healthcare professionals in a hospital corridor"
-        
       />
       <JobSearch category="healthcare" text="Search current healthcare openings by keyword, specialty or location — apply in one click." />
-      <section id="specialties" className="bg-deep py-14 lg:py-[90px]">
+      <section id="specialties" className="bg-blush py-14 lg:py-[90px]">
         <div className={FULL}>
-          <InfoHeading title="Browse by Specialty" text="We place professionals across four core specialties. Select yours to see the roles and facilities we staff."  />
+          <InfoHeading title="Browse by Specialty" text="We place professionals across four core specialties. Select yours to see the roles and facilities we staff." />
           <InfoCards items={specialties} />
-          <div className="pt-8 text-center"><LineButton href="/healthcare-staffing/" on="black">See All Specialties We Staff</LineButton></div>
+          <div className="pt-8 text-center"><LineButton href="/healthcare-staffing/" on="white">See All Specialties We Staff</LineButton></div>
         </div>
       </section>
-      <section className="bg-alt py-14 lg:py-[90px]">
+      <section className="bg-paper py-14 lg:py-[90px]">
         <div className={FULL}>
           <InfoHeading title="Choose Your Engagement Type" text="Whether you want the freedom of travel, the stability of a local contract or a permanent home, we have a path for you." />
-          <InfoCards items={engagements} className="bg-alt" />
+          <InfoCards items={engagements} className="bg-[#f6f5f3]" />
         </div>
       </section>
       <Audience
