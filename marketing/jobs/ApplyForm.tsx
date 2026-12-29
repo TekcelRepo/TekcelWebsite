@@ -56,6 +56,7 @@ export function ApplyForm({ applyUrl, jobTitle, companyName }: { applyUrl: strin
     const val = (k: string) => String(f.get(k) ?? "").trim();
     if (!val("firstName") || !val("lastName")) return setError("Please enter your name.");
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val("email"))) return setError("Please enter a valid email address.");
+    if (!val("expectedSalary")) return setError("Please enter your expected salary.");
     if (!cv) return setError("Please attach your resume.");
     if (!f.get("consent")) return setError("Please agree to the processing of your data.");
     setSending(true);
@@ -69,6 +70,7 @@ export function ApplyForm({ applyUrl, jobTitle, companyName }: { applyUrl: strin
           email: val("email"),
           phone: val("phone") || null,
           profileUrl: val("profileUrl") || null,
+          expectedSalary: val("expectedSalary"),
           message: val("message") || null,
           cv: { fileName: cv.name, mimeType: cvMime(cv), contentBase64: await toBase64(cv) },
           consent: true,
@@ -104,7 +106,8 @@ export function ApplyForm({ applyUrl, jobTitle, companyName }: { applyUrl: strin
         <input name="lastName" aria-label="Last name" placeholder="Last Name *" required maxLength={100} autoComplete="family-name" className={INPUT} />
         <input name="email" type="email" aria-label="Email" placeholder="Email *" required maxLength={200} autoComplete="email" className={INPUT} />
         <input name="phone" type="tel" aria-label="Phone number" placeholder="Phone Number" maxLength={25} autoComplete="tel" className={INPUT} />
-        <input name="profileUrl" type="url" aria-label="LinkedIn profile" placeholder="LinkedIn Profile (https://…)" maxLength={500} className={`${INPUT} sm:col-span-2`} />
+        <input name="profileUrl" type="text" inputMode="url" aria-label="LinkedIn profile" placeholder="LinkedIn Profile" maxLength={500} className={INPUT} />
+        <input name="expectedSalary" aria-label="Expected salary" placeholder="Expected Salary * (e.g. $3,000 / month)" required maxLength={100} className={INPUT} />
         <div className="sm:col-span-2">
           <input ref={fileRef} type="file" accept=".pdf,.doc,.docx" className="hidden" onChange={(e) => pickFile(e.target.files?.[0])} />
           {cv ? (
