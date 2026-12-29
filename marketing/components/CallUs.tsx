@@ -4,7 +4,7 @@ import { phones } from "../site";
 /** "Call us at:" with both phone numbers. */
 export function CallUs() {
   return (
-    <div className="border-t-2 border-current pt-5">
+    <div className="border-t border-ink/15 pt-6">
       <h3 className="flex items-center gap-3 pb-2 text-lg"><FaPhone aria-hidden className="text-signal" />Call us at:</h3>
       <p className="t3 flex flex-wrap gap-x-3 gap-y-1">
         {phones.map((p, i) => (

@@ -5,16 +5,16 @@ import { expertise } from "../content";
 
 export function Expertise() {
   return (
-    <section className="px-(--edge) py-16 lg:py-28">
+    <section className="px-(--edge) py-14 lg:py-24">
       <SectionHeading title={expertise.title} accent={expertise.accent} text={expertise.text} />
-      <div className="mt-12 grid border-t-2 border-ink lg:mt-16 lg:grid-cols-2">
+      <div className="grid gap-6 pt-9 lg:grid-cols-2 lg:gap-8 lg:pt-12">
         {expertise.cards.map((card, i) => (
-          <div key={card.title} data-reveal="rise" className={`flex flex-col items-start py-10 lg:pt-12 ${i ? "border-t border-ink/25 lg:border-t-0 lg:border-l lg:pl-14" : "lg:pr-14"}`}>
-            <Image src={card.icon} alt="" width={98} height={98} className={i ? "rounded-full bg-signal" : ""} />
-            <h3 className="t2 pt-8 pb-5">{card.title}</h3>
-            <p className="max-w-[58ch] pb-9">{card.text}</p>
+          <article key={card.title} data-reveal="rise" data-reveal-delay={i * 100} className="flex flex-col items-start border border-ink/15 p-6 lg:p-10">
+            <Image src={card.icon} alt="" width={88} height={88} className={i ? "rounded-full bg-signal" : ""} />
+            <h3 className="t3 pt-6 pb-3 text-[clamp(1.5rem,2.1vw,1.9rem)]!">{card.title}</h3>
+            <p className="pb-8 text-soft">{card.text}</p>
             <div className="mt-auto"><LineButton href={card.href} on="white">Learn More<span className="sr-only"> about {card.title}</span></LineButton></div>
-          </div>
+          </article>
         ))}
       </div>
     </section>
