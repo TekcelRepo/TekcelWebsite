@@ -9,6 +9,10 @@ import { SITE_URL } from "@/marketing/site";
 
 const NONE = "__none__";
 
+// The page reads its slug before rendering; with no shell worth streaming it
+// renders in one go (cached), which also keeps a real 404 for unknown slugs.
+export const instant = false;
+
 // Cache Components needs at least one; with no open jobs a placeholder that 404s.
 export async function generateStaticParams() {
   const jobs = await getFeedJobs();
