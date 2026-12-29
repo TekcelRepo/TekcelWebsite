@@ -3,7 +3,7 @@ import { SectionHeading } from "./SectionHeading";
 
 export function Services({ title, accent, text, items }: { title: string; accent: string; text?: string; items: Pill[] }) {
   return (
-    <section className="px-(--edge) py-16 lg:py-28">
+    <section className="bg-fog px-(--edge) py-14 lg:py-24">
       <SectionHeading title={title} accent={accent} text={text} />
       <NumberedPills items={items} />
     </section>

@@ -40,19 +40,19 @@ export default function HealthcareJobsPage() {
         trust={["Contract, travel, local & permanent openings across the United States", "No fees for candidates — ever"]}
         image="/images/photos/healthcare-staffing-hero.jpg"
         alt="Team of healthcare professionals in a hospital corridor"
-        tone="bg-sky"
       />
       <JobSearch category="healthcare" text="Search current healthcare openings by keyword, specialty or location — apply in one click." />
-      <section id="specialties" className="px-(--edge) py-16 lg:py-28">
-        <SectionHeading title="Browse by Specialty" text="We place professionals across four core specialties. Select yours to see the roles and facilities we staff." className="pb-12 lg:pb-16" />
+      <section id="specialties" className="bg-fog px-(--edge) py-14 lg:py-24">
+        <SectionHeading title="Browse by Specialty" text="We place professionals across four core specialties. Select yours to see the roles and facilities we staff." className="pb-9 lg:pb-12" />
         <InfoCards items={specialties} />
         <div className="pt-10"><LineButton href="/healthcare-staffing/" on="white">See All Specialties We Staff</LineButton></div>
       </section>
-      <section className="bg-fog px-(--edge) py-16 lg:py-28">
-        <SectionHeading title="Choose Your Engagement Type" text="Whether you want the freedom of travel, the stability of a local contract or a permanent home, we have a path for you." className="pb-12 lg:pb-16" />
+      <section className="px-(--edge) py-14 lg:py-24">
+        <SectionHeading title="Choose Your Engagement Type" text="Whether you want the freedom of travel, the stability of a local contract or a permanent home, we have a path for you." className="pb-9 lg:pb-12" />
         <InfoCards items={engagements} />
       </section>
       <Audience
+        fog
         title="Ready for Your Next Assignment?"
         text="Join the Tekcel talent network and be first in line for new openings."
         items={[

@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 import { nav } from "../site";
 import { NavLink } from "./NavLink";
 
-const ITEM = "block border-b border-ink/20 py-3";
-const TOP = `${ITEM} font-heading text-[26px] leading-tight font-bold`;
+const ITEM = "block border-b border-ink/10 py-3";
+const TOP = `${ITEM} font-heading text-[22px] leading-tight font-bold`;
 
 export function MobileMenu() {
   const [open, setOpen] = useState(false);
@@ -52,7 +52,7 @@ export function MobileMenu() {
         onClick={(e) => {
           if ((e.target as Element).closest("a")) setOpen(false);
         }}
-        className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-140px)] overflow-y-auto overscroll-contain border-b-2 border-ink bg-petal px-(--edge) pt-3 pb-8"
+        className="absolute inset-x-0 top-full z-50 max-h-[calc(100dvh-140px)] overflow-y-auto overscroll-contain border-b border-ink/15 bg-white shadow-[0_14px_34px_rgba(22,22,22,.16)] px-(--edge) pt-3 pb-8"
       >
         <ul>
           {nav.map((item) => (

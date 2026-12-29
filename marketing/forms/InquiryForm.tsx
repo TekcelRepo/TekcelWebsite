@@ -5,7 +5,7 @@ import { SubmitButton } from "../components/LineButton";
 import { type FormState, submitForm } from "./actions";
 import { type Field, type FormId, forms, RESUME_TYPES, TIME_FIELD, TRAP_FIELD } from "./definitions";
 
-const INPUT = "w-full rounded-none border-0 border-b-2 border-ink/70 bg-transparent px-0 py-3.5 text-lg leading-tight placeholder:text-soft";
+const INPUT = "w-full rounded-none border border-ink/30 bg-white px-4 py-3.5 text-lg leading-tight placeholder:text-soft";
 
 function Control({ field, id }: { field: Field; id: string }) {
   const label = field.label + (field.required ? " *" : "");

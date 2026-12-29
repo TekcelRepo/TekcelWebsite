@@ -14,12 +14,12 @@ export const metadata = pageMetadata({ ...meta, path: "/about-us/" });
 
 function Goals() {
   return (
-    <section className="grid lg:grid-cols-2">
-      {goals.map((g, i) => (
-        <div key={g.title} className={`px-(--edge) py-14 lg:py-24 ${i ? "bg-sky lg:pl-14" : "bg-petal lg:pr-14"}`}>
-          <Image src={g.icon} alt="" width={118} height={118} className="w-20" />
-          <h2 className="pt-10 pb-4 text-xl">{g.title}</h2>
-          <p data-reveal="rise" className="t3 text-[clamp(1.5rem,2.6vw,2.6rem)]!">{g.text}</p>
+    <section className="grid gap-4 bg-fog px-(--edge) pb-14 lg:grid-cols-2 lg:gap-8 lg:pb-24">
+      {goals.map((g) => (
+        <div key={g.title} data-reveal="rise" className="border border-ink/10 bg-white p-6 lg:p-10">
+          <Image src={g.icon} alt="" width={118} height={118} className="w-[72px]" />
+          <h2 className="t3 pt-6 pb-3">{g.title}</h2>
+          <p className="text-lg text-soft">{g.text}</p>
         </div>
       ))}
     </section>
@@ -28,15 +28,13 @@ function Goals() {
 
 function Unique() {
   return (
-    <section className="grid gap-x-14 gap-y-10 px-(--edge) py-16 lg:grid-cols-[5fr_7fr] lg:py-28">
-      <h2 className="t1 self-start lg:sticky lg:top-32">
-        {unique.title} <span className="text-signal">{unique.accent}</span>
-      </h2>
-      <div className="border-t-2 border-ink">
+    <section className="px-(--edge) py-14 lg:py-24">
+      <SectionHeading title={unique.title} accent={unique.accent} />
+      <div className="grid gap-4 pt-9 sm:grid-cols-2 lg:gap-6 lg:pt-12">
         {unique.cards.map((c) => (
-          <article key={c.title} data-reveal="rise" className="border-b border-ink/25 py-8 lg:py-10">
+          <article key={c.title} data-reveal="rise" className="border border-ink/10 bg-white p-6 lg:p-8">
             <h3 className="t3 pb-3">{c.title}</h3>
-            <p className="max-w-[64ch]">{c.text}</p>
+            <p className="text-soft">{c.text}</p>
           </article>
         ))}
       </div>
@@ -46,12 +44,12 @@ function Unique() {
 
 function Join() {
   return (
-    <section className="grid bg-sky px-(--edge) py-16 lg:grid-cols-[7fr_5fr] lg:items-center lg:gap-16 lg:py-24">
+    <section className="grid bg-fog px-(--edge) py-16 lg:grid-cols-2 lg:items-center lg:gap-16 lg:py-20">
       <div data-reveal="rise">
-        <h2 className="t1 pb-7">
+        <h2 className="t1 pb-5">
           {join.title} <span className="block text-signal">{join.accent}</span>
         </h2>
-        <p className="max-w-[52ch] pb-8 text-lg">{join.text}</p>
+        <p className="max-w-[52ch] pb-8 text-lg text-soft">{join.text}</p>
         <LineButton href={join.button.href} on="white">{join.button.label}</LineButton>
         <div className="pt-12"><CallUs /></div>
       </div>
@@ -65,9 +63,9 @@ export default function AboutPage() {
     <>
       <PageHero {...hero} />
       <MediaText {...about} />
-      <section className="px-(--edge) py-16 lg:py-28">
+      <section className="bg-fog px-(--edge) py-14 lg:py-24">
         <SectionHeading title={values.title} accent={values.accent} text={values.text} />
-        <div className="pt-12 lg:pt-16"><ArrowSteps items={values.items} /></div>
+        <div className="pt-9 lg:pt-12"><ArrowSteps items={values.items} /></div>
       </section>
       <Goals />
       <Unique />

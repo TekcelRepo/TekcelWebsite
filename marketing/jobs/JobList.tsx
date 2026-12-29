@@ -5,7 +5,7 @@ import { useState } from "react";
 import type { Job } from "./jobs";
 
 const EMPTY = { keywords: "", location: "", remote: false };
-const INPUT = "w-full rounded-none border-0 border-b-2 border-ink bg-white px-4 py-4 text-lg leading-[1.3] placeholder:text-soft";
+const INPUT = "w-full rounded-none border border-ink/30 bg-white px-4 py-3.5 text-lg leading-[1.3] placeholder:text-soft";
 const has = (text: string, part: string) => text.toLowerCase().includes(part.trim().toLowerCase());
 
 export function JobList({ jobs }: { jobs: Job[] }) {
@@ -37,10 +37,10 @@ export function JobList({ jobs }: { jobs: Job[] }) {
         </div>
       </form>
       {found.length ? (
-        <ul className="mt-10 border-t-2 border-ink">
+        <ul className="mt-10 border-t border-ink/15">
           {found.map((j) => (
             <li key={j.href}>
-              <Link href={j.href} className="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink/25 py-6 transition-[padding,color] hover:pl-3 hover:text-signal">
+              <Link href={j.href} className="flex flex-wrap items-baseline justify-between gap-2 border-b border-ink/15 py-6 transition-[padding,color] hover:pl-3 hover:text-signal">
                 <span className="t3">{j.title}</span>
                 <span>{j.location} · {j.type}</span>
               </Link>
@@ -48,7 +48,7 @@ export function JobList({ jobs }: { jobs: Job[] }) {
           ))}
         </ul>
       ) : (
-        <p className="mt-10 border-t-2 border-ink py-6">There are no listings matching your search.</p>
+        <p className="mt-10 border-t border-ink/15 py-6">There are no listings matching your search.</p>
       )}
     </>
   );

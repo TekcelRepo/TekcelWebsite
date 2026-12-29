@@ -11,10 +11,7 @@
   --color-mist: #c9ced8;
   --color-paper: #fafafa;
   --color-signal: #d42c18;
-  --color-petal: #ffd9d1;
-  --color-sky: #cfe3ee;
   --color-fog: #f1f3f4;
-  --color-wine: #3b0c12;
   --color-soft: #474c54;
 }
 
@@ -134,22 +131,6 @@ html {
   @keyframes headline {
     from {
       transform: translateY(110%);
-    }
-  }
-
-  /* Photos settle into their frame while the page scrolls. The frame must use overflow-clip. */
-  @supports (animation-timeline: view()) {
-    .drift {
-      animation: drift linear both;
-      animation-timeline: view();
-    }
-    @keyframes drift {
-      from {
-        scale: 1.2;
-      }
-      to {
-        scale: 1;
-      }
     }
   }
 }

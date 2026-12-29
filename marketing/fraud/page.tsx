@@ -48,32 +48,30 @@ const steps = [
 export default function FraudPage() {
   return (
     <>
-      <section className="bg-petal px-(--edge) py-16 lg:py-24">
-        <h1 className="t1 max-w-[12ch]">Recruitment Fraud Alert</h1>
-        <div className="grid gap-8 pt-10 lg:grid-cols-12 lg:pt-14">
-          <p className="max-w-[70ch] text-lg lg:col-span-7">Fraudulent job offers and fake recruiter profiles are on the rise across the staffing industry. Tekcel Consulting Inc. is committed to protecting candidates and clients. Learn how we really communicate, spot the warning signs, and report anything suspicious.</p>
-          <div className="flex flex-wrap content-start gap-3.5 lg:col-span-5 lg:justify-end">
-            <LineButton href="/contact-us/" on="white">Contact Our Team</LineButton>
-            <LineButton href="/healthcare-jobs/" on="white">Explore Real Openings</LineButton>
-          </div>
+      <section className="bg-fog px-(--edge) py-14 lg:py-20">
+        <h1 className="t0">Recruitment Fraud Alert</h1>
+        <p className="max-w-[78ch] pt-5 pb-7 text-lg text-soft">Fraudulent job offers and fake recruiter profiles are on the rise across the staffing industry. Tekcel Consulting Inc. is committed to protecting candidates and clients. Learn how we really communicate, spot the warning signs, and report anything suspicious.</p>
+        <div className="flex flex-wrap gap-3.5">
+          <LineButton href="/contact-us/" on="white">Contact Our Team</LineButton>
+          <LineButton href="/healthcare-jobs/" on="white">Explore Real Openings</LineButton>
         </div>
       </section>
-      <section className="px-(--edge) py-16 lg:py-28">
-        <SectionHeading title="How Tekcel Really Communicates" text="Every genuine message from our recruitment team comes through these official channels. If a message does not match, treat it with caution." className="pb-12 lg:pb-16" />
+      <section className="px-(--edge) py-14 lg:py-24">
+        <SectionHeading title="How Tekcel Really Communicates" text="Every genuine message from our recruitment team comes through these official channels. If a message does not match, treat it with caution." className="pb-9 lg:pb-12" />
         <InfoCards items={channels} />
       </section>
-      <section className="bg-fog px-(--edge) py-16 lg:py-28">
-        <SectionHeading title="Common Red Flags" text="Recruitment fraud usually follows the same patterns. If you see any of these, stop and verify before sharing anything." className="pb-12 lg:pb-16" />
+      <section className="bg-fog px-(--edge) py-14 lg:py-24">
+        <SectionHeading title="Common Red Flags" text="Recruitment fraud usually follows the same patterns. If you see any of these, stop and verify before sharing anything." className="pb-9 lg:pb-12" />
         <InfoCards items={flags} />
       </section>
-      <section className="grid gap-14 px-(--edge) py-16 lg:py-28 lg:grid-cols-[7fr_5fr] lg:gap-20">
+      <section className="grid gap-10 px-(--edge) py-14 lg:py-24 lg:grid-cols-[7fr_5fr] lg:gap-16">
         <div>
-          <h2 className="t2 pb-10">Tekcel Will Never Ask You To…</h2>
-          <ul className="border-t-2 border-ink">
-            {never.map((n) => <li key={n} className="flex gap-4 border-b border-ink/25 py-5 text-lg"><FaCircleCheck aria-hidden className="mt-1 size-6 shrink-0 text-signal" />{n}</li>)}
+          <h2 className="t2 pb-7">Tekcel Will Never Ask You To…</h2>
+          <ul className="border-t border-ink/15">
+            {never.map((n) => <li key={n} className="flex gap-4 border-b border-ink/15 py-4 text-lg"><FaCircleCheck aria-hidden className="mt-1 size-6 shrink-0 text-signal" />{n}</li>)}
           </ul>
         </div>
-        <div className="self-start bg-sky p-5">
+        <div>
           <SideCards
           items={[
             { icon: FaCircleInfo, title: "In doubt? Verify first.", text: <>Forward any suspicious message or offer to {mail} or call {phone}. We will confirm whether it came from us.</> },
@@ -82,8 +80,8 @@ export default function FraudPage() {
         />
         </div>
       </section>
-      <section className="bg-fog px-(--edge) py-16 lg:py-28">
-        <SectionHeading title="How to Verify and Report" text="Three simple steps protect you and help us stop fraudsters." className="pb-12 lg:pb-16" />
+      <section className="bg-fog px-(--edge) py-14 lg:py-24">
+        <SectionHeading title="How to Verify and Report" text="Three simple steps protect you and help us stop fraudsters." className="pb-9 lg:pb-12" />
         <InfoCards items={steps} />
       </section>
       <Audience

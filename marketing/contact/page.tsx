@@ -15,9 +15,9 @@ export const metadata = pageMetadata({
 });
 
 const choices = [
-  { title: "Looking for Talent?", label: "Request Talent", href: "/request-talent/", className: "bg-petal" },
-  { title: "Looking for a Job?", label: "See Openings", href: "/healthcare-jobs/", className: "bg-sky" },
-  { title: "General Inquiries", label: "Use Form Below", href: "#contact-form", className: "bg-fog" },
+  { title: "Looking for Talent?", label: "Request Talent", href: "/request-talent/" },
+  { title: "Looking for a Job?", label: "See Openings", href: "/healthcare-jobs/" },
+  { title: "General Inquiries", label: "Use Form Below", href: "#contact-form" },
 ];
 
 export default function ContactPage() {
@@ -28,30 +28,30 @@ export default function ContactPage() {
         title="Let’s Connect and Create Something Great"
         text="Whether you have a question, a project, or an idea—we’re here to help. Reach out and let’s make it happen together."
       />
-      <ul className="grid lg:grid-cols-3">
+      <ul className="grid gap-4 px-(--edge) pt-14 lg:grid-cols-3 lg:gap-6 lg:pt-24">
         {choices.map((c) => (
-          <li key={c.title} className={`flex flex-col items-start justify-between gap-8 px-(--edge) py-10 lg:min-h-[260px] lg:px-10 lg:py-12 lg:first:pl-(--edge) ${c.className}`}>
+          <li key={c.title} className="flex flex-col items-start justify-between gap-6 border border-ink/10 bg-white p-6 lg:p-8">
             <h2 className="t3">{c.title}</h2>
             <LineButton href={c.href} on="white">{c.label}</LineButton>
           </li>
         ))}
       </ul>
-      <section className="px-(--edge) pt-16 lg:pt-28">
+      <section className="px-(--edge) py-14 lg:py-24">
         <h2 className="t1">Your Search <span className="text-signal">Ends Here!</span></h2>
-        <div className="gap-14 pt-10 lg:columns-2 lg:pt-14">
+        <div className="gap-14 pt-6 text-lg text-soft lg:columns-2">
           <p className="break-inside-avoid pb-5">Here at TEKCEL, Our People are passionate about our corporate purpose and values. We are committed to building mutually rewarding, long term relationship and are committed to our clients’ lasting success. Just tell us what your hiring needs are and we will take it from there.</p>
           <p className="break-inside-avoid">We say what we mean, we do what we say! To give you a better insight into our industry experience and specific areas of expertise in Human Resources Recruitment Services, please contact us using any form of communication as shown below. Our team will be in touch with you within 24 hours</p>
         </div>
       </section>
-      <section className="pt-16 lg:pt-28">
-        <SectionHeading title="Get In" accent="Touch" className="px-(--edge) pb-10" />
-        <div id="contact-form" className="grid lg:grid-cols-2">
-          <div className="bg-fog px-(--edge) py-12 lg:py-16 lg:pr-16">
+      <section className="bg-fog px-(--edge) py-14 lg:py-24">
+        <SectionHeading title="Get In" accent="Touch" className="pb-9 lg:pb-12" />
+        <div id="contact-form" className="grid gap-6 lg:grid-cols-2 lg:gap-8">
+          <div className="border border-ink/10 bg-white p-6 sm:p-10">
             <InquiryForm id="contact" title="Please fill in the below form!">
               Note: Job seeker? Visit our <Link href="/careers/" className="underline">Careers page</Link>
             </InquiryForm>
           </div>
-          <iframe src={MAP} title="Tekcel office on the map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen className="h-[420px] w-full border-0 bg-sky lg:h-full" />
+          <iframe src={MAP} title="Tekcel office on the map" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen className="h-[420px] w-full border-0 bg-fog lg:h-full" />
         </div>
       </section>
     </>

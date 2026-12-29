@@ -17,14 +17,13 @@ export default function TalentPage() {
         trust={["Response within 24 hours", "Pre-screened, qualified candidates", "Healthcare & technology staffing"]}
         image="/images/photos/request-talent-hero.jpg"
         alt="HR manager shaking hands with a job candidate in a bright modern office"
-        tone="bg-sky"
       />
-      <section className="px-(--edge) py-16 lg:py-28">
-        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-20">
+      <section className="px-(--edge) py-14 lg:py-24">
+        <div className="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
           <div>
             <Eyebrow>Employer Inquiry</Eyebrow>
             <h2 className="t2 pb-6">Tell Us What You’re Looking For</h2>
-            <p className="text-lg">Share a few details about the role and our recruiters will start matching you to qualified candidates right away.</p>
+            <p className="text-lg text-soft">Share a few details about the role and our recruiters will start matching you to qualified candidates right away.</p>
             <CheckList
               items={[
                 "Dedicated recruiter assigned to your request",

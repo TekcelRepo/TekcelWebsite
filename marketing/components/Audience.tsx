@@ -4,17 +4,17 @@ import { SectionHeading } from "./SectionHeading";
 
 type Item = { icon: IconType; title: string; text: string; button: { label: string; href: string }; extra?: React.ReactNode };
 
-/** Two halves of the screen, one for each kind of visitor. */
-export function Audience({ title, text, items }: { title: string; text: string; items: Item[] }) {
+/** Two cards, one for each kind of visitor. */
+export function Audience({ title, text, items, fog }: { title: string; text: string; items: Item[]; fog?: boolean }) {
   return (
-    <section className="pt-16 lg:pt-28">
-      <SectionHeading title={title} text={text} className="px-(--edge) pb-12 lg:pb-16" />
-      <div className="grid lg:grid-cols-2">
-        {items.map((it, i) => (
-          <div key={it.title} className={`flex flex-col items-start px-(--edge) py-14 lg:py-20 ${i ? "bg-petal lg:pl-14" : "bg-sky lg:pr-14"}`}>
+    <section className={`px-(--edge) py-14 lg:py-24 ${fog ? "bg-fog" : ""}`}>
+      <SectionHeading title={title} text={text} className="pb-9 lg:pb-12" />
+      <div className="grid gap-4 lg:grid-cols-2 lg:gap-8">
+        {items.map((it) => (
+          <div key={it.title} className="flex flex-col items-start border border-ink/10 bg-white p-6 lg:p-10">
             <it.icon aria-hidden className="size-10 text-signal" />
-            <h3 className="t2 pt-8 pb-5">{it.title}</h3>
-            <p className="max-w-[48ch] pb-9 text-lg">{it.text}</p>
+            <h3 className="t3 pt-6 pb-3 text-[clamp(1.5rem,2.1vw,1.9rem)]!">{it.title}</h3>
+            <p className="pb-8 text-lg text-soft">{it.text}</p>
             <div className="mt-auto"><LineButton href={it.button.href} on="white">{it.button.label}</LineButton></div>
             {it.extra}
           </div>

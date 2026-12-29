@@ -13,24 +13,24 @@ const INDUSTRIES = [
   { icon: "hr", title: "Human Resources (HR)" },
 ];
 
-export function Industries({ title = "Industries", accent = "We Serve", text }: { title?: string; accent?: string; text: string }) {
+export function Industries({ title = "Industries", accent = "We Serve", text, fog }: { title?: string; accent?: string; text: string; fog?: boolean }) {
   return (
-    <section className="bg-fog px-(--edge) py-16 lg:py-28">
+    <section className={`px-(--edge) py-14 lg:py-24 ${fog ? "bg-fog" : ""}`}>
       <SectionHeading title={title} accent={accent} text={text} />
-      <ul className="mt-12 grid border-t-2 border-ink sm:grid-cols-2 lg:mt-16 lg:grid-cols-4">
+      <ul className="mt-9 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4 lg:gap-6">
         {INDUSTRIES.map((it, i) => (
           <li
             key={it.title}
             data-reveal="fade"
             data-reveal-delay={(i % 4) * 90}
-            className="flex items-center justify-between gap-4 border-b border-ink/25 py-6 transition-colors duration-300 hover:bg-petal sm:px-5 lg:min-h-[190px] lg:flex-col-reverse lg:items-start lg:py-7 sm:odd:border-r lg:border-r lg:nth-[4n]:border-r-0 "
+            className="flex items-center gap-5 border border-ink/10 bg-white p-5 transition-colors duration-300 hover:border-signal lg:flex-col lg:items-start lg:p-7"
           >
-            <h3 className="t3">{it.title}</h3>
             <Image src={`/images/industries/${it.icon}.png`} alt="" width={48} height={48} unoptimized />
+            <h3 className="t3">{it.title}</h3>
           </li>
         ))}
       </ul>
-      <div className="pt-12"><LineButton href="/contact-us/" on="white">Find Talent for Your Industry</LineButton></div>
+      <div className="pt-9 lg:pt-12"><LineButton href="/contact-us/" on="white">Find Talent for Your Industry</LineButton></div>
     </section>
   );
 }
