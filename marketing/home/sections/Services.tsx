@@ -14,7 +14,9 @@ export function Services() {
         <SectionHeading light title={services.title} accent={services.accent} text={services.text} />
         <div data-stagger className="grid gap-6 pt-12 lg:grid-cols-3">
           {services.cards.map((s) => (
-            <article key={s.name} className="card flex flex-col p-8 sm:p-10">
+            <article key={s.name} className="card flex flex-col overflow-hidden">
+              <Image src={s.image} alt={s.alt} width={1280} height={960} sizes="(min-width: 1024px) 28vw, 88vw" className="aspect-[16/10] w-full object-cover" />
+              <div className="flex grow flex-col p-8 sm:p-10">
               <h3 className="text-[35px]">
                 <Image src="/images/brand/wordmark-red.png" alt="Tekcel" width={122} height={35} className="mb-2.5" />
                 {s.name}
@@ -29,8 +31,8 @@ export function Services() {
                   </li>
                 ))}
               </ul>
-              <div><LineButton href={s.href} on="white">Learn More<span className="sr-only"> about Tekcel {s.name}</span></LineButton></div>
-              <Image src={s.image} alt="" width={s.width} height={s.height} className="mt-auto ml-auto pt-6" />
+              <div className="mt-auto"><LineButton href={s.href} on="white">Learn More<span className="sr-only"> about Tekcel {s.name}</span></LineButton></div>
+              </div>
             </article>
           ))}
         </div>

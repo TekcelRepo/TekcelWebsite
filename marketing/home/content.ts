@@ -65,7 +65,7 @@ export const expertise = {
 };
 
 type ServiceItem = { label: string; linkText?: string; href?: string };
-type Service = { name: string; title: string; text: string; items: ServiceItem[]; href: string; image: string; width: number; height: number };
+type Service = { name: string; title: string; text: string; items: ServiceItem[]; href: string; image: string; alt: string };
 
 export const services: { title: string; accent: string; text: string; cards: Service[] } = {
   title: "Our",
@@ -84,9 +84,8 @@ export const services: { title: string; accent: string; text: string; cards: Ser
         { label: "Security Analytics" },
       ],
       href: "/cyber-strategy/",
-      image: "/images/home/cyber.png",
-      width: 122,
-      height: 115,
+      image: "/images/stock/home-cyber.jpg",
+      alt: "Workplace with several monitors showing code",
     },
     {
       name: "Digital",
@@ -100,9 +99,8 @@ export const services: { title: string; accent: string; text: string; cards: Ser
         { label: "Programmatic Advertising" },
       ],
       href: "/tekcel-digital/",
-      image: "/images/home/digital.png",
-      width: 122,
-      height: 124,
+      image: "/images/stock/home-digital.jpg",
+      alt: "Designer working on a laptop",
     },
     {
       name: "Professional Services",
@@ -116,9 +114,8 @@ export const services: { title: string; accent: string; text: string; cards: Ser
         { label: "IT Help Desk & Support" },
       ],
       href: "/tekcel-professional/",
-      image: "/images/home/professional.png",
-      width: 122,
-      height: 122,
+      image: "/images/stock/home-professional.jpg",
+      alt: "IT specialist with a laptop in a server room",
     },
   ],
 };

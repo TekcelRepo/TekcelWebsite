@@ -6,7 +6,7 @@ export const meta = {
 export const hero = { background: "/images/banners/squares.jpg", title: "Powering Businesses with Skilled Professionals" };
 
 export const intro = {
-  image: { src: "/images/professional/team.png", width: 790, height: 390 },
+  image: { src: "/images/stock/professional-team.jpg", width: 1280, height: 960, alt: "Business professionals in an office" },
   title: "Powering Businesses with",
   accent: "Skilled Professional",
   paragraphs: [

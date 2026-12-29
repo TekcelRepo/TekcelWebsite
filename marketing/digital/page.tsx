@@ -17,7 +17,7 @@ function AiSolutions() {
       <div className="mx-auto w-[88%] max-w-[1320px]">
         <SectionHeading title={ai.title} accent={ai.accent} text={ai.text} width="max-w-[930px]" />
         <div className="grid items-center gap-6 pt-10 sm:grid-cols-2 lg:grid-cols-3">
-          <Image src="/images/digital/ai.png" alt="" width={573} height={353} sizes="(min-width: 1024px) 28vw, 80vw" className="mx-auto sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-span-2 lg:row-start-1" />
+          <Image src="/images/stock/digital-ai.jpg" alt="Software developers looking at code on a screen" width={1280} height={960} sizes="(min-width: 1024px) 28vw, 88vw" className="aspect-[4/3] w-full rounded-[24px] object-cover sm:col-span-2 lg:col-span-1 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:aspect-auto lg:h-full" />
           {ai.items.map((it) => (
             <article key={it.title} className="card h-full p-8 text-center">
               <Image src={it.icon} alt="" width={86} height={86} className="mx-auto mb-3 w-16" />

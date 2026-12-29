@@ -10,7 +10,7 @@ export const hero = {
 };
 
 export const join = {
-  image: { src: "/images/careers/join.png", width: 483, height: 449, alt: "Tekcel future talent icon" },
+  image: { src: "/images/stock/careers-join.jpg", width: 1280, height: 960, alt: "Team welcoming a new colleague" },
   title: "Join",
   accent: "Tekcel",
   paragraphs: [

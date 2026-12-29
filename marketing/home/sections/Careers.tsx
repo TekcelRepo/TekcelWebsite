@@ -17,8 +17,8 @@ export function Careers() {
           </div>
           <CallUs />
         </div>
-        <div data-reveal="right" className="picture-frame">
-          <Image src="/images/home/careers.png" alt="" width={436} height={436} sizes="(min-width: 1024px) 436px, 80vw" className="mx-auto" />
+        <div data-reveal="right">
+          <Image src="/images/stock/home-careers.jpg" alt="Colleague helping a new employee at a computer" width={1280} height={960} sizes="(min-width: 1024px) 44vw, 88vw" className="aspect-[4/3] w-full rounded-[36px] object-cover" />
         </div>
       </div>
     </section>

@@ -10,7 +10,7 @@ export const hero = {
 };
 
 export const intro = {
-  image: { src: "/images/staffing/talent.png", width: 508, height: 268, alt: "Tekcel staff augmentation: best talent" },
+  image: { src: "/images/stock/staffing-talent.jpg", width: 1280, height: 960, alt: "Recruiter shaking hands with a candidate" },
   title: "Connecting You to the",
   accent: "Best IT Talent",
   paragraphs: [
@@ -25,13 +25,13 @@ export const services = {
   accent: "Augmentation Services",
   items: [
     {
-      image: { src: "/images/staffing/direct.png", width: 514, height: 274 },
+      image: { src: "/images/stock/staffing-direct.jpg", width: 1280, height: 960, alt: "Handshake after a successful interview" },
       title: "Direct Placement",
       text: "Looking for full-time IT professionals? Our direct placement services connect you with pre-vetted candidates who match your technical and cultural requirements, ensuring a seamless fit for your organization.",
       list: ["Pre-vetted professionals ready for long-term roles", "Reduced hiring risks with our expert screening", "Quick and efficient hiring process"],
     },
     {
-      image: { src: "/images/staffing/contract.png", width: 287, height: 285 },
+      image: { src: "/images/stock/staffing-contract.jpg", width: 1280, height: 960, alt: "Two specialists working at a laptop" },
       title: "Contract/Temp-to-Hire",
       text: "Not sure about making a permanent hire? Our Contract and Temp-to-Hire solutions provide the perfect opportunity to assess candidates on the job before committing to a full-time position, while they remain on Tekcel’s payroll.",
       list: ["Reduce hiring risks", "Assess candidate performance before permanent placement", "Flexible hiring model to suit your business needs"],

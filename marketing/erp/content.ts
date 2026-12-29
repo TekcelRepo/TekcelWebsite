@@ -11,7 +11,7 @@ export const hero = {
 };
 
 export const why = {
-  image: { src: "/images/erp/why.png", width: 481, height: 401 },
+  image: { src: "/images/stock/erp-why.jpg", width: 1280, height: 960, alt: "Laptop with a business dashboard" },
   title: "Why Tekcel",
   accent: "ERP Solutions Matter",
   paragraphs: [

@@ -20,8 +20,8 @@ export function About() {
           <p className="pb-5 italic"><strong>Global Talent Network</strong> for Sourcing</p>
           <LineButton href={about.button.href} on="white">{about.button.label}</LineButton>
         </div>
-        <div data-reveal="right" className="picture-frame bg-none! bg-white border border-line">
-          <Image src="/images/home/about.png" alt="" width={650} height={488} sizes="(min-width: 1024px) 31vw, 80vw" className="mx-auto w-full max-w-[520px]" />
+        <div data-reveal="right">
+          <Image src="/images/stock/home-about.jpg" alt="Team discussing charts at a table" width={1280} height={960} sizes="(min-width: 1024px) 44vw, 88vw" className="aspect-[4/3] w-full rounded-[36px] object-cover" />
         </div>
       </div>
     </section>

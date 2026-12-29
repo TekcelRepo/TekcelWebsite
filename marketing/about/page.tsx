@@ -88,8 +88,8 @@ function Join() {
           <LineButton href={join.button.href} on="black">{join.button.label}</LineButton>
           <div className="pt-7"><CallUs /></div>
         </div>
-        <div data-reveal="right" className="picture-frame">
-          <Image src="/images/about/join-us.png" alt="" width={400} height={300} className="mx-auto w-full max-w-[460px]" />
+        <div data-reveal="right">
+          <Image src="/images/stock/about-join.jpg" alt="Young colleagues working together at a laptop" width={1280} height={960} sizes="(min-width: 1024px) 44vw, 88vw" className="aspect-[4/3] w-full rounded-[36px] object-cover" />
         </div>
       </div>
     </section>

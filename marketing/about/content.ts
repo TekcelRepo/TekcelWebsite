@@ -10,7 +10,7 @@ export const hero = {
 };
 
 export const about = {
-  image: { src: "/images/about/team.png", width: 557, height: 366 },
+  image: { src: "/images/stock/about-team.jpg", width: 1280, height: 960, alt: "Team listening to a presentation at a flip chart" },
   title: "About",
   accent: "Us",
   paragraphs: [

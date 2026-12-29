@@ -6,7 +6,7 @@ export const meta = {
 export const hero = { background: "/images/banners/circuit.png", title: "Turn Digital Challenges into Competitive Advantages" };
 
 export const intro = {
-  image: { src: "/images/digital/strategy.png", width: 538, height: 350 },
+  image: { src: "/images/stock/digital-strategy.jpg", width: 1280, height: 960, alt: "Colleagues planning a project with sticky notes" },
   title: "Powering Digital Growth with the",
   accent: "Right Talent & Strategy",
   paragraphs: [
@@ -16,7 +16,7 @@ export const intro = {
 };
 
 export const recruiters = {
-  image: { src: "/images/digital/recruiters.jpg", width: 394, height: 373 },
+  image: { src: "/images/stock/digital-recruiters.jpg", width: 1280, height: 960, alt: "Recruiter with a clipboard interviewing a candidate" },
   title: "Certified Recruiters Who",
   accent: "Understands Digital Like No Other",
   paragraphs: [

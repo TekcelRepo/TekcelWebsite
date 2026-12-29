@@ -22,7 +22,7 @@ function JobSeeker() {
           <p className="pb-6">{seeker.text}</p>
           <LineButton href={seeker.button.href} on="black">{seeker.button.label}</LineButton>
         </div>
-        <Image data-reveal="right" src="/images/staffing/job-seeker.png" alt="" width={440} height={252} className="mx-auto" />
+        <Image data-reveal="right" src="/images/stock/staffing-job-seeker.jpg" alt="Smiling job seeker at a laptop" width={1280} height={960} sizes="(min-width: 1024px) 44vw, 88vw" className="aspect-[16/10] w-full rounded-[28px] object-cover" />
       </div>
     </section>
   );
@@ -36,7 +36,7 @@ function StaffServices() {
         <div className="space-y-16 pt-12">
           {services.items.map((s, i) => (
             <div key={s.title} className="grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
-              <div data-reveal={i % 2 ? "left" : "right"} className={`picture-frame ${i % 2 ? "" : "lg:order-last"}`}><Image src={s.image.src} alt="" width={s.image.width} height={s.image.height} sizes={`${s.image.width}px`} className="mx-auto" /></div>
+              <div data-reveal={i % 2 ? "left" : "right"} className={i % 2 ? "" : "lg:order-last"}><Image src={s.image.src} alt={s.image.alt} width={s.image.width} height={s.image.height} sizes="(min-width: 1024px) 44vw, 88vw" className="aspect-[3/2] w-full rounded-[36px] object-cover" /></div>
               <div data-reveal={i % 2 ? "right" : "left"}>
                 <h3 className="pb-2.5 text-[22px]">{s.title}</h3>
                 <p className="pb-5">{s.text}</p>
