@@ -1,7 +1,20 @@
 import { cacheLife } from "next/cache";
 
 /** A row on /careers/ and /healthcare-jobs/. */
-export type Job = { title: string; href: string; category: "it" | "healthcare"; location: string; remote: boolean; type: string };
+export type Job = {
+  title: string;
+  href: string;
+  category: "it" | "healthcare";
+  location: string;
+  remote: boolean;
+  type: string;
+  department: string;
+  openings: number;
+  /** e.g. "$4,000–6,000", only when the company chose to show it. */
+  salary: string;
+  summary: string;
+  postedAtISO: string;
+};
 
 /** One vacancy from a WeekFox job feed (Recruit → Settings → Job sites). */
 export type FeedJob = {
@@ -69,5 +82,10 @@ export async function getJobs(): Promise<Job[]> {
     location: j.location ?? "",
     remote: /remote/i.test(j.location ?? ""),
     type: j.employmentType ?? "",
+    department: j.department ?? "",
+    openings: j.openings,
+    salary: j.salary?.text ?? "",
+    summary: j.summary,
+    postedAtISO: j.postedAtISO,
   }));
 }
