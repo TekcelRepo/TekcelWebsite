@@ -1,4 +1,5 @@
-import { FaLaptop, FaUsers } from "react-icons/fa6";
+import { FiUsers } from "react-icons/fi";
+import { LuLaptop } from "react-icons/lu";
 import { LineButton } from "@/marketing/components/LineButton";
 import { divisions } from "../content";
 
@@ -26,11 +27,11 @@ export function Divisions() {
         <h2 className="pb-2.5 text-center text-[34px] sm:text-[50px]">{divisions.title}</h2>
         <p className="pb-10 text-center text-lg text-muted">{divisions.text}</p>
         <div data-stagger className="grid gap-6 lg:grid-cols-2">
-          <Card className="border border-line bg-card text-muted [&_h3]:text-fg" iconClassName="bg-tint text-brand" icon={<FaLaptop />} title={technology.title} text={technology.text}>
+          <Card className="border border-line bg-card text-muted [&_h3]:text-fg" iconClassName="bg-tint text-brand" icon={<LuLaptop />} title={technology.title} text={technology.text}>
             <p className="pb-6 text-base leading-7">{technology.list}</p>
             <div className="mt-auto"><LineButton href={technology.button.href} on="white">{technology.button.label}</LineButton></div>
           </Card>
-          <Card className="bg-solid text-white" iconClassName="bg-black/15 text-white" icon={<FaUsers />} title={staffing.title} text={staffing.text}>
+          <Card className="bg-solid text-white" iconClassName="bg-black/15 text-white" icon={<FiUsers />} title={staffing.title} text={staffing.text}>
             <p className="pb-6 text-base leading-7"><strong>{staffing.listStrong}</strong>{staffing.list}</p>
             <div className="mt-auto"><LineButton href={staffing.button.href} on="red">{staffing.button.label}</LineButton></div>
           </Card>

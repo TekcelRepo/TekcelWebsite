@@ -1,4 +1,5 @@
-import { FaCheck, FaCircleCheck, FaCircleInfo, FaCode, FaCreditCard, FaDollarSign, FaEnvelope, FaFlag, FaGift, FaGlobe, FaMagnifyingGlass, FaPhone, FaRocket, FaStethoscope, FaTriangleExclamation } from "react-icons/fa6";
+import { FiAlertTriangle, FiCheck, FiCheckCircle, FiCode, FiCreditCard, FiDollarSign, FiFlag, FiGift, FiGlobe, FiInfo, FiMail, FiPhone, FiSearch } from "react-icons/fi";
+import { LuRocket, LuStethoscope } from "react-icons/lu";
 import { Audience } from "../components/Audience";
 import { InfoCards, InfoHeading, SideCards } from "../components/InfoCards";
 import { LineButton } from "../components/LineButton";
@@ -17,18 +18,18 @@ export const metadata = pageMetadata({
 });
 
 const channels = [
-  { icon: FaEnvelope, title: "Official Email", text: <>Our recruiters only write from verified company addresses ending in <strong>@tekcelinc.com</strong>, such as info@tekcelinc.com and careers@tekcelinc.com.</> },
-  { icon: FaPhone, title: "Official Phone Lines", text: <>We call from our published numbers: <strong>{phones[0].label}</strong> and <strong>{phones[1].label}</strong>. Callers may always ask us to verify details in writing by email.</> },
-  { icon: FaGlobe, title: "Our Website Only", text: <>Authentic openings appear on <strong>tekcelinc.com</strong>. Job offers delivered only through chat apps, personal social media, or unlisted websites are not from us.</> },
+  { icon: FiMail, title: "Official Email", text: <>Our recruiters only write from verified company addresses ending in <strong>@tekcelinc.com</strong>, such as info@tekcelinc.com and careers@tekcelinc.com.</> },
+  { icon: FiPhone, title: "Official Phone Lines", text: <>We call from our published numbers: <strong>{phones[0].label}</strong> and <strong>{phones[1].label}</strong>. Callers may always ask us to verify details in writing by email.</> },
+  { icon: FiGlobe, title: "Our Website Only", text: <>Authentic openings appear on <strong>tekcelinc.com</strong>. Job offers delivered only through chat apps, personal social media, or unlisted websites are not from us.</> },
 ];
 
 const flags = [
-  { icon: FaDollarSign, title: "Requests for Payment", text: "Any request for fees, deposits, training costs, visa or processing charges at any stage of recruitment is fraud. Tekcel never charges candidates." },
-  { icon: FaRocket, title: "Instant, Guaranteed Offers", text: "No interview, a same-day offer, or promises of unusually high pay are classic signs of a scam. Real hiring includes real conversations." },
-  { icon: FaCreditCard, title: "Bank Details Too Early", text: "We never ask for bank accounts, card numbers, or financial information before you have a signed offer and are in formal onboarding." },
-  { icon: FaGlobe, title: "Unofficial Email Domains", text: "Offers from Gmail, Outlook, Yahoo or look-alike domains (extra letters, hyphens, different endings) are not sent by Tekcel." },
-  { icon: FaTriangleExclamation, title: "Pressure and Urgency", text: "Threats to withdraw an offer unless you act immediately, or requests to keep the offer secret, are manipulation tactics. We never rush candidates this way." },
-  { icon: FaGift, title: "Odd Payment Methods", text: "Gift cards, cryptocurrency, wire transfers to individuals, or payment apps have no place in legitimate recruitment. Ever." },
+  { icon: FiDollarSign, title: "Requests for Payment", text: "Any request for fees, deposits, training costs, visa or processing charges at any stage of recruitment is fraud. Tekcel never charges candidates." },
+  { icon: LuRocket, title: "Instant, Guaranteed Offers", text: "No interview, a same-day offer, or promises of unusually high pay are classic signs of a scam. Real hiring includes real conversations." },
+  { icon: FiCreditCard, title: "Bank Details Too Early", text: "We never ask for bank accounts, card numbers, or financial information before you have a signed offer and are in formal onboarding." },
+  { icon: FiGlobe, title: "Unofficial Email Domains", text: "Offers from Gmail, Outlook, Yahoo or look-alike domains (extra letters, hyphens, different endings) are not sent by Tekcel." },
+  { icon: FiAlertTriangle, title: "Pressure and Urgency", text: "Threats to withdraw an offer unless you act immediately, or requests to keep the offer secret, are manipulation tactics. We never rush candidates this way." },
+  { icon: FiGift, title: "Odd Payment Methods", text: "Gift cards, cryptocurrency, wire transfers to individuals, or payment apps have no place in legitimate recruitment. Ever." },
 ];
 
 const never = [
@@ -40,9 +41,9 @@ const never = [
 ];
 
 const steps = [
-  { icon: FaMagnifyingGlass, title: "1. Verify the Sender", text: "Check the email domain character by character, and compare the phone number with the official lines listed above." },
-  { icon: FaPhone, title: "2. Contact Us Directly", text: <>Email {mail} or call {phone} and we will confirm whether the contact is genuine.</> },
-  { icon: FaFlag, title: "3. Report It", text: <>If you have been targeted, report the incident to the FTC at <a href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a> or the FBI at <a href="https://www.ic3.gov">ic3.gov</a>.</> },
+  { icon: FiSearch, title: "1. Verify the Sender", text: "Check the email domain character by character, and compare the phone number with the official lines listed above." },
+  { icon: FiPhone, title: "2. Contact Us Directly", text: <>Email {mail} or call {phone} and we will confirm whether the contact is genuine.</> },
+  { icon: FiFlag, title: "3. Report It", text: <>If you have been targeted, report the incident to the FTC at <a href="https://reportfraud.ftc.gov">reportfraud.ftc.gov</a> or the FBI at <a href="https://www.ic3.gov">ic3.gov</a>.</> },
 ];
 
 export default function FraudPage() {
@@ -75,13 +76,13 @@ export default function FraudPage() {
           <div>
             <h2 className="pb-6 text-[26px]">Tekcel Will Never Ask You To…</h2>
             <ul className="space-y-6">
-              {never.map((n) => <li key={n} className="flex gap-4"><FaCircleCheck aria-hidden className="mt-0.5 size-7 shrink-0 text-brand" />{n}</li>)}
+              {never.map((n) => <li key={n} className="flex gap-4"><FiCheckCircle aria-hidden className="mt-0.5 size-7 shrink-0 text-brand" />{n}</li>)}
             </ul>
           </div>
           <SideCards
             items={[
-              { icon: FaCircleInfo, title: "In doubt? Verify first.", text: <>Forward any suspicious message or offer to {mail} or call {phone}. We will confirm whether it came from us.</> },
-              { icon: FaCheck, title: "Where Real Openings Live", text: "All legitimate Tekcel opportunities are posted on this website and communicated by our verified channels above." },
+              { icon: FiInfo, title: "In doubt? Verify first.", text: <>Forward any suspicious message or offer to {mail} or call {phone}. We will confirm whether it came from us.</> },
+              { icon: FiCheck, title: "Where Real Openings Live", text: "All legitimate Tekcel opportunities are posted on this website and communicated by our verified channels above." },
             ]}
           />
         </div>
@@ -96,8 +97,8 @@ export default function FraudPage() {
         title="Looking for a Real Opportunity?"
         text="Every genuine Tekcel opening starts here — never with a payment request."
         items={[
-          { icon: FaStethoscope, title: "Healthcare Careers", text: "Contract, travel, local and permanent roles for nursing, allied health, laboratory and therapy professionals.", button: { label: "Explore Healthcare Jobs", href: "/healthcare-jobs/" } },
-          { icon: FaCode, title: "Technology Careers", text: "Software, design and IT roles at Tekcel and with our clients across the United States.", button: { label: "See Open Positions", href: "/careers/" } },
+          { icon: LuStethoscope, title: "Healthcare Careers", text: "Contract, travel, local and permanent roles for nursing, allied health, laboratory and therapy professionals.", button: { label: "Explore Healthcare Jobs", href: "/healthcare-jobs/" } },
+          { icon: FiCode, title: "Technology Careers", text: "Software, design and IT roles at Tekcel and with our clients across the United States.", button: { label: "See Open Positions", href: "/careers/" } },
         ]}
       />
     </>

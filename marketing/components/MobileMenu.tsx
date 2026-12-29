@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { nav } from "../site";
 import { NavLink } from "./NavLink";
@@ -56,7 +57,9 @@ export function MobileMenu() {
         <ul>
           {nav.map((item) => (
             <li key={item.label}>
-              {item.href ? (
+              {item.button ? (
+                <Link href={item.href ?? "/"} className={`btn mt-3 w-full ${item.button === "outline" ? "btn-outline" : ""}`}>{item.label}</Link>
+              ) : item.href ? (
                 <NavLink href={item.href} className={`${ITEM} px-4 ${item.children ? "bg-alt" : ""}`} activeClassName="text-accent">
                   {item.label}
                 </NavLink>

@@ -8,7 +8,11 @@ import { Divisions } from "./sections/Divisions";
 import { Expertise } from "./sections/Expertise";
 import { Healthcare } from "./sections/Healthcare";
 import { Hero } from "./sections/Hero";
+import { Insights } from "./sections/Insights";
+import { Process } from "./sections/Process";
 import { Services } from "./sections/Services";
+import { Stats } from "./sections/Stats";
+import { Stories } from "./sections/Stories";
 
 export const metadata = pageMetadata({ ...meta, path: "/" });
 
@@ -16,13 +20,17 @@ export default function HomePage() {
   return (
     <>
       <Hero />
+      <Clients />
+      <Stats />
       <About />
       <Divisions />
       <Expertise />
-      <Clients />
       <Services />
       <Healthcare />
+      <Process />
+      <Stories />
       <Careers />
+      <Insights />
       <ContactCta />
     </>
   );

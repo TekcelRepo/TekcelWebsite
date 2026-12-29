@@ -2,10 +2,9 @@
 export const SITE_URL = "https://tekcelinc.com";
 export const GTM_ID = "GTM-PC3L8FZW";
 
-export type NavItem = { label: string; href?: string; children?: { label: string; href: string }[] };
+export type NavItem = { label: string; href?: string; button?: "solid" | "outline"; children?: { label: string; href: string }[] };
 
 export const nav: NavItem[] = [
-  { label: "Home", href: "/" },
   { label: "About Us", href: "/about-us/" },
   {
     label: "Solutions",
@@ -41,8 +40,8 @@ export const nav: NavItem[] = [
       { label: "Healthcare Jobs", href: "/healthcare-jobs/" },
     ],
   },
-  { label: "Request Talent", href: "/request-talent/" },
-  { label: "Contact Us", href: "/contact-us/" },
+  { label: "Request Talent", href: "/request-talent/", button: "solid" },
+  { label: "Contact Us", href: "/contact-us/", button: "outline" },
 ];
 
 export const email = "info@tekcelinc.com";

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { FaEnvelope } from "react-icons/fa6";
+import { FiMail } from "react-icons/fi";
 import { ArrowSteps } from "../components/ArrowSteps";
 import { CtaBand } from "../components/CtaBand";
 import { MediaText } from "../components/MediaText";
@@ -22,7 +22,7 @@ function NoRole() {
           <h2 className="pb-2.5 text-[34px] sm:text-[45px]">{noRole.title} <span className="block text-brand">{noRole.accent}</span></h2>
           <p className="pb-6">{noRole.text}</p>
           <div className="flex gap-4">
-            <FaEnvelope aria-hidden className="mt-1 size-6 shrink-0 text-brand" />
+            <FiMail aria-hidden className="mt-1 size-6 shrink-0 text-brand" />
             <div>
               <h3 className="pb-2.5 text-lg">Mail us at:</h3>
               <a href={`mailto:${careersEmail}`} className="hover:underline">{careersEmail}</a>

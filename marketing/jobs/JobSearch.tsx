@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { FaEnvelope, FaShieldHalved } from "react-icons/fa6";
+import { FiMail, FiShield } from "react-icons/fi";
 import { SideCards } from "../components/InfoCards";
 import { careersEmail } from "../site";
 import { JobList } from "./JobList";
@@ -18,12 +18,12 @@ export function JobSearch({ category, text }: { category: Job["category"]; text:
         <SideCards
           items={[
             {
-              icon: FaEnvelope,
+              icon: FiMail,
               title: "Don't wait for the feed",
               text: <>Email your resume to <a href={`mailto:${careersEmail}`}>{careersEmail}</a> — our recruiters review every submission and match you to current openings first.</>,
             },
             {
-              icon: FaShieldHalved,
+              icon: FiShield,
               title: "Fee-free, always",
               text: <>Every Tekcel role is fee-free for candidates. Watch out for <Link href="/recruitment-fraud-alert/">recruitment fraud</Link> — verify any offer with us.</>,
             },

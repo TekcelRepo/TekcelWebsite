@@ -15,9 +15,9 @@ export const metadata = pageMetadata({
 });
 
 const choices = [
-  { title: "Looking for Talent?", label: "Request Talent", href: "/request-talent/", on: "black", className: "bg-deep" },
-  { title: "Looking for a Job?", label: "See Openings", href: "/healthcare-jobs/", on: "red", className: "bg-solid text-white" },
-  { title: "General Inquiries", label: "Use Form Below", href: "#contact-form", on: "white", className: "border border-line bg-card" },
+  { title: "Looking for Talent?", links: [{ label: "Request Talent", href: "/request-talent/" }], on: "black", className: "bg-deep" },
+  { title: "Looking for a Job?", links: [{ label: "Healthcare Jobs", href: "/healthcare-jobs/" }, { label: "IT Jobs", href: "/careers/" }], on: "red", className: "bg-solid text-white" },
+  { title: "General Inquiries", links: [{ label: "Use Form Below", href: "#contact-form" }], on: "white", className: "border border-line bg-card" },
 ] as const;
 
 export default function ContactPage() {
@@ -33,7 +33,7 @@ export default function ContactPage() {
           {choices.map((c) => (
             <li key={c.title} className={`rounded-[32px] px-5 py-10 text-center ${c.className}`}>
               <h2 className="pb-5 text-2xl">{c.title}</h2>
-              <LineButton href={c.href} on={c.on}>{c.label}</LineButton>
+              <div className="flex flex-wrap justify-center gap-3">{c.links.map((l) => <LineButton key={l.href} href={l.href} on={c.on}>{l.label}</LineButton>)}</div>
             </li>
           ))}
         </ul>
@@ -46,7 +46,7 @@ export default function ContactPage() {
             <p>We say what we mean, we do what we say! To give you a better insight into our industry experience and specific areas of expertise in Human Resources Recruitment Services, please contact us using any form of communication as shown below. Our team will be in touch with you within 24 hours</p>
           </div>
           <SectionHeading title="Get In" accent="Touch" />
-          <div id="contact-form" className="relative grid scroll-mt-28 lg:grid-cols-2 lg:items-center lg:py-16 lg:before:absolute lg:before:inset-y-0 lg:before:right-0 lg:before:left-[32%] lg:before:rounded-[36px] lg:before:bg-deep">
+          <div id="contact-form" className="relative grid lg:grid-cols-2 lg:items-center lg:py-16 lg:before:absolute lg:before:inset-y-0 lg:before:right-0 lg:before:left-[32%] lg:before:rounded-[36px] lg:before:bg-deep">
             <div className="relative rounded-t-[32px] border border-line bg-card p-6 sm:p-10 lg:rounded-[36px]">
               <InquiryForm id="contact" title="Please fill in the below form!">
                 Note: Job seeker? Visit our <Link href="/careers/" className="underline">Careers page</Link>

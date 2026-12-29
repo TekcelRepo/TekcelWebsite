@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { FaBriefcase, FaCommentDots, FaFlask, FaLocationPin, FaPrescriptionBottle, FaStar, FaStethoscope } from "react-icons/fa6";
+import { FiBriefcase, FiMapPin, FiMessageCircle, FiStar } from "react-icons/fi";
+import { LuFlaskConical, LuPill, LuStethoscope } from "react-icons/lu";
 import { Audience } from "../components/Audience";
 import { InfoCards, InfoHeading } from "../components/InfoCards";
 import { LineButton } from "../components/LineButton";
@@ -18,16 +19,16 @@ export const metadata = pageMetadata({
 });
 
 const specialties = [
-  { icon: FaStethoscope, title: "Nursing", text: "RN, LPN/LVN, CNA and specialty nurses for ICU, ER, OR, PACU, L&D, telemetry, behavioral health and home health." },
-  { icon: FaPrescriptionBottle, title: "Allied Health", text: "Surgical techs, sterile processing, respiratory therapists, imaging technologists, cath lab and medical assistants." },
-  { icon: FaFlask, title: "Laboratory", text: "MLS, MLT, MT, CLS, phlebotomists, histotechnologists and lab technicians for clinical labs everywhere." },
-  { icon: FaCommentDots, title: "Therapy & Rehab", text: "PT, PTA, OT, COTA and SLP professionals helping patients recover movement, independence and communication." },
+  { icon: LuStethoscope, title: "Nursing", text: "RN, LPN/LVN, CNA and specialty nurses for ICU, ER, OR, PACU, L&D, telemetry, behavioral health and home health." },
+  { icon: LuPill, title: "Allied Health", text: "Surgical techs, sterile processing, respiratory therapists, imaging technologists, cath lab and medical assistants." },
+  { icon: LuFlaskConical, title: "Laboratory", text: "MLS, MLT, MT, CLS, phlebotomists, histotechnologists and lab technicians for clinical labs everywhere." },
+  { icon: FiMessageCircle, title: "Therapy & Rehab", text: "PT, PTA, OT, COTA and SLP professionals helping patients recover movement, independence and communication." },
 ];
 
 const engagements = [
-  { icon: FaBriefcase, title: "Travel Assignments", text: "13-week and longer assignments across the U.S. with housing guidance and license support where required." },
-  { icon: FaLocationPin, title: "Local & Per Diem", text: "Local contracts and PRN shifts near home — flexible coverage that fits your schedule." },
-  { icon: FaStar, title: "Contract-to-Hire & Direct Hire", text: "Trial a facility before committing, or step straight into a permanent role with a health system near you." },
+  { icon: FiBriefcase, title: "Travel Assignments", text: "13-week and longer assignments across the U.S. with housing guidance and license support where required." },
+  { icon: FiMapPin, title: "Local & Per Diem", text: "Local contracts and PRN shifts near home — flexible coverage that fits your schedule." },
+  { icon: FiStar, title: "Contract-to-Hire & Direct Hire", text: "Trial a facility before committing, or step straight into a permanent role with a health system near you." },
 ];
 
 export default function HealthcareJobsPage() {
@@ -61,9 +62,9 @@ export default function HealthcareJobsPage() {
         title="Ready for Your Next Assignment?"
         text="Join the Tekcel talent network and be first in line for new openings."
         items={[
-          { icon: FaStethoscope, title: "For Healthcare Professionals", text: "Send your resume and specialty — a recruiter will reach out with matching openings.", button: resume },
+          { icon: LuStethoscope, title: "For Healthcare Professionals", text: "Send your resume and specialty — a recruiter will reach out with matching openings.", button: resume },
           {
-            icon: FaBriefcase,
+            icon: FiBriefcase,
             title: "For Healthcare Employers",
             text: "Need staff instead? Request healthcare talent, or post a job opening directly.",
             button: { label: "Request Healthcare Talent", href: "/request-talent/" },

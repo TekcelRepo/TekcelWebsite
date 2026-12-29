@@ -7,11 +7,10 @@ export const meta = {
 export const hero = {
   eyebrow: "One Trusted Partner",
   title: ["Technology. Talent.", "Healthcare."],
-  text: "Building stronger organizations through technology solutions and specialized workforce services. Tekcel Consulting Inc. helps organizations solve critical business and workforce challenges through innovative technology solutions and specialized staffing services, combining industry expertise, responsive service, and a people-first approach.",
+  text: "We help U.S. organizations hire healthcare and IT professionals and deliver technology projects.",
   buttons: [
-    { label: "Explore Our Solutions", href: "#tk-divisions" },
     { label: "Request Talent", href: "/request-talent/" },
-    { label: "Find Jobs", href: "/healthcare-jobs/" },
+    { label: "Find Jobs", href: "#careers" },
   ],
   caption: "Expertise meets opportunity.",
 };
@@ -145,11 +144,15 @@ export const careers = {
   title: "Join Us:",
   accent: "Careers",
   text: "Kickstart your IT career with Tekcel Consulting. Explore opportunities to learn, grow, and make an impact.",
+  buttons: [
+    { label: "View Healthcare Jobs", href: "/healthcare-jobs/" },
+    { label: "View IT Jobs", href: "/careers/" },
+  ],
 };
 
 export const contact = {
-  title: "Stay Informed,",
-  accent: "Stay Ahead",
-  text: "Explore expert insights, industry trends, and the latest innovations in IT and healthcare staffing.",
+  title: "Let’s Talk About",
+  accent: "Your Needs",
+  text: "Looking for talent, technology support or a new job? Contact our team.",
   button: { label: "Contact Us", href: "/contact-us/" },
 };

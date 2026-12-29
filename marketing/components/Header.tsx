@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FaChevronDown } from "react-icons/fa6";
+import { FiChevronDown } from "react-icons/fi";
 import { nav } from "../site";
 import { MobileMenu } from "./MobileMenu";
 import { NavItem } from "./NavItem";
@@ -13,21 +13,23 @@ export function Header() {
     <header className="sticky top-0 z-40 bg-page/85 text-fg shadow-[0_1px_0_var(--color-line)] backdrop-blur-md">
       <div className="mx-auto flex h-[76px] w-[88%] max-w-[1500px] items-center justify-between xl:h-[86px] xl:w-[92%]">
         <Link href="/" className="shrink-0">
-          <Image src="/images/brand/logo-ink.png" alt="Tekcel" width={161} height={56} loading="eager" unoptimized />
+          <Image src="/images/brand/logo-header.png" alt="Tekcel" width={483} height={168} sizes="161px" loading="eager" className="w-[161px]" />
         </Link>
         <nav aria-label="Main" className="hidden xl:block">
-          <ul className="flex gap-0.5">
+          <ul className="flex items-center gap-0.5">
             {nav.map((item) => (
               <NavItem key={item.label}>
-                {item.href ? (
+                {item.button ? (
+                  <Link href={item.href ?? "/"} className={`btn ml-2 px-5! py-2.5! text-[15px] whitespace-nowrap min-[1400px]:text-base ${item.button === "outline" ? "btn-outline" : ""}`}>{item.label}</Link>
+                ) : item.href ? (
                   <NavLink href={item.href} className={TOP} activeClassName="bg-tint text-accent">
                     {item.label}
-                    {item.children && <FaChevronDown aria-hidden className="size-2.5" />}
+                    {item.children && <FiChevronDown aria-hidden className="size-2.5" />}
                   </NavLink>
                 ) : (
                   <button type="button" aria-haspopup="true" className={TOP}>
                     {item.label}
-                    <FaChevronDown aria-hidden className="size-2.5" />
+                    <FiChevronDown aria-hidden className="size-2.5" />
                   </button>
                 )}
                 {/* focus-visible, not focus-within: a mouse click must not keep the menu open. The ::before bridges the gap for the mouse. */}

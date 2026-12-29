@@ -1,9 +1,10 @@
 import Image from "next/image";
-import { FaCommentDots, FaFlask, FaPrescriptionBottle, FaStethoscope } from "react-icons/fa6";
+import { FiMessageCircle } from "react-icons/fi";
+import { LuFlaskConical, LuPill, LuStethoscope } from "react-icons/lu";
 import { LineButton } from "@/marketing/components/LineButton";
 import { healthcare } from "../content";
 
-const ICONS = { nursing: FaStethoscope, allied: FaPrescriptionBottle, laboratory: FaFlask, therapy: FaCommentDots };
+const ICONS = { nursing: LuStethoscope, allied: LuPill, laboratory: LuFlaskConical, therapy: FiMessageCircle };
 
 export function Healthcare() {
   return (

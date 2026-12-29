@@ -73,12 +73,15 @@
     translate: 0 -2px;
     box-shadow: 0 12px 24px -10px rgb(217 45 24 / 0.55);
   }
-  .btn + .btn {
+  .btn + .btn,
+  .btn-outline {
     background: var(--color-card);
-    border-color: var(--color-line);
+    border-color: var(--color-fg);
     color: var(--color-fg);
   }
-  .btn + .btn:hover {
+  .btn + .btn:hover,
+  .btn-outline:hover {
+    background: var(--color-alt);
     border-color: var(--color-fg);
     box-shadow: 0 12px 24px -14px rgb(23 28 51 / 0.45);
   }

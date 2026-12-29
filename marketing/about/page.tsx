@@ -6,7 +6,10 @@ import { CtaBand } from "../components/CtaBand";
 import { LineButton } from "../components/LineButton";
 import { MediaText } from "../components/MediaText";
 import { PageHero } from "../components/PageHero";
+import { SampleTag } from "../components/SampleTag";
 import { SectionHeading } from "../components/SectionHeading";
+import { Healthcare } from "../home/sections/Healthcare";
+import { leaders } from "../sample";
 import { pageMetadata } from "../seo";
 import { about, cta, goals, hero, join, meta, unique, values } from "./content";
 
@@ -33,16 +36,41 @@ function Goals() {
 function Unique() {
   return (
     <section className="bg-alt py-16 lg:py-28">
-      <div data-stagger className="mx-auto grid w-[88%] max-w-[1320px] gap-6 md:grid-cols-2 lg:grid-cols-3">
-        <h2 className="self-center pb-4 text-[34px] sm:text-[50px]">
-          {unique.title} <span className="text-brand">{unique.accent}</span>
-        </h2>
-        {unique.cards.map((c) => (
-          <article key={c.title} className="card p-8">
-            <h3 className="pb-3 text-[22px] before:mb-6 before:block before:h-1.5 before:w-12 before:rounded-full before:bg-brand">{c.title}</h3>
-            <p className="text-muted">{c.text}</p>
-          </article>
-        ))}
+      <div className="mx-auto w-[88%] max-w-[1320px]">
+        <SectionHeading title={unique.title} accent={unique.accent} />
+        <div data-stagger className="grid gap-6 pt-8 md:grid-cols-2">
+          {unique.cards.map((c) => (
+            <article key={c.title} className="card p-8 sm:p-10">
+              <h3 className="pb-3 text-[22px] before:mb-6 before:block before:h-1.5 before:w-12 before:rounded-full before:bg-brand">{c.title}</h3>
+              <p className="text-muted">{c.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Leadership() {
+  return (
+    <section className="bg-page py-16 lg:py-24">
+      <div className="mx-auto w-[88%] max-w-[1320px]">
+        <SampleTag />
+        <SectionHeading title="Our" accent="Leadership" text="The people who lead Tekcel and stand behind every project and placement." />
+        <ul data-stagger className="grid gap-6 pt-12 sm:grid-cols-2 lg:grid-cols-4">
+          {leaders.map((l) => (
+            <li key={l.role} className="card overflow-hidden">
+              <div aria-hidden className="flex aspect-[16/10] items-end sm:aspect-square justify-center overflow-hidden bg-deep text-[#b3c1dd]">
+                <svg viewBox="0 0 200 200" className="size-full" fill="currentColor"><circle cx="100" cy="82" r="36" /><path d="M28 200c0-44 30-68 72-68s72 24 72 68z" /></svg>
+              </div>
+              <div className="p-6">
+                <h3 className="text-xl">Full Name</h3>
+                <p className="pt-1 pb-3 font-semibold text-accent">{l.role}</p>
+                <p className="text-base text-muted">{l.text}</p>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
@@ -80,6 +108,8 @@ export default function AboutPage() {
         </div>
       </section>
       <Goals />
+      <Healthcare />
+      <Leadership />
       <Unique />
       <Join />
       <Clients />

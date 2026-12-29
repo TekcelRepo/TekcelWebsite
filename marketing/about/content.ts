@@ -16,6 +16,7 @@ export const about = {
   paragraphs: [
     "At Tekcel Consulting, we bridge the gap between business challenges and technology-driven solutions. With a strong foundation in IT staffing, consulting, and digital transformation, we help companies build agile, future-ready teams that drive success.",
     "For over a decade, we’ve partnered with organizations of all sizes—from startups to Fortune 2000s—to provide customized, scalable, and high-impact IT solutions. Our people-first approach ensures that every placement, every project, and every strategy aligns with our clients’ long-term goals.",
+    "With the expansion of our Healthcare Staffing division, Tekcel now connects healthcare organizations with qualified professionals across Nursing, Allied Health, Laboratory, Therapy, and Healthcare Support specialties.",
   ],
 };
 
@@ -41,11 +42,10 @@ export const unique = {
   title: "What Makes",
   accent: "Us Unique",
   cards: [
-    { title: "Beyond Recruitment – Building Future-Ready Teams", text: "We go beyond just filling roles—we build teams that drive innovation and long-term success. Our tailored approach ensures the perfect fit for both businesses and professionals." },
+    { title: "Beyond Recruitment – Building Future-Ready Teams", text: "We go beyond just filling roles—we build teams that drive innovation and long-term success. As an extension of your team, we learn your business needs and culture to ensure the perfect fit for both businesses and professionals." },
     { title: "Quality-First Approach", text: "Through our QQOS (Quantity, Quality of Service) Process, we guarantee top-tier talent, seamless hiring experiences, and a commitment to excellence in every placement." },
     { title: "Precision in Talent Matching", text: "Our expertise lies in finding not just the best candidate for the role, but the best role for the candidate—ensuring alignment, efficiency, and growth." },
     { title: "Agile & Scalable Solutions", text: "We combine industry best practices with cutting-edge recruitment technologies to deliver flexible, scalable, and high-impact staffing solutions." },
-    { title: "Beyond Recruitment", text: "We work as an extension of your team, understanding your business needs and culture to deliver talent solutions that fuel success." },
   ],
 };
 

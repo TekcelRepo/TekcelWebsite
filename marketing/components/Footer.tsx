@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FaEnvelope, FaLinkedinIn, FaLocationDot, FaPhone, FaXTwitter } from "react-icons/fa6";
+import { FaLinkedinIn, FaXTwitter } from "react-icons/fa6";
+import { FiMail, FiMapPin, FiPhone } from "react-icons/fi";
 import { email, footer, offices, phones, social } from "../site";
 
 function Contact({ icon, title, children }: { icon: React.ReactNode; title: string; children: React.ReactNode }) {
@@ -24,14 +25,14 @@ export function Footer() {
       <div className="mx-auto w-[80%] max-w-[1440px] pt-20">
         <div className="grid gap-9 sm:grid-cols-2 xl:grid-cols-4 xl:gap-8 xl:px-5">
           {offices.map((o) => (
-            <Contact key={o.title} icon={<FaLocationDot />} title={o.title}>
+            <Contact key={o.title} icon={<FiMapPin />} title={o.title}>
               <address className="not-italic">{o.address}</address>
             </Contact>
           ))}
-          <Contact icon={<FaEnvelope />} title="Email">
+          <Contact icon={<FiMail />} title="Email">
             <a href={`mailto:${email}`} className="transition-colors hover:text-accent">{email}</a>
           </Contact>
-          <Contact icon={<FaPhone />} title="Phone">
+          <Contact icon={<FiPhone />} title="Phone">
             {phones.map((p) => (
               <a key={p.href} href={p.href} className="block transition-colors hover:text-accent">{p.label}</a>
             ))}
@@ -53,7 +54,7 @@ export function Footer() {
         </nav>
         <div className="mt-24 rounded-t-[28px] bg-card">
           <div className="flex flex-col items-center gap-7 px-[6.5%] py-14 text-center xl:flex-row xl:justify-between">
-            <Image src="/images/brand/logo-footer-ink.png" alt="Tekcel" width={161} height={60} unoptimized />
+            <Image src="/images/logos/tekcel-ink.png" alt="Tekcel" width={802} height={301} sizes="161px" className="w-[161px]" />
             <p data-reveal="grow" className="max-w-[530px]">{footer.tagline}</p>
             <div className="flex gap-4 xl:pr-10">
               <a href={social.linkedin} aria-label="Tekcel on LinkedIn" className="flex size-11 items-center justify-center rounded-full border border-line transition-colors hover:text-accent"><FaLinkedinIn /></a>
