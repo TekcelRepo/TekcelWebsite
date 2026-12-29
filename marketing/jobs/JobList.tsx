@@ -43,7 +43,7 @@ export function JobList({ jobs }: { jobs: Job[] }) {
             <li key={j.href}>
               <Link href={j.href} className="flex flex-wrap justify-between gap-2 px-4 py-5 hover:bg-[#f6f7f9]">
                 <span className="font-bold">{j.title}</span>
-                <span className="text-[#4a505c]">{j.location} · {j.type}</span>
+                <span className="text-[#4a505c]">{[j.location, j.type].filter(Boolean).join(" · ")}</span>
               </Link>
             </li>
           ))}

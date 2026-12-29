@@ -3,10 +3,11 @@ import { FaEnvelope, FaShieldHalved } from "react-icons/fa6";
 import { SideCards } from "../components/InfoCards";
 import { careersEmail } from "../site";
 import { JobList } from "./JobList";
-import { type Job, jobs } from "./jobs";
+import { type Job, getJobs } from "./jobs";
 
 /** "Search Live Openings" block. */
-export function JobSearch({ category, text }: { category: Job["category"]; text: string }) {
+export async function JobSearch({ category, text }: { category: Job["category"]; text: string }) {
+  const jobs = await getJobs();
   return (
     <section className="bg-white py-14 lg:py-[90px]">
       <div className="mx-auto grid w-[88.9%] max-w-[1600px] gap-10 lg:grid-cols-[2.2fr_1fr] lg:gap-[70px]">
