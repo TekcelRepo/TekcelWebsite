@@ -16,7 +16,7 @@ const CV_TYPES: Record<string, string> = {
   "application/vnd.openxmlformats-officedocument.wordprocessingml.document": "docx",
 };
 const MAX_CV = 5 * 1024 * 1024;
-const INPUT = "w-full rounded border border-[#707070] bg-transparent p-3.5 text-base leading-tight placeholder:text-[#555]";
+const INPUT = "w-full rounded-2xl border border-[#8b95ad] bg-card px-4 py-3.5 text-base leading-tight text-ellipsis transition-colors placeholder:text-muted hover:border-fg";
 
 function cvMime(file: File): string | null {
   if (CV_TYPES[file.type]) return file.type;
@@ -90,7 +90,7 @@ export function ApplyForm({ applyUrl, jobTitle, companyName }: { applyUrl: strin
 
   if (sent) {
     return (
-      <div role="status" className="flex flex-col items-center gap-3 rounded-2xl border border-[#e1e4ea] bg-paper p-8 text-center">
+      <div role="status" className="flex flex-col items-center gap-3 rounded-[28px] border border-line bg-alt p-8 text-center">
         <FiCheckCircle aria-hidden className="size-10 text-green-700" />
         <h3 className="text-[26px]">Application sent</h3>
         <p className="max-w-md">Thank you! Your application for {jobTitle} has been received. A recruiter will get back to you.</p>
@@ -99,7 +99,7 @@ export function ApplyForm({ applyUrl, jobTitle, companyName }: { applyUrl: strin
   }
 
   return (
-    <form onSubmit={submit} noValidate className="rounded-2xl border border-[#e1e4ea] p-6 sm:p-9">
+    <form onSubmit={submit} noValidate className="rounded-[28px] border border-line bg-card p-6 sm:p-9">
       <h3 className="pb-4 text-[26px]">Apply for this job</h3>
       <div className="grid gap-4 sm:grid-cols-2">
         <input name="firstName" aria-label="First name" placeholder="First Name *" required maxLength={100} autoComplete="given-name" className={INPUT} />
@@ -127,7 +127,7 @@ export function ApplyForm({ applyUrl, jobTitle, companyName }: { applyUrl: strin
               </button>
             </div>
           ) : (
-            <button type="button" onClick={() => fileRef.current?.click()} className={`${INPUT} flex cursor-pointer items-center gap-3 border-dashed text-left text-[#555] hover:border-brand`}>
+            <button type="button" onClick={() => fileRef.current?.click()} className={`${INPUT} flex cursor-pointer items-center gap-3 border-dashed text-left text-muted`}>
               <FiPaperclip aria-hidden className="shrink-0 text-brand" />
               Upload Resume * (PDF or Word, up to 5 MB)
             </button>
@@ -148,11 +148,11 @@ export function ApplyForm({ applyUrl, jobTitle, companyName }: { applyUrl: strin
           .
         </span>
       </label>
-      <p role="alert" className={`text-[15px] font-bold text-brand-dark ${error ? "pt-4" : ""}`}>
+      <p role="alert" className={`text-[15px] font-bold text-accent ${error ? "pt-4" : ""}`}>
         {error}
       </p>
       <div className="pt-6 text-center">
-        <button type="submit" disabled={sending} className="line-button cursor-pointer text-ink [--line-a:var(--color-brand)] [--line-b:var(--color-ink)] disabled:opacity-50">
+        <button type="submit" disabled={sending} className="line-button cursor-pointer text-fg [--line-a:var(--color-brand)] [--line-b:var(--color-fg)] disabled:opacity-50">
           {sending ? "Sending…" : "Submit Application"}
         </button>
       </div>

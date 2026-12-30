@@ -64,7 +64,7 @@ export default async function JobRoute({ params }: PageProps<"/jobs/[slug]">) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <PageHero background="/images/banners/squares.jpg" title={job.title} />
-      <section className="bg-white py-14 lg:py-20">
+      <section className="bg-page py-14 lg:py-20">
         <div className="mx-auto grid w-[80%] max-w-[1440px] gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,560px)]">
           <div>
             <h2 className="pb-3 text-[34px] sm:text-[45px]">Job Description:</h2>

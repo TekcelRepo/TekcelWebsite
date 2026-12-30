@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { FaArrowRight, FaBriefcase, FaLocationDot, FaUsers } from "react-icons/fa6";
+import { FiArrowRight, FiBriefcase, FiMapPin, FiUsers } from "react-icons/fi";
 import type { Job } from "./jobs";
 
 const EMPTY = { keywords: "", location: "", remote: false };
-const INPUT = "w-full rounded-[10px] border border-[#e1e4ea] bg-[#f6f7f9] px-4 py-3 text-base leading-[1.3] text-[#111418] placeholder:text-[#5d6470]";
+const INPUT = "w-full rounded-2xl border border-line bg-card px-4 py-3 text-base leading-[1.3] text-muted placeholder:text-muted";
 const has = (text: string, part: string) => text.toLowerCase().includes(part.trim().toLowerCase());
-const CHIP = "inline-flex items-center gap-1.5 rounded-full bg-[#f1f3f6] px-3 py-1 text-sm font-medium text-[#3a404b]";
+const CHIP = "inline-flex items-center gap-1.5 rounded-full bg-alt px-3 py-1 text-sm font-medium text-fg";
 // Fixed locale and zone, so server and browser print the same date.
 const posted = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
 
@@ -19,7 +19,7 @@ export function JobList({ jobs }: { jobs: Job[] }) {
   return (
     <>
       <form
-        className="rounded-2xl border border-[#2b303a] bg-[#1c2029] p-5 text-white"
+        className="rounded-[28px] border border-line bg-deep p-6"
         onSubmit={(e) => {
           e.preventDefault();
           const d = new FormData(e.currentTarget);
@@ -31,14 +31,14 @@ export function JobList({ jobs }: { jobs: Job[] }) {
           <input name="keywords" aria-label="Keywords" placeholder="Keywords" className={INPUT} />
           <input name="location" aria-label="Location" placeholder="Location" className={INPUT} />
         </div>
-        <label className="flex items-center gap-2.5 py-4 text-sm font-medium text-mist">
+        <label className="flex items-center gap-2.5 py-4 text-sm font-medium text-deep-muted">
           <input type="checkbox" name="remote" className="size-4 accent-brand" />
           Remote positions only
         </label>
-        <button type="submit" className="w-full cursor-pointer rounded-[10px] bg-brand px-6 py-3 text-[15px] font-bold hover:bg-brand-dark">Search Jobs</button>
-        <div className="flex justify-between pt-3 text-[13px] text-mist">
+        <button type="submit" className="w-full cursor-pointer rounded-[10px] bg-solid px-6 py-3.5 font-bold text-white transition-colors hover:bg-solid-hover">Search Jobs</button>
+        <div className="flex justify-between pt-3 text-[13px] text-deep-muted">
           <p role="status">Search completed. Found {found.length} matching records.</p>
-          <button type="reset" className="cursor-pointer font-bold text-[#ff6a57]">Reset</button>
+          <button type="reset" className="cursor-pointer font-bold text-accent">Reset</button>
         </div>
       </form>
       {found.length ? (
@@ -47,33 +47,33 @@ export function JobList({ jobs }: { jobs: Job[] }) {
             <li key={j.href}>
               <Link
                 href={j.href}
-                className="group block rounded-2xl border border-[#e1e4ea] bg-white p-6 no-underline transition hover:-translate-y-0.5 hover:border-brand hover:shadow-[0_14px_34px_rgba(17,20,24,0.08)] sm:p-7"
+                className="group block card p-6 sm:p-7"
               >
-                {j.department && <p className="pb-1 text-xs font-bold tracking-[0.12em] text-brand uppercase">{j.department}</p>}
-                <h3 className="text-xl font-extrabold text-ink sm:text-2xl">{j.title}</h3>
+                {j.department && <p className="pb-1 text-xs font-bold tracking-[0.12em] text-accent uppercase">{j.department}</p>}
+                <h3 className="text-xl font-extrabold sm:text-2xl">{j.title}</h3>
                 <div className="flex flex-wrap gap-2 pt-3">
                   {j.location && (
                     <span className={CHIP}>
-                      <FaLocationDot className="text-brand" aria-hidden /> {j.location}
+                      <FiMapPin className="text-brand" aria-hidden /> {j.location}
                     </span>
                   )}
                   {j.type && (
                     <span className={CHIP}>
-                      <FaBriefcase className="text-brand" aria-hidden /> {j.type}
+                      <FiBriefcase className="text-brand" aria-hidden /> {j.type}
                     </span>
                   )}
                   {j.openings > 1 && (
                     <span className={CHIP}>
-                      <FaUsers className="text-brand" aria-hidden /> {j.openings} openings
+                      <FiUsers className="text-brand" aria-hidden /> {j.openings} openings
                     </span>
                   )}
-                  {j.salary && <span className="inline-flex items-center rounded-full bg-[#fdecea] px-3 py-1 text-sm font-bold text-brand-dark">{j.salary} / month</span>}
+                  {j.salary && <span className="inline-flex items-center rounded-full bg-tint px-3 py-1 text-sm font-bold text-accent">{j.salary} / month</span>}
                 </div>
-                {j.summary && <p className="line-clamp-2 pt-4 text-[#4a505c]">{j.summary}</p>}
-                <div className="mt-5 flex items-center justify-between gap-4 border-t border-[#eef0f3] pt-4">
-                  <span className="text-sm text-[#7a808c]">Posted {posted(j.postedAtISO)}</span>
-                  <span className="inline-flex items-center gap-2 font-bold text-brand-dark">
-                    View &amp; Apply <FaArrowRight className="transition group-hover:translate-x-1" aria-hidden />
+                {j.summary && <p className="line-clamp-2 pt-4 text-muted">{j.summary}</p>}
+                <div className="mt-5 flex items-center justify-between gap-4 border-t border-line pt-4">
+                  <span className="text-sm text-muted">Posted {posted(j.postedAtISO)}</span>
+                  <span className="inline-flex items-center gap-2 font-bold text-accent">
+                    View &amp; Apply <FiArrowRight className="transition group-hover:translate-x-1" aria-hidden />
                   </span>
                 </div>
               </Link>
@@ -81,7 +81,7 @@ export function JobList({ jobs }: { jobs: Job[] }) {
           ))}
         </ul>
       ) : (
-        <p className="border-b border-[#eee] px-4 py-5 text-[#5d6470]">There are no listings matching your search.</p>
+        <p className="border-b border-line px-4 py-5 text-muted">There are no listings matching your search.</p>
       )}
     </>
   );
