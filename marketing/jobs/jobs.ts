@@ -16,7 +16,7 @@ export type Job = {
   postedAtISO: string;
 };
 
-/** One vacancy from a WeekFox job feed (Recruit → Settings → Job sites). */
+/** One vacancy from the WeekFox job feed (Tekcel Consulting Inc's vacancies ticked "Publish on tekcelinc.com"). */
 export type FeedJob = {
   slug: string;
   title: string;
@@ -35,9 +35,9 @@ export type FeedJob = {
 };
 
 /**
- * Vacancies come from WeekFox: every company that lists jobs on this site
- * (Tekcel, its partners) gives us a feed link, and WEEKFOX_JOB_FEEDS holds
- * them, comma-separated. A vacancy opened or closed there shows up or goes
+ * Vacancies come from WeekFox — Tekcel Consulting Inc's own, from this
+ * site's feed (…/api/public/job-feed/tekcel). WEEKFOX_JOB_FEEDS holds it;
+ * a second feed can be added, comma-separated. A vacancy opened or closed there shows up or goes
  * away here within a few minutes. A feed that fails is skipped, never the page.
  */
 export async function getFeedJobs(): Promise<FeedJob[]> {
