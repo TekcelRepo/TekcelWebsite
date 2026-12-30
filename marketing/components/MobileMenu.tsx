@@ -1,8 +1,8 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { nav } from "../site";
+import { LineButton } from "./LineButton";
 import { NavLink } from "./NavLink";
 
 const ITEM = "block border-b border-line py-3 font-semibold";
@@ -58,7 +58,7 @@ export function MobileMenu() {
           {nav.map((item) => (
             <li key={item.label}>
               {item.button ? (
-                <Link href={item.href ?? "/"} className={`btn mt-3 w-full ${item.button === "outline" ? "btn-outline" : ""}`}>{item.label}</Link>
+                <LineButton href={item.href ?? "/"} on="white" filled={item.button === "solid"} className="mt-4 w-full">{item.label}</LineButton>
               ) : item.href ? (
                 <NavLink href={item.href} className={`${ITEM} px-4 ${item.children ? "bg-alt" : ""}`} activeClassName="text-accent">
                   {item.label}

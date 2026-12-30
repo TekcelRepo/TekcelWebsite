@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FiChevronDown } from "react-icons/fi";
 import { nav } from "../site";
+import { LineButton } from "./LineButton";
 import { MobileMenu } from "./MobileMenu";
 import { NavItem } from "./NavItem";
 import { NavLink } from "./NavLink";
@@ -20,7 +21,7 @@ export function Header() {
             {nav.map((item) => (
               <NavItem key={item.label}>
                 {item.button ? (
-                  <Link href={item.href ?? "/"} className={`btn ml-2 px-5! py-2.5! text-[15px] whitespace-nowrap min-[1400px]:text-base ${item.button === "outline" ? "btn-outline" : ""}`}>{item.label}</Link>
+                  <LineButton href={item.href ?? "/"} on="white" filled={item.button === "solid"} className="ml-2 px-4! py-2! text-sm tracking-[1px]! whitespace-nowrap min-[1400px]:px-5! min-[1400px]:text-[15px]">{item.label}</LineButton>
                 ) : item.href ? (
                   <NavLink href={item.href} className={TOP} activeClassName="bg-tint text-accent">
                     {item.label}

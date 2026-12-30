@@ -18,8 +18,8 @@ export function Hero() {
           </h1>
           <p className="mx-auto max-w-[640px] pb-8 text-xl text-muted">{hero.text}</p>
           <div className="flex flex-wrap justify-center gap-3">
-            {hero.buttons.map((b) => (
-              <LineButton key={b.href} href={b.href} on="black">{b.label}</LineButton>
+            {hero.buttons.map((b, i) => (
+              <LineButton key={b.href} href={b.href} on="white" filled={i === 0}>{b.label}</LineButton>
             ))}
           </div>
         </div>

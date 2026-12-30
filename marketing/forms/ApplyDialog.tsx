@@ -9,7 +9,7 @@ export function ApplyDialog() {
   const dialog = useRef<HTMLDialogElement>(null);
   return (
     <>
-      <button type="button" onClick={() => dialog.current?.showModal()} className="btn cursor-pointer">
+      <button type="button" onClick={() => dialog.current?.showModal()} className="line-button cursor-pointer [--line-a:var(--color-brand)] [--line-b:var(--color-fg)]">
         Apply Now
       </button>
       <dialog ref={dialog} aria-label="Apply for this job" className="m-auto max-h-[92dvh] w-[92%] max-w-[640px] rounded-[32px] bg-card p-6 text-fg backdrop:bg-fg/50 sm:p-9">

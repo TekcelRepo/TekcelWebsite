@@ -31,7 +31,7 @@ export function JobList({ jobs }: { jobs: Job[] }) {
           <input type="checkbox" name="remote" className="size-4 accent-brand" />
           Remote positions only
         </label>
-        <button type="submit" className="btn w-full cursor-pointer">Search Jobs</button>
+        <button type="submit" className="w-full cursor-pointer rounded-[10px] bg-solid px-6 py-3.5 font-bold text-white transition-colors hover:bg-solid-hover">Search Jobs</button>
         <div className="flex justify-between pt-3 text-[13px] text-deep-muted">
           <p role="status">Search completed. Found {found.length} matching records.</p>
           <button type="reset" className="cursor-pointer font-bold text-accent">Reset</button>
