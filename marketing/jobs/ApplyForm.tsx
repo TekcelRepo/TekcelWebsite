@@ -107,7 +107,7 @@ export function ApplyForm({ applyUrl, jobTitle, companyName }: { applyUrl: strin
         <input name="email" type="email" aria-label="Email" placeholder="Email *" required maxLength={200} autoComplete="email" className={INPUT} />
         <input name="phone" type="tel" aria-label="Phone number" placeholder="Phone Number" maxLength={25} autoComplete="tel" className={INPUT} />
         <input name="profileUrl" type="text" inputMode="url" aria-label="LinkedIn profile" placeholder="LinkedIn Profile" maxLength={500} className={INPUT} />
-        <input name="expectedSalary" aria-label="Expected salary" placeholder="Expected Salary * (e.g. $3,000 / month)" required maxLength={100} className={INPUT} />
+        <input name="expectedSalary" aria-label="Expected salary" placeholder="Expected Salary *" required maxLength={100} className={INPUT} />
         <div className="sm:col-span-2">
           <input ref={fileRef} type="file" accept=".pdf,.doc,.docx" className="hidden" onChange={(e) => pickFile(e.target.files?.[0])} />
           {cv ? (
